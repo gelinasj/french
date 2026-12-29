@@ -58,9 +58,40 @@
     palClose:     { fr: 'fermer', en: 'close' },
     helpNote:     { fr: 'Appuyez brièvement sur T ou A pour basculer ; maintenez la touche pour un aperçu momentané.',
                     en: 'Tap T or A to toggle; press and hold either key for a momentary peek that disappears on release.' },
-    homeNote:     { fr: 'Votre progression est enregistrée dans ce navigateur. Utilisez « Exporter » pour la sauvegarder.',
-                    en: 'Your progress is saved in this browser. Use “Export” in the menu to back it up.' },
+    homeNote:     { fr: 'Votre progression est enregistrée dans ce navigateur. Utilisez « Synchroniser » (GitHub Gist) ou « Exporter » pour la sauvegarder.',
+                    en: 'Your progress is saved in this browser. Use “Sync” (GitHub Gist) or “Export” in the menu to back it up.' },
     invalidFile:  { fr: 'Fichier invalide.', en: 'Invalid file.' },
+    sync:         { fr: 'Synchroniser', en: 'Sync' },
+    syncTip:      { fr: 'Synchronisation automatique via GitHub Gist (Auto-sync via GitHub Gist)', en: 'Automatic cloud sync via private GitHub Gist' },
+    syncTitle:    { fr: 'Synchronisation GitHub Gist', en: 'GitHub Gist Sync' },
+    syncLead:     { fr: 'Synchronisez automatiquement vos réponses et notes entre vos appareils grâce à un Gist secret sur votre compte GitHub.',
+                    en: 'Automatically sync your answers and notes across devices using a Secret Gist on your GitHub account.' },
+    syncStep1:    { fr: 'Créez un jeton GitHub avec uniquement la portée <code>gist</code> (sans expiration si vous le souhaitez) :',
+                    en: 'Create a GitHub token with only the <code>gist</code> scope (choose No expiration if you’d like):' },
+    syncCreateTok:{ fr: 'Créer un jeton GitHub (portée gist) ↗', en: 'Create GitHub token (gist scope) ↗' },
+    syncStep2:    { fr: 'Collez le jeton ci-dessous. Le site retrouve ou crée automatiquement le fichier <code>grammaire-progression.json</code>.',
+                    en: 'Paste the token below. The site automatically finds or creates <code>grammaire-progression.json</code>.' },
+    syncTokPh:    { fr: 'ghp_… ou github_pat_…', en: 'ghp_… or github_pat_…' },
+    syncConnect:  { fr: 'Connecter', en: 'Connect' },
+    syncConnecting:{ fr: 'Connexion…', en: 'Connecting…' },
+    syncNow:      { fr: 'Synchroniser maintenant', en: 'Sync now' },
+    syncSyncing:  { fr: 'Synchronisation…', en: 'Syncing…' },
+    syncSynced:   { fr: 'Synchronisé', en: 'Synced' },
+    syncOffline:  { fr: 'Hors ligne (enregistré localement)', en: 'Offline (saved locally)' },
+    syncErrShort: { fr: 'Erreur de synchro', en: 'Sync error' },
+    syncDisconnect:{ fr: 'Déconnecter', en: 'Disconnect' },
+    syncConnected:{ fr: 'Connecté à GitHub Gist', en: 'Connected to GitHub Gist' },
+    syncGistLink: { fr: 'Voir le Gist et l’historique ↗', en: 'View Gist & revision history ↗' },
+    syncLast:     { fr: 'Dernière synchronisation', en: 'Last synced' },
+    syncNever:    { fr: 'jamais', en: 'never' },
+    syncAutoNote: { fr: 'Vos réponses se sauvegardent automatiquement après chaque modification et se chargent à l’ouverture sur vos autres appareils. Votre jeton reste uniquement dans ce navigateur.',
+                    en: 'Your answers autosave in the background after every edit and load automatically when you open the site on other devices. Your token stays strictly in this browser.' },
+    syncPrivNote: { fr: 'Votre jeton n’est enregistré que dans ce navigateur (jamais dans le code ni dans les fichiers exportés).',
+                    en: 'Your token is stored only in this browser (never in the site code or exported JSON files).' },
+    syncErrEmpty: { fr: 'Veuillez coller votre jeton GitHub.', en: 'Please paste your GitHub token.' },
+    syncErrAuth:  { fr: 'Jeton invalide ou expiré. Vérifiez-le ou créez-en un nouveau.', en: 'Invalid or expired token. Check it or create a new one.' },
+    syncErrScope: { fr: 'Ce jeton n’a pas l’autorisation « gist » (ou la limite GitHub est atteinte).', en: 'This token lacks the “gist” permission (or GitHub rate limit was reached).' },
+    syncErrNet:   { fr: 'Impossible de joindre GitHub. Vérifiez votre connexion.', en: 'Could not reach GitHub. Check your connection.' },
     scTurn:       { fr: 'Page suivante / précédente', en: 'Next / previous page' },
     scTurnSub:    { fr: '— ou ⌥← / ⌥→ pendant la saisie', en: '— or ⌥← / ⌥→ while typing' },
     scTrans:      { fr: 'Traduction anglaise (gauche / droite)', en: 'English translation (side-by-side + UI)' },
@@ -76,28 +107,54 @@
 
   /* ───────────── Storage ───────────── */
   const STORE_KEY = 'gpf.v1';
+  const SYNC_KEY = 'gpf.sync.v1';
   const store = (() => {
-    const base = { answers: {}, notes: {}, en: false, last: null };
-    try { return Object.assign(base, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); }
-    catch { return base; }
+    const base = { answers: {}, notes: {}, en: false, last: null, meta: { answers: {}, notes: {} }, updatedAt: 0 };
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      const s = Object.assign(base, parsed);
+      s.answers = s.answers && typeof s.answers === 'object' ? s.answers : {};
+      s.notes = s.notes && typeof s.notes === 'object' ? s.notes : {};
+      s.meta = s.meta && typeof s.meta === 'object' ? s.meta : {};
+      s.meta.answers = s.meta.answers && typeof s.meta.answers === 'object' ? s.meta.answers : {};
+      s.meta.notes = s.meta.notes && typeof s.meta.notes === 'object' ? s.meta.notes : {};
+      return s;
+    } catch { return base; }
   })();
   const langNow = () => document.body.classList.contains('en-on') ? 'en' : 'fr';
   const U = k => UI[k][langNow()];
 
   let saveTimer;
-  function save(flash) {
+  let onLocalSave = null;
+  function writeLocal() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); }
+    catch (e) { console.warn('save failed', e); }
+  }
+  function save(flash, opts = {}) {
+    if (!opts.silent) store.updatedAt = Date.now();
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); if (flash) flashSaved(); }
-      catch (e) { console.warn('save failed', e); }
+      writeLocal();
+      if (flash) flashSaved('saved');
     }, 200);
+    if (!opts.noSync && onLocalSave) onLocalSave(!!flash);
   }
   let savedTimer;
-  function flashSaved() {
+  let savedKey = 'saved';
+  function flashSaved(key = 'saved', persist = false, isErr = false) {
     const el = $('#saved');
+    if (!el) return;
+    savedKey = key;
+    el.dataset.ui = key;
+    el.textContent = U(key);
+    el.classList.toggle('err', !!isErr);
     el.classList.add('on');
     clearTimeout(savedTimer);
-    savedTimer = setTimeout(() => el.classList.remove('on'), 900);
+    if (!persist) {
+      savedTimer = setTimeout(() => {
+        el.classList.remove('on');
+      }, key === 'syncSynced' ? 1400 : 900);
+    }
   }
 
   /* ───────────── Text helpers ───────────── */
@@ -451,7 +508,9 @@
     const bl = t.closest('.blank');
     if (bl) {
       const v = t.value;
+      const now = Date.now();
       if (v) store.answers[bl.dataset.key] = v; else delete store.answers[bl.dataset.key];
+      store.meta.answers[bl.dataset.key] = now;
       if (t.tagName === 'INPUT') sizeInput(t); else autosize(t);
       updateBlank(bl);
       const a = ANS[bl.dataset.key];
@@ -461,7 +520,9 @@
       });
       save(true);
     } else if (t.matches('textarea.notes')) {
+      const now = Date.now();
       if (t.value) store.notes[t.dataset.note] = t.value; else delete store.notes[t.dataset.note];
+      store.meta.notes[t.dataset.note] = now;
       save(true);
     }
   });
@@ -494,18 +555,24 @@
       }
       btn.dataset.confirm = '';
       lbl.textContent = U('clear');
+      const now = Date.now();
       ex.querySelectorAll('.blank').forEach(bl => {
         const f = bl.querySelector('input,textarea');
         f.value = ''; delete store.answers[bl.dataset.key];
+        store.meta.answers[bl.dataset.key] = now;
         if (f.tagName === 'INPUT') sizeInput(f); else autosize(f);
         updateBlank(bl);
       });
-      ex.querySelectorAll('textarea.notes').forEach(t => { t.value = ''; delete store.notes[t.dataset.note]; });
+      ex.querySelectorAll('textarea.notes').forEach(t => {
+        t.value = ''; delete store.notes[t.dataset.note];
+        store.meta.notes[t.dataset.note] = now;
+      });
       save(true);
     }
   });
 
   /* ───────────── Full UI translation sync ───────────── */
+  let renderSyncModal = null;
   function syncUI() {
     const l = langNow();
     $$('[data-ui]').forEach(el => {
@@ -535,12 +602,14 @@
         a.title = l === 'fr' ? plain(T(ch.title, 'en')) : plain(T(ch.title, 'fr'));
       }
     });
-    // Palette + help strings
+    // Palette + help + sync strings
     $('#palette-q').placeholder = UI.palPlaceholder[l];
     $('#palette-foot').innerHTML = `<span><kbd>↑</kbd> <kbd>↓</kbd> ${UI.palNav[l]}</span><span><kbd>↵</kbd> ${UI.palOpen[l]}</span><span><kbd>Esc</kbd> ${UI.palClose[l]}</span>`;
     $('#help-title').textContent = UI.shortcuts[l];
     $('#help-body').innerHTML = shortcutsHTML();
     $('#help-note').textContent = UI.helpNote[l];
+    $('#sync-title').textContent = UI.syncTitle[l];
+    if (renderSyncModal && $('#sync').classList.contains('open')) renderSyncModal();
     renderCrumb();
     renderPager();
     if (currentScreen == null) renderHome();
@@ -681,8 +750,11 @@
     return null;
   }
 
+  let booted = false;
+  let flushSync = null;
   function route() {
     document.body.classList.remove('nav-open');
+    if (booted && flushSync) flushSync();
     const scr = parseScreenHash(location.hash);
     if (!scr) {
       currentScreen = null;
@@ -700,8 +772,11 @@
     if (answersOn) $$('.exercise', content).forEach(ex => setRevealed(ex, true));
     setActiveChapter(scr.ch);
     syncUI();
-    store.last = `#/${scr.ch}/${scr.n}`;
-    save();
+    const nextLast = `#/${scr.ch}/${scr.n}`;
+    if (store.last !== nextLast) {
+      store.last = nextLast;
+      save(false, { noSync: !booted });
+    }
     document.title = `${plain(T(scr.chapter.title, langNow()))} — ${T(B.title, langNow())}`;
     window.scrollTo(0, 0);
   }
@@ -778,6 +853,446 @@
   help.addEventListener('mousedown', e => { if (e.target === help) closeHelp(); });
   $('#help-btn').addEventListener('click', openHelp);
 
+  /* ───────────── GitHub Gist Sync ───────────── */
+  const GIST_FILE = 'grammaire-progression.json';
+  const GIST_DESC = 'Grammaire progressive du français — progression';
+  const GIST_TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=Grammaire+progressive+sync';
+  const syncEl = $('#sync');
+  const syncBody = $('#sync-body');
+  const syncDot = $('#sync-dot');
+
+  const syncCfg = (() => {
+    try {
+      const c = JSON.parse(localStorage.getItem(SYNC_KEY) || '{}');
+      return { token: c.token || '', gistId: c.gistId || '', lastSync: c.lastSync || 0 };
+    } catch { return { token: '', gistId: '', lastSync: 0 }; }
+  })();
+  function saveSyncCfg() {
+    try {
+      if (syncCfg.token) localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg));
+      else localStorage.removeItem(SYNC_KEY);
+    } catch (e) { console.warn('sync cfg save failed', e); }
+  }
+
+  let syncStatus = syncCfg.token ? 'on' : ''; // '' | 'on' | 'busy' | 'err'
+  let syncMsg = { kind: '', key: '' };        // modal inline feedback
+  let syncDirty = false;
+  let syncTimer = null;
+  let syncInFlight = false;
+  let syncConnecting = false;
+  let syncPending = false;
+
+  function setSyncDot(st) {
+    syncStatus = st;
+    if (!syncDot) return;
+    syncDot.className = `sync-dot${st ? ' ' + st : ''}`;
+  }
+
+  function mergeFieldMap(localVals, remoteVals, localTs, remoteTs, localUpd, remoteUpd) {
+    const outVals = {};
+    const outTs = {};
+    let localChanged = false;
+    let remoteChanged = false;
+    const keys = new Set([
+      ...Object.keys(localVals || {}), ...Object.keys(remoteVals || {}),
+      ...Object.keys(localTs || {}), ...Object.keys(remoteTs || {})
+    ]);
+    for (const k of keys) {
+      const lv = (localVals && localVals[k]) || '';
+      const rv = (remoteVals && remoteVals[k]) || '';
+      const lt = (localTs && localTs[k]) || 0;
+      const rt = (remoteTs && remoteTs[k]) || 0;
+      let chosen = lv;
+      let ts = Math.max(lt, rt);
+      if (lv === rv) {
+        chosen = lv;
+      } else if (lt > 0 && rt > 0) {
+        chosen = rt > lt ? rv : lv;
+      } else if (lt > 0) {
+        if (lv !== '') chosen = lv;
+        else chosen = (remoteUpd > 0 && lt > remoteUpd) ? '' : rv;
+      } else if (rt > 0) {
+        if (rv !== '') chosen = rv;
+        else chosen = (localUpd > 0 && rt > localUpd) ? '' : lv;
+      } else {
+        if (lv && !rv) chosen = lv;
+        else if (rv && !lv) chosen = rv;
+        else chosen = remoteUpd > localUpd ? rv : lv;
+      }
+      if (chosen) outVals[k] = chosen;
+      if (ts > 0) outTs[k] = ts;
+      if (chosen !== lv) localChanged = true;
+      if (chosen !== rv) remoteChanged = true;
+    }
+    return { vals: outVals, ts: outTs, localChanged, remoteChanged };
+  }
+
+  function mergeStores(local, remote) {
+    if (!remote || typeof remote !== 'object') return { localChanged: false, remoteChanged: true };
+    const lu = local.updatedAt || 0;
+    const ru = remote.updatedAt || 0;
+    const ans = mergeFieldMap(local.answers, remote.answers, local.meta?.answers, remote.meta?.answers, lu, ru);
+    const nts = mergeFieldMap(local.notes, remote.notes, local.meta?.notes, remote.meta?.notes, lu, ru);
+    let localChanged = ans.localChanged || nts.localChanged;
+    let remoteChanged = ans.remoteChanged || nts.remoteChanged;
+
+    local.answers = ans.vals;
+    local.notes = nts.vals;
+    local.meta = { answers: ans.ts, notes: nts.ts };
+
+    if (ru > lu) {
+      if (remote.last && remote.last !== local.last) { local.last = remote.last; localChanged = true; }
+      if (typeof remote.en === 'boolean' && remote.en !== local.en) { local.en = remote.en; localChanged = true; }
+      if ((remote.theme === 'light' || remote.theme === 'dark') && remote.theme !== local.theme) {
+        local.theme = remote.theme; localChanged = true;
+      }
+    } else if (lu > ru) {
+      if (local.last !== remote.last || local.en !== remote.en || local.theme !== remote.theme) remoteChanged = true;
+    } else {
+      if (!local.last && remote.last) { local.last = remote.last; localChanged = true; }
+      if (local.last && !remote.last) remoteChanged = true;
+    }
+    local.updatedAt = Math.max(lu, ru, Date.now());
+    return { localChanged, remoteChanged };
+  }
+
+  function ghHeaders(token) {
+    return {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': `Bearer ${token}`,
+      'X-GitHub-Api-Version': '2022-11-28',
+    };
+  }
+  async function ghReq(url, token, opts = {}) {
+    let res;
+    try {
+      res = await fetch(url, Object.assign({ cache: 'no-store' }, opts, {
+        headers: Object.assign(ghHeaders(token), opts.headers || {}),
+      }));
+    } catch {
+      const err = new Error('network'); err.code = 'net'; throw err;
+    }
+    if (res.status === 401) { const err = new Error('auth'); err.code = 'auth'; throw err; }
+    if (res.status === 403) { const err = new Error('scope'); err.code = 'scope'; throw err; }
+    if (res.status === 404) { const err = new Error('notfound'); err.code = 'notfound'; throw err; }
+    if (!res.ok) { const err = new Error(`http_${res.status}`); err.code = 'net'; throw err; }
+    return res.json();
+  }
+
+  async function findGist(token) {
+    for (let page = 1; page <= 5; page++) {
+      const list = await ghReq(`https://api.github.com/gists?per_page=100&page=${page}`, token);
+      if (!Array.isArray(list) || !list.length) break;
+      const match = list.find(g => g.files && g.files[GIST_FILE]);
+      if (match) return match.id;
+      if (list.length < 100) break;
+    }
+    return null;
+  }
+
+  async function createGist(token) {
+    const data = await ghReq('https://api.github.com/gists', token, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        description: GIST_DESC,
+        public: false,
+        files: { [GIST_FILE]: { content: JSON.stringify(store, null, 2) } },
+      }),
+    });
+    return data.id;
+  }
+
+  async function readGistPayload(token, gistId) {
+    const data = await ghReq(`https://api.github.com/gists/${gistId}`, token);
+    const file = data.files && data.files[GIST_FILE];
+    if (!file) return null;
+    let raw = file.content || '';
+    if (file.truncated && file.raw_url) {
+      const r = await fetch(file.raw_url, { cache: 'no-store' });
+      if (!r.ok) { const err = new Error('raw_fetch'); err.code = 'net'; throw err; }
+      raw = await r.text();
+    }
+    try { return JSON.parse(raw); } catch { return null; }
+  }
+
+  async function patchGist(token, gistId, keepalive = false) {
+    const body = JSON.stringify({
+      files: { [GIST_FILE]: { content: JSON.stringify(store, null, 2) } },
+    });
+    const opts = {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+    };
+    if (keepalive && body.length < 60000) opts.keepalive = true;
+    await ghReq(`https://api.github.com/gists/${gistId}`, token, opts);
+  }
+
+  function errKeyOf(err) {
+    if (!err) return 'syncErrNet';
+    if (err.code === 'auth') return 'syncErrAuth';
+    if (err.code === 'scope') return 'syncErrScope';
+    return 'syncErrNet';
+  }
+
+  function applyPulledStore() {
+    writeLocal();
+    let langChanged = false;
+    if (store.en !== document.body.classList.contains('en-on')) {
+      document.body.classList.toggle('en-on', !!store.en);
+      $('#tg-en').setAttribute('aria-pressed', store.en ? 'true' : 'false');
+      langChanged = true;
+    }
+    if (store.theme && store.theme !== root.dataset.theme) applyTheme(store.theme);
+    if (currentScreen) {
+      hydrate();
+      $$('.blank', content).forEach(updateBlank);
+    } else {
+      renderHome();
+    }
+    if (langChanged) {
+      syncUI();
+      requestAnimationFrame(() => $$('.blank.line textarea', content).forEach(autosize));
+    }
+  }
+
+  async function pushGist(opts = {}) {
+    if (!syncCfg.token || !syncCfg.gistId) return;
+    clearTimeout(syncTimer);
+    syncTimer = null;
+    if (syncInFlight) { syncPending = true; return; }
+    syncInFlight = true;
+    syncDirty = false;
+    setSyncDot('busy');
+    if (opts.flash) flashSaved('syncSyncing', true);
+    try {
+      await patchGist(syncCfg.token, syncCfg.gistId, !!opts.keepalive);
+      syncCfg.lastSync = Date.now();
+      saveSyncCfg();
+      setSyncDot('on');
+      if (opts.flash) flashSaved('syncSynced');
+    } catch (err) {
+      if (err.code === 'notfound') {
+        try {
+          syncCfg.gistId = await createGist(syncCfg.token);
+          syncCfg.lastSync = Date.now();
+          saveSyncCfg();
+          setSyncDot('on');
+          if (opts.flash) flashSaved('syncSynced');
+        } catch (err2) {
+          syncDirty = true;
+          setSyncDot('err');
+          flashSaved(navigator.onLine ? 'syncErrShort' : 'syncOffline', true, true);
+          syncMsg = { kind: 'err', key: errKeyOf(err2) };
+        }
+      } else {
+        syncDirty = true;
+        setSyncDot('err');
+        flashSaved(navigator.onLine ? 'syncErrShort' : 'syncOffline', true, true);
+        syncMsg = { kind: 'err', key: errKeyOf(err) };
+      }
+    } finally {
+      syncInFlight = false;
+      if (syncEl.classList.contains('open')) renderSyncModal();
+      if (syncPending) {
+        syncPending = false;
+        pushGist({ flash: opts.flash });
+      }
+    }
+  }
+
+  async function pullAndSync(opts = {}) {
+    if (!syncCfg.token) return;
+    if (syncInFlight) { syncPending = true; return; }
+    syncInFlight = true;
+    setSyncDot('busy');
+    if (opts.flash) flashSaved('syncSyncing', true);
+    try {
+      if (!syncCfg.gistId) {
+        const found = await findGist(syncCfg.token);
+        syncCfg.gistId = found || await createGist(syncCfg.token);
+        saveSyncCfg();
+      }
+      let remote;
+      try {
+        remote = await readGistPayload(syncCfg.token, syncCfg.gistId);
+      } catch (err) {
+        if (err.code === 'notfound') {
+          const found = await findGist(syncCfg.token);
+          syncCfg.gistId = found || await createGist(syncCfg.token);
+          saveSyncCfg();
+          remote = found ? await readGistPayload(syncCfg.token, syncCfg.gistId) : null;
+        } else {
+          throw err;
+        }
+      }
+      const { localChanged, remoteChanged } = mergeStores(store, remote);
+      if (localChanged) applyPulledStore();
+      else writeLocal();
+      if (remoteChanged || syncDirty || !remote) {
+        await patchGist(syncCfg.token, syncCfg.gistId);
+        syncDirty = false;
+      }
+      syncCfg.lastSync = Date.now();
+      saveSyncCfg();
+      setSyncDot('on');
+      syncMsg = opts.fromModal ? { kind: 'ok', key: 'syncSynced' } : { kind: '', key: '' };
+      if (opts.flash) flashSaved('syncSynced');
+    } catch (err) {
+      setSyncDot('err');
+      syncMsg = { kind: 'err', key: errKeyOf(err) };
+      if (opts.flash || !opts.silentErr) {
+        flashSaved(navigator.onLine ? 'syncErrShort' : 'syncOffline', true, true);
+      }
+      if (opts.rethrow) throw err;
+    } finally {
+      syncInFlight = false;
+      if (syncEl.classList.contains('open')) renderSyncModal();
+      if (syncPending) {
+        syncPending = false;
+        pushGist({ flash: true });
+      }
+    }
+  }
+
+  function schedulePush(flash) {
+    if (!syncCfg.token) return;
+    syncDirty = true;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => {
+      pushGist({ flash });
+    }, 2500);
+  }
+  onLocalSave = flash => schedulePush(flash);
+  flushSync = () => {
+    if (syncCfg.token && syncDirty) pushGist({ keepalive: true });
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && syncCfg.token && syncDirty) {
+      writeLocal();
+      pushGist({ keepalive: true });
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    if (syncCfg.token && syncDirty) {
+      writeLocal();
+      pushGist({ keepalive: true });
+    }
+  });
+  window.addEventListener('online', () => {
+    if (syncCfg.token && (syncDirty || syncStatus === 'err')) pullAndSync({ flash: true });
+  });
+
+  function formatLastSync(ts, l) {
+    if (!ts) return UI.syncNever[l];
+    try {
+      return new Intl.DateTimeFormat(l === 'fr' ? 'fr-FR' : 'en-US', {
+        dateStyle: 'medium', timeStyle: 'short',
+      }).format(new Date(ts));
+    } catch { return new Date(ts).toLocaleString(); }
+  }
+
+  renderSyncModal = function () {
+    const l = langNow();
+    $('#sync-title').textContent = UI.syncTitle[l];
+    const msgHtml = syncMsg.key
+      ? `<p class="sync-msg ${syncMsg.kind}">${esc(UI[syncMsg.key][l])}</p>`
+      : '';
+    if (!syncCfg.token || syncConnecting) {
+      syncBody.innerHTML = `
+        <p class="sync-lead">${UI.syncLead[l]}</p>
+        <ol class="sync-steps">
+          <li>${UI.syncStep1[l]}<br><a href="${GIST_TOKEN_URL}" target="_blank" rel="noopener noreferrer">${UI.syncCreateTok[l]}</a></li>
+          <li>${UI.syncStep2[l]}</li>
+        </ol>
+        ${msgHtml}
+        <form class="sync-form" id="sync-form">
+          <input class="sync-input" id="sync-token" type="password" autocomplete="off" spellcheck="false" placeholder="${esc(UI.syncTokPh[l])}"${syncConnecting ? ' disabled' : ''}>
+          <div class="sync-actions">
+            <button type="submit" class="sync-primary" id="sync-connect-btn"${syncInFlight || syncConnecting ? ' disabled' : ''}>${syncConnecting ? UI.syncConnecting[l] : UI.syncConnect[l]}</button>
+          </div>
+        </form>
+        <p class="fine">${UI.syncPrivNote[l]}</p>`;
+    } else {
+      const gistUrl = syncCfg.gistId ? `https://gist.github.com/${encodeURIComponent(syncCfg.gistId)}` : 'https://gist.github.com/';
+      syncBody.innerHTML = `
+        <div class="sync-meta">
+          <div><strong>${UI.syncConnected[l]}</strong></div>
+          <div>${UI.syncLast[l]} : ${esc(formatLastSync(syncCfg.lastSync, l))}</div>
+          <div><a href="${gistUrl}" target="_blank" rel="noopener noreferrer">${UI.syncGistLink[l]}</a></div>
+        </div>
+        ${msgHtml}
+        <div class="sync-actions" style="margin-bottom:12px">
+          <button type="button" class="sync-primary" id="sync-now-btn"${syncInFlight ? ' disabled' : ''}>${syncInFlight ? UI.syncSyncing[l] : UI.syncNow[l]}</button>
+          <button type="button" class="sync-danger" id="sync-disconnect-btn">${UI.syncDisconnect[l]}</button>
+        </div>
+        <p class="fine">${UI.syncAutoNote[l]}</p>`;
+    }
+  };
+
+  function openSync() {
+    syncMsg = { kind: '', key: '' };
+    renderSyncModal();
+    syncEl.classList.add('open');
+    const inp = $('#sync-token');
+    if (inp) inp.focus();
+  }
+  function closeSync() { syncEl.classList.remove('open'); }
+  syncEl.addEventListener('mousedown', e => { if (e.target === syncEl) closeSync(); });
+  $('#sync-btn').addEventListener('click', openSync);
+  $('#saved').addEventListener('click', () => {
+    if ($('#saved').classList.contains('err')) openSync();
+  });
+
+  syncBody.addEventListener('submit', async e => {
+    e.preventDefault();
+    const inp = $('#sync-token');
+    if (!inp) return;
+    const token = inp.value.trim();
+    if (!token) {
+      syncMsg = { kind: 'err', key: 'syncErrEmpty' };
+      renderSyncModal();
+      return;
+    }
+    const prev = Object.assign({}, syncCfg);
+    syncCfg.token = token;
+    syncCfg.gistId = '';
+    syncConnecting = true;
+    syncMsg = { kind: '', key: '' };
+    renderSyncModal();
+    try {
+      await pullAndSync({ flash: true, fromModal: true, rethrow: true });
+    } catch {
+      Object.assign(syncCfg, prev);
+      saveSyncCfg();
+      setSyncDot(syncCfg.token ? 'on' : '');
+    } finally {
+      syncConnecting = false;
+      renderSyncModal();
+    }
+  });
+
+  syncBody.addEventListener('click', e => {
+    if (e.target.id === 'sync-now-btn') {
+      syncMsg = { kind: '', key: '' };
+      pullAndSync({ flash: true, fromModal: true });
+    } else if (e.target.id === 'sync-disconnect-btn') {
+      clearTimeout(syncTimer);
+      syncCfg.token = '';
+      syncCfg.gistId = '';
+      syncCfg.lastSync = 0;
+      syncDirty = false;
+      saveSyncCfg();
+      setSyncDot('');
+      const el = $('#saved');
+      if (el) { el.classList.remove('on', 'err'); }
+      syncMsg = { kind: '', key: '' };
+      renderSyncModal();
+    }
+  });
+
   /* ───────────── Keyboard ───────────── */
   const isTyping = el => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
   const held = {};
@@ -786,6 +1301,10 @@
     if (pal.classList.contains('open')) return;
     const typing = isTyping(e.target);
     const k = e.key;
+    if (syncEl.classList.contains('open')) {
+      if (k === 'Escape') closeSync();
+      return;
+    }
     if ((e.metaKey || e.ctrlKey) && !e.altKey && k.toLowerCase() === 'k') { e.preventDefault(); openPalette(); return; }
     if (k === 'Escape') {
       if (help.classList.contains('open')) closeHelp();
@@ -849,8 +1368,15 @@
     const f = importInput.files[0]; if (!f) return;
     try {
       const data = JSON.parse(await f.text());
-      Object.assign(store.answers, data.answers || {});
-      Object.assign(store.notes, data.notes || {});
+      const now = Date.now();
+      for (const [k, v] of Object.entries(data.answers || {})) {
+        store.answers[k] = v;
+        store.meta.answers[k] = now;
+      }
+      for (const [k, v] of Object.entries(data.notes || {})) {
+        store.notes[k] = v;
+        store.meta.notes[k] = now;
+      }
       save(true);
       if (currentScreen) { hydrate(); $$('.blank', content).forEach(updateBlank); }
       else renderHome();
@@ -863,7 +1389,10 @@
   renderSidebar();
   if (store.en) { document.body.classList.add('en-on'); $('#tg-en').setAttribute('aria-pressed', 'true'); }
   applyTheme(store.theme || (darkMQ.matches ? 'dark' : 'light'));
+  setSyncDot(syncCfg.token ? 'on' : '');
   route();
+  booted = true;
+  if (syncCfg.token) pullAndSync({ silentErr: true });
   window.addEventListener('resize', () => { if (currentScreen) $$('.blank.line textarea', content).forEach(autosize); });
-  window.__gpf = { ANS, INDEX, SCREENS, CH_SCREENS, store, norm, stateOf };
+  window.__gpf = { ANS, INDEX, SCREENS, CH_SCREENS, store, norm, stateOf, sync: { cfg: syncCfg, mergeStores, pullAndSync, pushGist } };
 })();
