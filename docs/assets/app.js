@@ -258,6 +258,12 @@
     : '';
 
   /* ───────────── Single-language block renderer (used independently for Left=FR and Right=EN) ───────────── */
+  function mEn(v, tag = 'div') {
+    if (!v || typeof v === 'string') return '';
+    const en = T(v, 'en');
+    if (!en || plain(en) === plain(T(v, 'fr'))) return '';
+    return `<${tag} class="m-en" lang="en">${md(en, 'en', {})}</${tag}>`;
+  }
   function renderSide(b, lang, ctx) {
     const fn = S[b.t];
     return fn ? fn(b, lang, ctx) : '';
@@ -265,19 +271,19 @@
   const renderListSide = (list, lang, ctx) => (list || []).map(b => renderSide(b, lang, ctx)).join('');
 
   const S = {
-    box: (b, l, c) => `<div class="box">${md(T(b, l), l, c)}</div>`,
-    p: (b, l, c) => `<p class="p">${iconHtml(b)}${md(T(b, l), l, c)}</p>`,
-    h: (b, l, c) => `<h3 class="h">${md(T(b, l), l, c)}</h3>`,
-    section: (b, l, c) => `<h2 class="h">${md(T(b, l), l, c)}</h2>`,
-    li: (b, l, c) => `<div class="li">${iconHtml(b)}${md(T(b, l), l, c)}</div>`,
-    ex: (b, l, c) => `<div class="ex${b.indent === 0 ? ' indent-0' : b.indent ? ' indent-2' : ''}">${iconHtml(b)}${md(T(b, l), l, c)}</div>`,
-    label: (b, l, c) => `<div class="label">${md(T(b, l), l, c)}</div>`,
-    aside: (b, l, c) => `<div class="aside-note">${md(T(b, l), l, c)}</div>`,
-    item: (b, l, c) => `<div class="item">${b.n != null ? `<span class="num">${b.n}.</span>` : ''}${iconHtml(b)}${md(T(b, l), l, c)}</div>`,
-    line: (b, l, c) => `<div class="line">${iconHtml(b)}${md(T(b, l), l, c)}</div>`,
+    box: (b, l, c) => `<div class="box">${md(T(b, l), l, c)}${l === 'fr' ? mEn(b) : ''}</div>`,
+    p: (b, l, c) => `<p class="p">${iconHtml(b)}${md(T(b, l), l, c)}${l === 'fr' ? mEn(b, 'span') : ''}</p>`,
+    h: (b, l, c) => `<h3 class="h">${md(T(b, l), l, c)}${l === 'fr' ? mEn(b, 'span') : ''}</h3>`,
+    section: (b, l, c) => `<h2 class="h">${md(T(b, l), l, c)}${l === 'fr' ? mEn(b, 'span') : ''}</h2>`,
+    li: (b, l, c) => `<div class="li">${iconHtml(b)}${md(T(b, l), l, c)}${l === 'fr' ? mEn(b) : ''}</div>`,
+    ex: (b, l, c) => `<div class="ex${b.indent === 0 ? ' indent-0' : b.indent ? ' indent-2' : ''}">${iconHtml(b)}${md(T(b, l), l, c)}${l === 'fr' ? mEn(b) : ''}</div>`,
+    label: (b, l, c) => `<div class="label">${md(T(b, l), l, c)}${l === 'fr' ? mEn(b, 'span') : ''}</div>`,
+    aside: (b, l, c) => `<div class="aside-note">${md(T(b, l), l, c)}${l === 'fr' ? mEn(b) : ''}</div>`,
+    item: (b, l, c) => `<div class="item">${b.n != null ? `<span class="num">${b.n}.</span>` : ''}${iconHtml(b)}${md(T(b, l), l, c)}${l === 'fr' ? mEn(b) : ''}</div>`,
+    line: (b, l, c) => `<div class="line">${iconHtml(b)}${md(T(b, l), l, c)}${l === 'fr' ? mEn(b) : ''}</div>`,
     brace: (b, l, c) => `<div class="braces">${b.groups.map(g =>
-      `<div class="brace"><div class="lead">${md(T(g.lead, l), l, c)}</div><div class="items">${
-        g.items.map(it => `<div>${md(T(it, l), l, c)}</div>`).join('')}</div></div>`).join('')}</div>`,
+      `<div class="brace"><div class="lead">${md(T(g.lead, l), l, c)}${l === 'fr' ? mEn(g.lead) : ''}</div><div class="items">${
+        g.items.map(it => `<div>${md(T(it, l), l, c)}${l === 'fr' ? mEn(it) : ''}</div>`).join('')}</div></div>`).join('')}</div>`,
     cols: (b, l, c) => {
       const n = b.cols.length;
       const style = `--n:${n}${b.sizes ? `;--cols:${b.sizes}` : ''}`;
@@ -296,11 +302,11 @@
     table: (b, l, c) => {
       const wide = b.rows[0] && b.rows[0].length >= 5;
       return `<div class="table-wrap"><table class="t${wide ? ' compact' : ''}">${
-        b.head ? `<thead><tr>${b.head.map(h => `<th>${md(T(h, l), l, c)}</th>`).join('')}</tr></thead>` : ''
-      }<tbody>${b.rows.map(r => `<tr>${r.map(v => `<td>${md(T(v, l), l, c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        b.head ? `<thead><tr>${b.head.map(h => `<th>${md(T(h, l), l, c)}${l === 'fr' ? mEn(h) : ''}</th>`).join('')}</tr></thead>` : ''
+      }<tbody>${b.rows.map(r => `<tr>${r.map(v => `<td>${md(T(v, l), l, c)}${l === 'fr' ? mEn(v) : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     },
     frame: (b, l, c) => `<div class="ex-frame">${
-      b.title ? `<div class="ex-frame-title">${md(T(b.title, l), l, c)}</div>` : ''
+      b.title ? `<div class="ex-frame-title">${md(T(b.title, l), l, c)}${l === 'fr' ? mEn(b.title, 'span') : ''}</div>` : ''
     }${renderListSide(b.body, l, c)}</div>`,
     notes: (b, l) => l === 'fr'
       ? `<textarea class="notes" data-note="${esc(b.id)}" data-ph-fr="${esc(T(b.placeholder, 'fr') || 'Vos notes…')}" data-ph-en="${esc(T(b.placeholder, 'en') || 'Your notes…')}" rows="${b.rows || 2}" spellcheck="false" placeholder="${esc(T(b.placeholder, 'fr') || 'Vos notes…')}"></textarea>`
@@ -314,7 +320,7 @@
       }
       return `<span class="ref">${txt}</span>`;
     }).join('')}</div>`,
-    img: (b, l) => `<figure class="img"><img src="${esc((B.assetBase || '') + b.src)}" alt="${esc(T(b.alt, l))}" loading="lazy">${b.caption ? `<figcaption>${esc(T(b.caption, l))}</figcaption>` : ''}</figure>`,
+    img: (b, l) => `<figure class="img"><img src="${esc((B.assetBase || '') + b.src)}" alt="${esc(T(b.alt, l))}" loading="lazy">${b.caption ? `<figcaption>${esc(T(b.caption, l))}${l === 'fr' ? mEn(b.caption, 'span') : ''}</figcaption>` : ''}</figure>`,
   };
 
   /* ───────────── Screen pagination & index ───────────── */
@@ -341,7 +347,7 @@
       const head = (l, tools) => `<div class="ex-head">
         <span class="ex-no${b.recap ? ' recap' : ''}" data-tip="${b.recap ? 'recapTip' : ''}" title="${b.recap ? UI.recapTip.fr : ''}">${b.n}</span>
         ${b.free ? `<span class="ex-free" data-tip="freeTip" title="${UI.freeTip.fr}">»</span>` : ''}
-        <div class="ex-instr">${md(T(b.instr, l), l, exCtx)}</div>
+        <div class="ex-instr">${md(T(b.instr, l), l, exCtx)}${l === 'fr' ? mEn(b.instr) : ''}</div>
         ${tools ? `<div class="ex-tools">
           <button data-act="reveal" data-ui="showAns" data-tip="showAnsTip"><span class="u-lbl">Réponses</span></button>
           <button data-act="clear" data-ui="clear" data-tip="clearTip"><span class="u-lbl">Effacer</span></button>
@@ -377,6 +383,7 @@
             part: ci,
             parts: chunks.length,
             blocks,
+            hasExercises: blocks.some(b => b.t === 'exercise'),
             isFirstOfCh: n === 1,
           };
           if (ci === 0) PAGE_SCREEN[p.id] = scr;
@@ -404,8 +411,8 @@
       const ch = scr.chapter, p = scr.page;
       const headFr = `<div class="screen-head">
         ${scr.isFirstOfCh
-          ? `<div class="kicker">${chKicker(ch, 'fr')}</div><h1>${md(T(ch.title, 'fr'), 'fr', {})}</h1><h2>${md(T(p.title, 'fr'), 'fr', {})}</h2>`
-          : `<h2>${md(T(p.title, 'fr'), 'fr', {})}</h2>`}
+          ? `<div class="kicker">${chKicker(ch, 'fr')}</div><h1>${md(T(ch.title, 'fr'), 'fr', {})}${mEn(ch.title, 'span')}</h1><h2>${md(T(p.title, 'fr'), 'fr', {})}${mEn(p.title, 'span')}</h2>`
+          : `<h2>${md(T(p.title, 'fr'), 'fr', {})}${mEn(p.title, 'span')}</h2>`}
       </div>`;
       const headEn = `<div class="screen-head">
         ${scr.isFirstOfCh
@@ -639,6 +646,8 @@
     document.body.classList.toggle('en-on', on);
     store.en = on; save();
     $('#tg-en').setAttribute('aria-pressed', on);
+    const mEnBtn = $('#m-tg-en');
+    if (mEnBtn) mEnBtn.setAttribute('aria-pressed', on);
     syncUI();
     requestAnimationFrame(() => $$('.blank.line textarea', content).forEach(autosize));
   }
@@ -646,6 +655,8 @@
     answersOn = on;
     $$('.exercise', content).forEach(ex => setRevealed(ex, on));
     $('#tg-ans').setAttribute('aria-pressed', on);
+    const mAnsBtn = $('#m-tg-ans');
+    if (mAnsBtn) mAnsBtn.setAttribute('aria-pressed', on);
   }
   $('#tg-en').addEventListener('click', () => setEn(!document.body.classList.contains('en-on')));
   $('#tg-ans').addEventListener('click', () => setAnswers(!answersOn));
@@ -690,12 +701,14 @@
 
   function renderCrumb() {
     const el = $('#crumb');
-    if (!currentScreen) { el.textContent = ''; return; }
+    if (!currentScreen) { el.innerHTML = ''; return; }
     const l = langNow();
     const total = CH_SCREENS[currentScreen.ch].length;
     const ch = currentScreen.chapter;
     const prefix = typeof ch.n === 'number' ? `${UI.chapter[l]} ${ch.n}` : T(ch.label, l);
-    el.textContent = `${prefix} · ${plain(T(ch.title, l))}  (${currentScreen.n}/${total})`;
+    const shortPrefix = typeof ch.n === 'number' ? `Ch. ${ch.n}` : (ch.short && ch.short !== '·' ? ch.short : T(ch.label, l));
+    el.innerHTML = `<span class="crumb-full">${esc(`${prefix} · ${plain(T(ch.title, l))}  (${currentScreen.n}/${total})`)}</span>`
+      + `<span class="crumb-m">${esc(`${shortPrefix} · ${currentScreen.n}/${total}`)}</span>`;
   }
 
   function renderPager() {
@@ -706,12 +719,17 @@
     const prev = SCREENS[currentScreen.globalIdx - 1];
     const next = SCREENS[currentScreen.globalIdx + 1];
     const total = CH_SCREENS[currentScreen.ch].length;
+    const enOn = document.body.classList.contains('en-on');
     el.innerHTML = `
-      ${prev ? `<a href="#/${prev.ch}/${prev.n}" data-tip="prev" title="${UI.prev.en}">← ${UI.prev[l]} <kbd>←</kbd></a>`
-             : `<a href="#/">← ${UI.contents[l]}</a>`}
+      ${prev ? `<a class="pg-nav pg-prev" href="#/${prev.ch}/${prev.n}" data-tip="prev" title="${UI.prev.en}" aria-label="${UI.prev[l]}"><span class="pg-arr" aria-hidden="true">←</span><span class="pg-lbl">${UI.prev[l]}</span> <kbd>←</kbd></a>`
+             : `<a class="pg-nav pg-prev" href="#/" aria-label="${UI.contents[l]}"><span class="pg-arr" aria-hidden="true">←</span><span class="pg-lbl">${UI.contents[l]}</span></a>`}
       <span class="pager-mid">${currentScreen.n} / ${total}</span>
-      ${next ? `<a href="#/${next.ch}/${next.n}" data-tip="next" title="${UI.next.en}">${UI.next[l]} → <kbd>→</kbd></a>`
-             : `<span class="dis">${UI.next[l]} →</span>`}`;
+      <div class="m-dock">
+        <button type="button" class="m-pill" id="m-tg-en" aria-pressed="${enOn}" data-m-act="en">${UI.translate[l]}</button>
+        ${currentScreen.hasExercises ? `<button type="button" class="m-pill" id="m-tg-ans" aria-pressed="${answersOn}" data-m-act="ans">${UI.answers[l]}</button>` : ''}
+      </div>
+      ${next ? `<a class="pg-nav pg-next" href="#/${next.ch}/${next.n}" data-tip="next" title="${UI.next.en}" aria-label="${UI.next[l]}"><span class="pg-lbl">${UI.next[l]}</span><span class="pg-arr" aria-hidden="true">→</span> <kbd>→</kbd></a>`
+             : `<span class="pg-nav pg-next dis" aria-disabled="true"><span class="pg-lbl">${UI.next[l]}</span><span class="pg-arr" aria-hidden="true">→</span></span>`}`;
   }
 
   const filled = keys => (keys || []).filter(k => (store.answers[k] || '').trim()).length;
@@ -1356,12 +1374,173 @@
   });
   window.addEventListener('blur', () => { held.t = held.a = 0; });
 
-  /* ───────────── Mobile nav ───────────── */
+  /* ───────────── Mobile nav, thumb dock, tap-to-peek & swipe navigation ───────────── */
   $('#menu-btn').addEventListener('click', () => document.body.classList.toggle('nav-open'));
   $('#nav-close').addEventListener('click', () => document.body.classList.remove('nav-open'));
   const navScrim = $('#nav-scrim');
   if (navScrim) navScrim.addEventListener('click', () => document.body.classList.remove('nav-open'));
   $('#side-nav').addEventListener('click', e => { if (e.target.closest('a')) document.body.classList.remove('nav-open'); });
+
+  const mobileMQ = matchMedia('(max-width: 720px)');
+
+  // Bottom thumb-bar pills: tap to toggle, press & hold (>320ms) to peek
+  (() => {
+    const pager = $('#pager');
+    let act = null;
+    let downAt = 0;
+    let wasOn = false;
+    let handledPointer = false;
+    const M_HOLD_MS = 320;
+    pager.addEventListener('pointerdown', e => {
+      const btn = e.target.closest('[data-m-act]');
+      if (!btn || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      act = btn.dataset.mAct;
+      downAt = performance.now();
+      wasOn = act === 'en' ? document.body.classList.contains('en-on') : answersOn;
+      handledPointer = true;
+      if (act === 'en') setEn(!wasOn);
+      else setAnswers(!wasOn);
+    });
+    const finishHold = () => {
+      if (!act) return;
+      const dur = performance.now() - downAt;
+      const cur = act;
+      act = null;
+      if (dur > M_HOLD_MS) {
+        if (cur === 'en') setEn(wasOn);
+        else setAnswers(wasOn);
+      }
+      setTimeout(() => { handledPointer = false; }, 0);
+    };
+    window.addEventListener('pointerup', finishHold);
+    window.addEventListener('pointercancel', finishHold);
+    // Keyboard / synthetic click fallback (when pointerdown didn't fire)
+    pager.addEventListener('click', e => {
+      const btn = e.target.closest('[data-m-act]');
+      if (!btn) return;
+      if (handledPointer) { handledPointer = false; return; }
+      if (btn.dataset.mAct === 'en') setEn(!document.body.classList.contains('en-on'));
+      else setAnswers(!answersOn);
+    });
+  })();
+
+  // Mobile tap-to-peek: tap any French sentence/block to peek its English right underneath
+  let justSwipedAt = 0;
+  const PEEK_SEL = '.item, .line, .ex, .li, .box, .p, .h, .aside-note, .ex-instr, .brace, .screen-head';
+  content.addEventListener('click', e => {
+    if (!mobileMQ.matches || document.body.classList.contains('en-on')) return;
+    if (performance.now() - justSwipedAt < 350) return;
+    if (e.target.closest('input, textarea, button, a, .blank, .ex-tools, .table-wrap')) return;
+    const sel = window.getSelection && window.getSelection();
+    if (sel && sel.toString().trim()) return;
+    const target = e.target.closest(PEEK_SEL);
+    if (!target || !target.querySelector('.m-en')) return;
+    target.classList.toggle('m-peek');
+  });
+
+  // Mobile horizontal side-swipe between pages (with rubber-band feedback & edge cue)
+  (() => {
+    const main = $('#main');
+    const hint = document.createElement('div');
+    hint.className = 'swipe-hint';
+    hint.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(hint);
+
+    let sx = 0, sy = 0, st = 0, dx = 0, locked = null, tracking = false;
+    function canScrollHoriz(el, deltaX) {
+      let cur = el;
+      while (cur && cur !== main && cur !== document.body) {
+        if (cur.scrollWidth > cur.clientWidth + 2) {
+          const ov = getComputedStyle(cur).overflowX;
+          if (ov === 'auto' || ov === 'scroll') {
+            if (deltaX < 0 && cur.scrollLeft + cur.clientWidth < cur.scrollWidth - 2) return true;
+            if (deltaX > 0 && cur.scrollLeft > 2) return true;
+          }
+        }
+        cur = cur.parentElement;
+      }
+      return false;
+    }
+
+    main.addEventListener('touchstart', e => {
+      if (!currentScreen || e.touches.length !== 1) return;
+      if (document.body.classList.contains('nav-open') || $('.overlay.open')) return;
+      if (e.target.closest('input, textarea, select')) return;
+      const t = e.touches[0];
+      // Leave screen edges free for iOS/Android system back-swipe
+      if (t.clientX < 22 || t.clientX > window.innerWidth - 22) return;
+      sx = t.clientX; sy = t.clientY; st = Date.now(); dx = 0; locked = null; tracking = true;
+      content.style.transition = 'none';
+    }, { passive: true });
+
+    main.addEventListener('touchmove', e => {
+      if (!tracking || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const cx = t.clientX - sx;
+      const cy = t.clientY - sy;
+      if (!locked) {
+        if (Math.hypot(cx, cy) < 12) return;
+        if (Math.abs(cx) > Math.abs(cy) * 1.35 && !canScrollHoriz(e.target, cx)) {
+          locked = 'h';
+        } else {
+          locked = 'v';
+          tracking = false;
+          content.style.transition = '';
+          return;
+        }
+      }
+      if (locked === 'h') {
+        dx = cx;
+        const dir = dx < 0 ? 1 : -1;
+        const target = SCREENS[currentScreen.globalIdx + dir];
+        const damp = target ? 0.32 : 0.1;
+        content.style.transform = `translateX(${Math.round(dx * damp)}px)`;
+        const l = langNow();
+        if (target && Math.abs(dx) > 18) {
+          hint.textContent = dir > 0 ? `${UI.next[l]} →` : `← ${UI.prev[l]}`;
+          hint.dataset.side = dir > 0 ? 'right' : 'left';
+          hint.classList.toggle('ready', Math.abs(dx) >= 56);
+          hint.classList.add('show');
+        } else {
+          hint.classList.remove('show', 'ready');
+        }
+      }
+    }, { passive: true });
+
+    const endSwipe = (canceled) => {
+      if (!tracking) return;
+      tracking = false;
+      hint.classList.remove('show', 'ready');
+      if (locked !== 'h') { content.style.transition = ''; content.style.transform = ''; return; }
+      justSwipedAt = performance.now();
+      const dt = Date.now() - st;
+      const dir = dx < 0 ? 1 : -1;
+      const target = SCREENS[currentScreen.globalIdx + dir];
+      const commit = !canceled && target && (Math.abs(dx) >= 56 || (Math.abs(dx) >= 34 && dt < 260));
+      if (commit) {
+        content.style.transition = 'transform .14s ease-out, opacity .14s ease-out';
+        content.style.transform = `translateX(${dir > 0 ? -36 : 36}px)`;
+        content.style.opacity = '0';
+        setTimeout(() => {
+          content.style.transition = 'none';
+          content.style.transform = `translateX(${dir > 0 ? 24 : -24}px)`;
+          stepScreen(dir);
+          requestAnimationFrame(() => {
+            content.style.transition = 'transform .18s ease-out, opacity .18s ease-out';
+            content.style.transform = '';
+            content.style.opacity = '';
+            setTimeout(() => { content.style.transition = ''; }, 200);
+          });
+        }, 120);
+      } else {
+        content.style.transition = 'transform .18s ease-out';
+        content.style.transform = '';
+        setTimeout(() => { content.style.transition = ''; }, 200);
+      }
+    };
+    main.addEventListener('touchend', () => endSwipe(false), { passive: true });
+    main.addEventListener('touchcancel', () => endSwipe(true), { passive: true });
+  })();
 
   /* ───────────── Boot ───────────── */
   prepare();

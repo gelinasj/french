@@ -713,6 +713,15 @@ figure.img figcaption { font: 12.5px/18px var(--sans); color: var(--ink-subtle);
 .sync-msg.ok { color: var(--primary); }
 
 .nav-scrim { display: none; }
+.m-en { display: none; }
+.m-dock { display: none; }
+.crumb-m { display: none; }
+.swipe-hint { display: none; }
+
+@keyframes mEnIn {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: none; }
+}
 
 /* ───────────── Responsive ───────────── */
 @media (max-width: 1120px) {
@@ -784,11 +793,27 @@ figure.img figcaption { font: 12.5px/18px var(--sans); color: var(--ink-subtle);
 }
 @media (max-width: 720px) {
   body { font-size: 16px; line-height: 25px; }
-  .stage { padding: 0 14px; }
-  .bar { gap: 10px; font-size: 13px; }
+  .stage { padding: 0 16px; }
+  .bar {
+    gap: 10px;
+    font-size: 13.5px;
+    background: color-mix(in srgb, var(--canvas) 94%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  /* Move Translation & Answers out of top-right corner into the bottom thumb dock */
+  #tg-en, #tg-ans { display: none; }
+  .bar .crumb {
+    display: block;
+    font: 12.5px/18px var(--sans);
+    color: var(--ink-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+  .crumb-full { display: none; }
+  .crumb-m { display: inline; }
   .u-btn { min-height: 36px; padding: 6px 2px; }
   .saved { font-size: 11.5px; }
-  .reader { padding: 14px 0 20px; }
+  .reader { padding: 14px 0 24px; touch-action: pan-y; }
   .screen-head { margin-bottom: 14px; }
   .screen-head h1 { font-size: 23px; line-height: 29px; }
   .screen-head h2 { font-size: 18.5px; line-height: 24px; }
@@ -799,19 +824,126 @@ figure.img figcaption { font: 12.5px/18px var(--sans); color: var(--ink-subtle);
   .home-list .t { font-size: 16.5px; line-height: 22px; }
   .home-list .t small { font-size: 13.5px; line-height: 19px; }
 
-  /* Bilingual mode stacks neatly beneath each French block on phones */
+  /* Mobile interlinear translation: quiet sans-serif gloss right under each French line/item
+     (no giant duplicate exercise blocks stacked below) */
   body.en-on .split { display: block; }
   body.en-on .split > .fr { padding-right: 0; }
-  body.en-on .split > .en {
-    padding-left: 12px;
-    border-left: 2px solid var(--hairline);
-    margin: 4px 0 10px;
-    font-size: 14.5px;
-    line-height: 21px;
+  body.en-on .split > .en { display: none !important; }
+
+  body.en-on .m-en,
+  .m-peek .m-en {
+    display: block;
+    font: 400 13.5px/19.5px var(--sans);
+    color: var(--ink-en);
+    margin-top: 3px;
+    letter-spacing: 0;
+    text-transform: none;
+    animation: mEnIn .15s ease-out;
+  }
+  .m-en b, .m-en strong { font-weight: 500; color: var(--ink); }
+  .m-en i, .m-en em { font-style: italic; }
+  .m-en .gap { font-weight: 500; }
+
+  /* Context-tuned interlinear spacing so every block looks book-like & natural */
+  .screen-head h1 .m-en,
+  .screen-head h2 .m-en { margin-top: 2px; font-size: 14px; line-height: 20px; }
+  .h .m-en { margin-top: 2px; font-size: 13.5px; line-height: 19px; }
+  .box .m-en {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid var(--hairline);
+  }
+  .ex-instr .m-en { margin-top: 3px; }
+  .item .m-en, .line .m-en { margin-top: 3px; margin-bottom: 5px; }
+  .ex-frame-title .m-en { margin-top: 2px; font-size: 12px; line-height: 17px; }
+  .label .m-en { margin-top: 1px; font-size: 11.5px; line-height: 16px; }
+  .brace .m-en { font-size: 12.5px; line-height: 17px; margin-top: 1px; margin-bottom: 3px; }
+  table.t th .m-en, table.t td .m-en { font-size: 12px; line-height: 16px; margin-top: 2px; }
+
+  /* Single-line tap-to-peek accent when global translation is off */
+  body:not(.en-on) .m-peek > .m-en,
+  body:not(.en-on) .m-peek .m-en {
+    padding-left: 9px;
+    border-left: 2px solid var(--primary-soft);
   }
 
+  /* Bottom thumb dock: arrows + Translation & Answers pills right in thumb reach */
+  .pager-bar {
+    gap: 8px;
+    padding: 8px 0 max(10px, env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--canvas) 94%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .pager-mid, .pg-lbl { display: none; }
+  .pager-bar .pg-nav {
+    min-width: 44px;
+    min-height: 40px;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--ink-muted);
+  }
+  .pager-bar .pg-nav:active { background: var(--fill-sunken); color: var(--primary); }
+  .m-dock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+  }
+  .pager-bar .m-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    background: var(--fill-sunken);
+    font: 500 13px/18px var(--sans);
+    color: var(--ink-muted);
+    white-space: nowrap;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    transition: background-color .15s, border-color .15s, color .15s;
+  }
+  .pager-bar .m-pill[aria-pressed="true"] {
+    background: var(--primary-tint);
+    border-color: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  /* Directional edge cue during horizontal swipe between pages */
+  .swipe-hint {
+    display: block;
+    position: fixed;
+    top: 50%;
+    z-index: 30;
+    transform: translateY(-50%);
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .10);
+    font: 500 12.5px/16px var(--sans);
+    color: var(--ink-muted);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .swipe-hint[data-side="left"] { left: 12px; }
+  .swipe-hint[data-side="right"] { right: 12px; }
+  .swipe-hint.show { opacity: .88; }
+  .swipe-hint.ready { opacity: 1; color: var(--primary); border-color: var(--primary-soft); }
+
   /* Prevent overflow in lessons & exercises */
-  .box { padding: 10px 12px; font-size: 15.5px; line-height: 23px; }
+  .box { padding: 11px 13px; font-size: 15.5px; line-height: 23px; }
   .ex { padding-left: 14px; }
   .ex.indent-0 { padding-left: 8px; }
   .ex.indent-2 { padding-left: 22px; }
@@ -822,7 +954,7 @@ figure.img figcaption { font: 12.5px/18px var(--sans); color: var(--ink-subtle);
   .brace .items div { white-space: normal; }
   .cols { grid-template-columns: 1fr; row-gap: 6px; }
   .cols.rows[data-order="cols"] > .cell { order: var(--o); }
-  .table-wrap { -webkit-overflow-scrolling: touch; margin: 4px -2px 8px; }
+  .table-wrap { -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; margin: 4px -2px 8px; }
   table.t { font-size: 14px; line-height: 20px; }
   table.t.compact td { white-space: normal; }
 
@@ -831,8 +963,8 @@ figure.img figcaption { font: 12.5px/18px var(--sans); color: var(--ink-subtle);
   .ex-instr { font-size: 15px; line-height: 22px; flex: 1 1 200px; }
   .ex-tools { margin-left: auto; gap: 14px; font-size: 13px; }
   .ex-tools button { min-height: 32px; padding: 4px 2px; }
-  .item { padding-left: 20px; margin-bottom: 8px; }
-  .line { margin-bottom: 7px; }
+  .item { padding-left: 20px; margin-bottom: 10px; }
+  .line { margin-bottom: 8px; }
   .ex-frame { padding: 10px 12px 6px; }
   .word-blank { white-space: normal; }
   .blank { white-space: normal; max-width: 100%; }
@@ -861,10 +993,11 @@ figure.img figcaption { font: 12.5px/18px var(--sans); color: var(--ink-subtle);
   .sync-input { font-size: 16px; }
 }
 @media (max-width: 400px) {
-  .bar { gap: 8px; font-size: 12.5px; }
-  .stage { padding: 0 12px; }
+  .bar { gap: 8px; font-size: 13px; }
+  .stage { padding: 0 14px; }
+  .pager-bar .m-pill { padding: 6px 13px; font-size: 12.5px; }
 }
 @media print {
-  .nav, .nav-scrim, .bar, .pager-bar, .ex-tools { display: none !important; }
+  .nav, .nav-scrim, .bar, .pager-bar, .ex-tools, .swipe-hint { display: none !important; }
   .stage { padding: 0; }
 }
