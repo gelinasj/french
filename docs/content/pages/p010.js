@@ -30,6 +30,7 @@ BOOK.page({
       fr: '*– **Vous êtes** prêt, Max ?* (moins familier)\n*– **Tu es** prêt, Max ?* (plus familier)',
       en: '*– **Are you** ready, Max?* (less familiar)\n*– **Are you** ready, Max?* (more familiar)' },
 
+    { t: 'break' },
     { t: 'h',
       fr: '« Il » et « Elle » renvoient à une personne ou à une chose :',
       en: '“Il” (he/it) and “Elle” (she/it) refer to a person or to a thing:' },

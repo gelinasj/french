@@ -37,6 +37,7 @@ BOOK.page({
         { fr: '*hollandais.*', en: '*Dutch.*' } ] }
     ] },
 
+    { t: 'break' },
     { t: 'h', fr: '« À », « De », « Chez »', en: '“À”, “De”, “Chez”' },
     { t: 'cols', cols: [
       [

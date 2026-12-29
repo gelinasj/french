@@ -45,6 +45,7 @@ BOOK.page({
           en: '– Are you tired or feeling fine? – [[I am tired.]]' }
       ] },
 
+    { t: 'break' },
     { t: 'exercise', n: 3, id: 'p9e3',
       instr: { fr: 'Complétez le dialogue avec « à », « de », « chez ».',
                en: 'Complete the dialogue with “à”, “de”, “chez”.' },
@@ -61,6 +62,7 @@ BOOK.page({
           en: 'Paul: – Me, I am [[from]] Lyon, but I am very often [[in]] Paris on business.' }
       ] },
 
+    { t: 'break' },
     { t: 'exercise', n: 4, id: 'p9e4',
       instr: { fr: 'Faites l’exercice selon le modèle. Présentez-vous.',
                en: 'Do the exercise following the model. Introduce yourself.' },
@@ -90,6 +92,7 @@ BOOK.page({
           placeholder: { fr: 'Présentez-vous…', en: 'Introduce yourself…' } }
       ] },
 
+    { t: 'break' },
     { t: 'exercise', n: 5, id: 'p9e5', free: true,
       instr: { fr: 'Répondez librement aux questions.', en: 'Answer the questions freely.' },
       body: [

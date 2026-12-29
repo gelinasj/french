@@ -49,6 +49,7 @@ BOOK.page({
         ] }
       ] },
 
+    { t: 'break' },
     { t: 'exercise', n: 3, id: 'p11e3',
       instr: { fr: 'Complétez avec « être » et les pronoms manquants.',
                en: 'Complete with “être” and the missing pronouns.' },
@@ -85,6 +86,7 @@ BOOK.page({
         { t: 'line', fr: 'Grosses bises ! Léa', en: 'Lots of love! Léa' }
       ] },
 
+    { t: 'break' },
     { t: 'exercise', n: 5, id: 'p11e5',
       instr: { fr: 'Répondez aux questions à partir du texte.',
                en: 'Answer the questions based on the text.' },

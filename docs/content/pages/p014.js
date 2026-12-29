@@ -48,6 +48,7 @@ BOOK.page({
       fr: 'Le « **-s** » et le « **-x** » ne se prononcent pas : *Ils sont grand<s>s</s> et rou<s>x</s>.*',
       en: 'The “**-s**” and the “**-x**” are not pronounced: *They are tall and red-haired* (grand<s>s</s>, rou<s>x</s>).' },
 
+    { t: 'break' },
     { t: 'h',
       fr: '« **-al** »/« **-au** » deviennent « **-aux** » :',
       en: '“**-al**”/“**-au**” become “**-aux**”:' },
@@ -91,6 +92,7 @@ BOOK.page({
       fr: '*Paul, Anne et Marie sont **bruns** et ils sont **beaux**.*',
       en: '*Paul, Anne and Marie are **dark-haired** (bruns) and they are **good-looking** (beaux).*' },
 
+    { t: 'break' },
     { t: 'h',
       fr: '**Les adjectifs de couleur s’accordent** au pluriel, sauf dans certains cas :',
       en: '**Color adjectives agree** in the plural, except in certain cases:' },

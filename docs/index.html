@@ -10,7 +10,6 @@
   <link rel="preload" href="assets/fonts/fira400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
   <script>
-    // apply the theme before first paint (saved choice, else the system setting)
     (function () {
       var t; try { t = JSON.parse(localStorage.getItem('gpf.v1') || '{}').theme; } catch (e) {}
       if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -21,59 +20,58 @@
   <meta name="theme-color" content="#181a17" media="(prefers-color-scheme: dark)">
 </head>
 <body>
-  <header class="topbar">
-    <button class="chip icon menu-btn" id="menu-btn" aria-label="Menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <a class="brand" href="#/">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#8aa37e" d="M20.5 3.5C11 3.5 4.5 7.6 4.5 14.6c0 1.9.5 3.5 1.4 4.8C7.4 13.9 11 10.3 16 8.2c-4.1 2.7-7 6.4-8.4 11.5 1.2.6 2.6.8 4 .8 6.9 0 8.9-7.4 8.9-17z"/></svg>
-      <span class="full">Grammaire progressive</span><small>Intermédiaire</small>
-    </a>
-    <div class="spacer"></div>
-    <span class="saved" id="saved">Enregistré</span>
-    <button class="search-btn" id="search-btn" aria-label="Aller à…">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <span>Aller à…</span><kbd>⌘K</kbd>
-    </button>
-    <button class="chip" id="tg-en" aria-pressed="false" title="Traduction anglaise (T)"><span class="lbl">Traduction</span><span class="lbl-sm">EN</span><kbd>T</kbd></button>
-    <button class="chip" id="tg-ans" aria-pressed="false" title="Afficher les réponses (A)"><span class="lbl">Réponses</span><span class="lbl-sm">Rép.</span><kbd>A</kbd></button>
-    <button class="chip icon theme-btn" id="tg-theme" aria-label="Thème clair / sombre (D)" title="Thème clair / sombre (D)">
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
-  </header>
-
-  <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <nav id="side-nav"></nav>
-      <div class="side-foot">
-        <button id="help-btn">Raccourcis clavier</button>
-        <button id="export-btn">Exporter la progression</button>
-        <button id="import-btn">Importer la progression</button>
+  <div class="frame-app">
+    <aside class="nav" id="nav">
+      <div class="nav-top">
+        <a class="book-title" href="#/" data-ui="brand" data-tip="brandTip">Grammaire progressive</a>
+        <button class="nav-close" id="nav-close" aria-label="Close">×</button>
+      </div>
+      <ol class="chapters" id="side-nav"></ol>
+      <div class="nav-tools">
+        <button class="u-link" id="search-btn" data-ui="jump" data-tip="jumpTip"><span class="u-lbl">Aller à…</span> <kbd>⌘K</kbd></button>
+        <button class="u-link" id="help-btn" data-ui="shortcuts" data-tip="shortcutsTip"><span class="u-lbl">Raccourcis</span> <kbd>?</kbd></button>
+        <button class="u-link" id="export-btn" data-ui="export" data-tip="exportTip"><span class="u-lbl">Exporter</span></button>
+        <button class="u-link" id="import-btn" data-ui="import" data-tip="importTip"><span class="u-lbl">Importer</span></button>
         <input type="file" id="import-file" accept="application/json" hidden>
       </div>
     </aside>
-    <main id="main">
-      <div class="content" id="content"></div>
-    </main>
-  </div>
 
-  <div class="overlay" id="palette" role="dialog" aria-label="Aller à">
-    <div class="dialog">
-      <div class="palette-input">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input id="palette-q" type="text" placeholder="Chapitre, page, exercice, notion…" autocomplete="off" spellcheck="false">
-      </div>
-      <ul class="palette-list" id="palette-list"></ul>
-      <div class="palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span><span><kbd>Échap</kbd> fermer</span></div>
+    <div class="stage">
+      <header class="bar">
+        <button class="u-btn menu-btn" id="menu-btn" aria-label="Menu" data-ui="chapters" data-tip="chaptersTip">
+          <span class="u-lbl">Chapitres</span>
+        </button>
+        <div class="crumb" id="crumb"></div>
+        <div class="spacer"></div>
+        <span class="saved" id="saved" data-ui="saved">Enregistré</span>
+        <button class="u-btn" id="tg-en" aria-pressed="false" data-ui="translate" data-tip="translateTip"><span class="u-lbl">Traduction</span> <kbd>T</kbd></button>
+        <button class="u-btn" id="tg-ans" aria-pressed="false" data-ui="answers" data-tip="answersTip"><span class="u-lbl">Réponses</span> <kbd>A</kbd></button>
+        <button class="u-btn" id="tg-theme" data-ui="theme" data-tip="themeTip"><span class="u-lbl">Sombre</span> <kbd>D</kbd></button>
+      </header>
+
+      <main class="reader" id="main">
+        <div class="sheet" id="content"></div>
+      </main>
+
+      <footer class="pager-bar" id="pager"></footer>
     </div>
   </div>
 
-  <div class="overlay" id="help" role="dialog" aria-label="Raccourcis">
+  <div class="overlay" id="palette" role="dialog" aria-label="Jump to">
+    <div class="dialog">
+      <div class="palette-input">
+        <input id="palette-q" type="text" placeholder="Chapitre, leçon, exercice…" autocomplete="off" spellcheck="false">
+      </div>
+      <ul class="palette-list" id="palette-list"></ul>
+      <div class="palette-foot" id="palette-foot"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="help" role="dialog" aria-label="Shortcuts">
     <div class="dialog help">
-      <h3>Raccourcis</h3>
+      <h3 id="help-title">Raccourcis</h3>
       <div id="help-body"></div>
-      <p class="fine">Appuyez brièvement pour basculer ; maintenez la touche pour un aperçu qui disparaît au relâchement.</p>
+      <p class="fine" id="help-note"></p>
     </div>
   </div>
 

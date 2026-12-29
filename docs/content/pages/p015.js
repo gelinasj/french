@@ -42,6 +42,7 @@ BOOK.page({
         ] }
       ] },
 
+    { t: 'break' },
     { t: 'exercise', n: 3, id: 'p15e3',
       instr: { fr: 'Mettez au pluriel selon le modèle.', en: 'Put into the plural following the model.' },
       body: [
@@ -79,6 +80,7 @@ BOOK.page({
         ] }
       ] },
 
+    { t: 'break' },
     { t: 'exercise', n: 5, id: 'p15e5',
       instr: { fr: 'Transformez selon le modèle.', en: 'Transform following the model.' },
       body: [

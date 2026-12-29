@@ -64,6 +64,7 @@ Text must match the book **exactly** (spelling, accents, punctuation, French spa
 { t: 'section', fr, en }                    // second blue section heading on the same page
 { t: 'label', fr, en }                      // small column label ("masculin", "singulier")
 { t: 'aside', fr, en }                      // small shaded rule box beside examples ("Règle générale : …")
+{ t: 'break' }                              // screen break so each view fits on one screen without scrolling
 ```
 
 `ex` accepts `indent: true` for examples indented further than usual.

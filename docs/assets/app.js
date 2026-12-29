@@ -1,12 +1,78 @@
-/* Grammaire progressive — reader app (no build step, no dependencies). */
+/* Grammaire progressive — quiet paginated reader with full bilingual UI & split view. */
 (() => {
   'use strict';
 
   const B = window.BOOK;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const main = $('#main');
   const content = $('#content');
+
+  /* ───────────── Bilingual UI strings (every non-book word translates with T) ───────────── */
+  const UI = {
+    brand:        { fr: 'Grammaire progressive', en: 'Progressive Grammar' },
+    brandTip:     { fr: 'Sommaire (Contents)', en: 'Table of contents' },
+    level:        { fr: 'Niveau intermédiaire', en: 'Intermediate level' },
+    chapters:     { fr: 'Chapitres', en: 'Chapters' },
+    chaptersTip:  { fr: 'Ouvrir les chapitres (Open chapters)', en: 'Open chapters' },
+    chapter:      { fr: 'Chapitre', en: 'Chapter' },
+    translate:    { fr: 'Traduction', en: 'English' },
+    translateTip: { fr: 'Traduction anglaise — T (Show English, hold to peek)', en: 'Hide English translation (T, hold to peek)' },
+    answers:      { fr: 'Réponses', en: 'Answers' },
+    answersTip:   { fr: 'Afficher les réponses — A (Show answers, hold to peek)', en: 'Hide answers (A, hold to peek)' },
+    themeDark:    { fr: 'Sombre', en: 'Dark' },
+    themeLight:   { fr: 'Clair', en: 'Light' },
+    themeTip:     { fr: 'Thème clair / sombre — D (Light / dark theme)', en: 'Switch light / dark theme (D)' },
+    saved:        { fr: 'Enregistré', en: 'Saved' },
+    jump:         { fr: 'Aller à…', en: 'Jump to…' },
+    jumpTip:      { fr: 'Aller à un chapitre ou exercice — ⌘K (Jump to…)', en: 'Jump to a chapter, lesson, or exercise (⌘K)' },
+    shortcuts:    { fr: 'Raccourcis', en: 'Shortcuts' },
+    shortcutsTip: { fr: 'Raccourcis clavier — ? (Keyboard shortcuts)', en: 'Keyboard shortcuts (?)' },
+    export:       { fr: 'Exporter', en: 'Export' },
+    exportTip:    { fr: 'Exporter votre progression (Export saved progress)', en: 'Export saved progress as JSON' },
+    import:       { fr: 'Importer', en: 'Import' },
+    importTip:    { fr: 'Importer une sauvegarde (Import saved progress)', en: 'Import saved progress from JSON' },
+    prev:         { fr: 'Précédent', en: 'Previous' },
+    next:         { fr: 'Suivant', en: 'Next' },
+    contents:     { fr: 'Sommaire', en: 'Contents' },
+    resume:       { fr: 'Reprendre là où vous vous êtes arrêté', en: 'Resume where you left off' },
+    seeAlso:      { fr: 'Voir aussi', en: 'See also' },
+    showAns:      { fr: 'Réponses', en: 'Answers' },
+    showAnsTip:   { fr: 'Afficher les réponses (Show answers)', en: 'Show/hide answers for this exercise' },
+    clear:        { fr: 'Effacer', en: 'Clear' },
+    clearTip:     { fr: 'Effacer vos réponses (Clear your answers)', en: 'Clear your answers for this exercise' },
+    confirm:      { fr: 'Confirmer ?', en: 'Confirm?' },
+    answerTag:    { fr: 'Corrigé', en: 'Answer' },
+    sampleTag:    { fr: 'Suggestion', en: 'Sample' },
+    lesson:       { fr: 'Leçon', en: 'Lesson' },
+    exercises:    { fr: 'Exercices', en: 'Exercises' },
+    exercise:     { fr: 'Exercice', en: 'Exercise' },
+    point:        { fr: 'Point', en: 'Topic' },
+    recapTip:     { fr: 'Exercice récapitulatif (Review exercise)', en: 'Review exercise (combining earlier points)' },
+    freeTip:      { fr: 'Production libre ou guidée (Open / creative exercise)', en: 'Open / creative exercise' },
+    warnTip:      { fr: 'Mise en garde (Watch out)', en: 'Watch out' },
+    noteTip:      { fr: 'Remarque phonétique (Pronunciation note)', en: 'Pronunciation note' },
+    palPlaceholder:{ fr: 'Chapitre, leçon, exercice…', en: 'Chapter, lesson, exercise…' },
+    palEmpty:     { fr: 'Aucun résultat', en: 'No matches' },
+    palNav:       { fr: 'naviguer', en: 'navigate' },
+    palOpen:      { fr: 'ouvrir', en: 'open' },
+    palClose:     { fr: 'fermer', en: 'close' },
+    helpNote:     { fr: 'Appuyez brièvement sur T ou A pour basculer ; maintenez la touche pour un aperçu momentané.',
+                    en: 'Tap T or A to toggle; press and hold either key for a momentary peek that disappears on release.' },
+    homeNote:     { fr: 'Votre progression est enregistrée dans ce navigateur. Utilisez « Exporter » pour la sauvegarder.',
+                    en: 'Your progress is saved in this browser. Use “Export” in the menu to back it up.' },
+    invalidFile:  { fr: 'Fichier invalide.', en: 'Invalid file.' },
+    scTurn:       { fr: 'Page suivante / précédente', en: 'Next / previous page' },
+    scTurnSub:    { fr: '— ou ⌥← / ⌥→ pendant la saisie', en: '— or ⌥← / ⌥→ while typing' },
+    scTrans:      { fr: 'Traduction anglaise (gauche / droite)', en: 'English translation (side-by-side + UI)' },
+    scHold:       { fr: '— appui long : aperçu', en: '— hold to peek' },
+    scAns:        { fr: 'Afficher les réponses', en: 'Show exercise answers' },
+    scWhile:      { fr: 'Les mêmes, pendant la saisie', en: 'Same toggles while typing in a blank' },
+    scJump:       { fr: 'Aller à un chapitre ou exercice', en: 'Jump to a chapter, lesson, or exercise' },
+    scEnter:      { fr: 'Champ suivant', en: 'Next blank' },
+    scEsc:        { fr: 'quitte le champ', en: 'leaves the blank' },
+    scTheme:      { fr: 'Thème clair / sombre', en: 'Light / dark theme' },
+    scHelp:       { fr: 'Afficher cette aide', en: 'Show this help' },
+  };
 
   /* ───────────── Storage ───────────── */
   const STORE_KEY = 'gpf.v1';
@@ -15,6 +81,9 @@
     try { return Object.assign(base, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); }
     catch { return base; }
   })();
+  const langNow = () => document.body.classList.contains('en-on') ? 'en' : 'fr';
+  const U = k => UI[k][langNow()];
+
   let saveTimer;
   function save(flash) {
     clearTimeout(saveTimer);
@@ -31,7 +100,7 @@
     savedTimer = setTimeout(() => el.classList.remove('on'), 900);
   }
 
-  /* ───────────── Text ───────────── */
+  /* ───────────── Text helpers ───────────── */
   const T = (v, lang) => v == null ? '' : typeof v === 'string' ? v : (v[lang] ?? v.fr ?? '');
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const frTypo = s => s
@@ -39,14 +108,37 @@
     .replace(/ :/g, '\u00A0:')
     .replace(/« /g, '«\u00A0');
   const plain = s => String(s || '')
-    .replace(/\[\[_?~?([^\]|]*)[^\]]*\]\]/g, '…')
+    .replace(/\[\[_?~?&?(?:#\S+\s+)?([^\]|]*)[^\]]*\]\]/g, '…')
     .replace(/\{\{(.*?)\}\}/g, '$1')
     .replace(/\*+/g, '').replace(/<[^>]+>/g, '').replace(/\n/g, ' ');
 
+  function emphasis(s) {
+    const stack = [];
+    const tag = { i: ['<i>', '</i>'], b: ['<b>', '</b>'] };
+    const toggle = t => {
+      const at = stack.lastIndexOf(t);
+      if (at === -1) { stack.push(t); return tag[t][0]; }
+      const above = stack.splice(at);
+      let out = above.slice().reverse().map(x => tag[x][1]).join('');
+      above.slice(1).forEach(x => { stack.push(x); out += tag[x][0]; });
+      return out;
+    };
+    const out = s.replace(/\*{1,3}/g, run => {
+      if (run.length === 1) return toggle('i');
+      if (run.length === 2) return toggle('b');
+      const bi = stack.includes('b'), ii = stack.includes('i');
+      if (bi && ii) return stack[stack.length - 1] === 'b' ? toggle('b') + toggle('i') : toggle('i') + toggle('b');
+      if (bi) return toggle('b') + toggle('i');
+      if (ii) return toggle('i') + toggle('b');
+      return toggle('i') + toggle('b');
+    });
+    return out + stack.reverse().map(x => tag[x][1]).join('');
+  }
+
+  /* ───────────── Blanks & Answer Registry ───────────── */
   const ANS = {};        // key -> { alts, open, line, prev?, next?, group? }
-  const GROUPS = {};     // set group -> keys (answers in any order, each used once)
-  const EX_KEYS = {};    // exercise id -> graded keys
-  const PAGE_KEYS = {};  // page id -> graded keys
+  const GROUPS = {};     // set group -> keys
+  const CH_KEYS = {};    // chapter n -> graded keys
 
   function blank(inner, ctx) {
     let line = false, open = false, link = false;
@@ -59,51 +151,23 @@
     const alts = inner.split('|').map(x => x.trim()).filter(Boolean);
     const key = `${ctx.ex}-${ctx.n++}`;
     ANS[key] = { alts, open, line };
-    if (group) { ANS[key].group = group; (GROUPS[group] = GROUPS[group] || []).push(key); }
     if (link && ctx.lastKey) { ANS[key].prev = ctx.lastKey; ANS[ctx.lastKey].next = key; }
     ctx.lastKey = key;
-    if (!open) {
-      (EX_KEYS[ctx.ex] = EX_KEYS[ctx.ex] || []).push(key);
-      (PAGE_KEYS[ctx.pageId] = PAGE_KEYS[ctx.pageId] || []).push(key);
-    }
+    if (group) { ANS[key].group = group; (GROUPS[group] = GROUPS[group] || []).push(key); }
+    if (!open) (CH_KEYS[ctx.ch.n] = CH_KEYS[ctx.ch.n] || []).push(key);
     const shown = esc(frTypo(alts[0] || ''));
     const cls = `blank${line ? ' line' : ''}${open ? ' open' : ''}`;
+    const tagAttr = `data-tag-kind="${open ? 'sample' : 'answer'}" data-tag="${open ? UI.sampleTag.fr : UI.answerTag.fr}"`;
     if (line) {
-      return `<span class="${cls}" data-key="${key}"><textarea rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Réponse"></textarea><span class="ans">${shown}</span></span>`;
+      return `<span class="${cls}" data-key="${key}"><textarea rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Answer"></textarea><span class="ans" ${tagAttr}>${shown}</span></span>`;
     }
     const w = Math.max(3, ...alts.map(a => a.length)) + 1.5;
-    return `<span class="${cls}" data-key="${key}" data-w="${w}"><input type="text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Réponse" style="width:${w}ch"><span class="ans">${shown}</span></span>`;
+    return `<span class="${cls}" data-key="${key}" data-w="${w}"><input type="text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Answer" style="width:${w}ch"><span class="ans" ${tagAttr}>${shown}</span></span>`;
   }
   function gap(inner) {
     const t = inner.replace(/^_?~?&?/, '').replace(/^#\S+\s+/, '').split('|')[0].trim();
     return t ? `<span class="gap">${t}</span>` : '<span class="gap">…</span>';
   }
-  /* *italic* / **bold** with arbitrary nesting (e.g. "***Elle est** belle*", "*Je suis **à***"),
-     always producing well-formed HTML. */
-  function emphasis(s) {
-    const stack = [];
-    const tag = { i: ['<i>', '</i>'], b: ['<b>', '</b>'] };
-    const toggle = t => {
-      const at = stack.lastIndexOf(t);
-      if (at === -1) { stack.push(t); return tag[t][0]; }
-      const above = stack.splice(at);           // t and everything opened after it
-      let out = above.slice().reverse().map(x => tag[x][1]).join('');
-      above.slice(1).forEach(x => { stack.push(x); out += tag[x][0]; });
-      return out;
-    };
-    const out = s.replace(/\*{1,3}/g, run => {
-      if (run.length === 1) return toggle('i');
-      if (run.length === 2) return toggle('b');
-      // "***": close whatever is open (innermost first), otherwise open italic then bold
-      const bi = stack.includes('b'), ii = stack.includes('i');
-      if (bi && ii) return stack[stack.length - 1] === 'b' ? toggle('b') + toggle('i') : toggle('i') + toggle('b');
-      if (bi) return toggle('b') + toggle('i');
-      if (ii) return toggle('i') + toggle('b');
-      return toggle('i') + toggle('b');
-    });
-    return out + stack.reverse().map(x => tag[x][1]).join('');
-  }
-
   function md(s, lang, ctx) {
     if (!s) return '';
     const toks = [];
@@ -113,7 +177,6 @@
     if (lang === 'fr') s = frTypo(s);
     s = s.replace(/\n/g, '<br>');
     if (lang === 'fr') {
-      // Keep word-suffix blanks (e.g. « prêt[[e]] ») and immediately-following punctuation glued to the blank
       return s.replace(/([\p{L}\p{N}’'-]*)\u0000(\d+)\u0000(\u202F?[?!;.,…])?/gu, (_, pre, i, post) => {
         const b = blank(toks[i], ctx);
         const isLine = toks[i][0] === '_';
@@ -129,150 +192,166 @@
     note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>',
     warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>'
   };
-  const ICON_TITLE = { note: 'Remarque phonétique', warn: 'Mise en garde' };
-  const withIcon = (b, html) => b.icon
-    ? `<div class="has-icon"><span class="block-icon" title="${ICON_TITLE[b.icon] || ''}">${ICON[b.icon] || ''}</span>${html}</div>`
-    : html;
+  const iconHtml = b => b.icon
+    ? `<span class="block-icon" data-tip="${b.icon === 'warn' ? 'warnTip' : 'noteTip'}" title="${UI[b.icon === 'warn' ? 'warnTip' : 'noteTip'].fr}">${ICON[b.icon] || ''}</span>`
+    : '';
 
-  /* ───────────── Rendering ───────────── */
-  const INDEX = [];       // palette entries
-  const ID_CHAPTER = {};  // element id -> chapter number
-
-  function pair(cls, v, ctx, preFr = '', preEn = '') {
-    return `<div class="pair ${cls}"><div class="fr" lang="fr">${preFr}${md(T(v, 'fr'), 'fr', ctx)}</div><div class="en" lang="en">${preEn}${md(T(v, 'en'), 'en', ctx)}</div></div>`;
+  /* ───────────── Single-language block renderer (used independently for Left=FR and Right=EN) ───────────── */
+  function renderSide(b, lang, ctx) {
+    const fn = S[b.t];
+    return fn ? fn(b, lang, ctx) : '';
   }
-  const blocks = (list, ctx) => (list || []).map(b => {
-    const fn = R[b.t];
-    if (!fn) { console.warn('Unknown block', b); return ''; }
-    return fn(b, ctx);
-  }).join('');
+  const renderListSide = (list, lang, ctx) => (list || []).map(b => renderSide(b, lang, ctx)).join('');
 
-  function addIndex(entry, ctx) {
-    entry.chapter = ctx.ch.n;
-    entry.page = ctx.page.page;
-    entry.href = `#/${ctx.ch.n}/${entry.id}`;
-    ID_CHAPTER[entry.id] = ctx.ch.n;
-    INDEX.push(entry);
-  }
-
-  const R = {
-    box: (b, c) => `<div class="box">${pair('', b, c)}</div>`,
-    p: (b, c) => withIcon(b, pair('p', b, c)),
-    h: (b, c) => {
-      const id = `${c.page.id}-h${++c.h}`;
-      addIndex({ id, kind: 'Point', fr: plain(T(b, 'fr')), en: plain(T(b, 'en')) }, c);
-      return `<h3 class="h" id="${id}">${md(T(b, 'fr'), 'fr', c)}<span class="en-sub" lang="en">${md(T(b, 'en'), 'en', c)}</span></h3>`;
-    },
-    section: (b, c) => {
-      const id = `${c.page.id}-s${++c.s}`;
-      addIndex({ id, kind: 'Leçon', fr: plain(T(b, 'fr')), en: plain(T(b, 'en')), section: true }, c);
-      c.page._sections.push({ id, title: b });
-      return `<h2 class="section-title" id="${id}">${md(T(b, 'fr'), 'fr', c)}<span class="en-sub" lang="en">${md(T(b, 'en'), 'en', c)}</span></h2>`;
-    },
-    li: (b, c) => withIcon(b, pair('li', b, c)),
-    ex: (b, c) => withIcon(b, pair(`ex${b.indent === 0 ? ' indent-0' : b.indent ? ' indent-2' : ''}`, b, c)),
-    aside: (b, c) => `<div class="aside-note">${pair('', b, c)}</div>`,
-    label: (b, c) => pair('label', b, c),
-    item: (b, c) => withIcon(b, pair('item', b, c,
-      b.n != null ? `<span class="num">${b.n}.</span>` : '',
-      b.n != null ? `<span class="num">${b.n}.</span>` : '')),
-    line: (b, c) => withIcon(b, pair('line', b, c)),
-    brace: (b, c) => {
-      const side = lang => `<div class="braces">${b.groups.map(g =>
-        `<div class="brace"><div class="lead">${md(T(g.lead, lang), lang, c)}</div><div class="items">${
-          g.items.map(it => `<div>${md(T(it, lang), lang, c)}</div>`).join('')}</div></div>`).join('')}</div>`;
-      return withIcon(b, `<div class="pair brace-pair"><div class="fr" lang="fr">${side('fr')}</div><div class="en" lang="en">${side('en')}</div></div>`);
-    },
-    cols: (b, c) => {
+  const S = {
+    box: (b, l, c) => `<div class="box">${md(T(b, l), l, c)}</div>`,
+    p: (b, l, c) => `<p class="p">${iconHtml(b)}${md(T(b, l), l, c)}</p>`,
+    h: (b, l, c) => `<h3 class="h">${md(T(b, l), l, c)}</h3>`,
+    section: (b, l, c) => `<h2 class="h">${md(T(b, l), l, c)}</h2>`,
+    li: (b, l, c) => `<div class="li">${iconHtml(b)}${md(T(b, l), l, c)}</div>`,
+    ex: (b, l, c) => `<div class="ex${b.indent === 0 ? ' indent-0' : b.indent ? ' indent-2' : ''}">${iconHtml(b)}${md(T(b, l), l, c)}</div>`,
+    label: (b, l, c) => `<div class="label">${md(T(b, l), l, c)}</div>`,
+    aside: (b, l, c) => `<div class="aside-note">${md(T(b, l), l, c)}</div>`,
+    item: (b, l, c) => `<div class="item">${b.n != null ? `<span class="num">${b.n}.</span>` : ''}${iconHtml(b)}${md(T(b, l), l, c)}</div>`,
+    line: (b, l, c) => `<div class="line">${iconHtml(b)}${md(T(b, l), l, c)}</div>`,
+    brace: (b, l, c) => `<div class="braces">${b.groups.map(g =>
+      `<div class="brace"><div class="lead">${md(T(g.lead, l), l, c)}</div><div class="items">${
+        g.items.map(it => `<div>${md(T(it, l), l, c)}</div>`).join('')}</div></div>`).join('')}</div>`,
+    cols: (b, l, c) => {
       const n = b.cols.length;
       const style = `--n:${n}${b.sizes ? `;--cols:${b.sizes}` : ''}`;
       const simple = x => ['item', 'line', 'ex', 'p', 'label'].includes(x.t);
       const len = b.cols[0].length;
-      // Row-aligned grid when every column is a same-length list of simple lines (keeps
-      // left/right pairs on the same baseline). In English mode, CSS restores column order.
       if (n > 1 && len > 1 && b.cols.every(col => col.length === len && col.every(simple))) {
-        // reading order: row by row when the first column is numbered and the others are its
-        // unnumbered counterparts (pairs), else column by column
         const order = b.order || (b.cols[0].some(x => x.n != null) && b.cols.slice(1).every(col => col.every(x => x.n == null)) ? 'rows' : 'cols');
         let cells = '';
         for (let r = 0; r < len; r++) b.cols.forEach((col, ci) => {
-          cells += `<div class="cell" style="--o:${ci * 100 + r}">${R[col[r].t](col[r], c)}</div>`;
+          cells += `<div class="cell" style="--o:${ci * 100 + r}">${renderSide(col[r], l, c)}</div>`;
         });
         return `<div class="cols rows" data-order="${order}" style="${style}">${cells}</div>`;
       }
-      return `<div class="cols" style="${style}">${b.cols.map(col => `<div class="col">${blocks(col, c)}</div>`).join('')}</div>`;
+      return `<div class="cols" style="${style}">${b.cols.map(col => `<div class="col">${renderListSide(col, l, c)}</div>`).join('')}</div>`;
     },
-    table: (b, c) => {
-      const cell = (v, tag) => {
-        const fr = md(T(v, 'fr'), 'fr', c);
-        const en = typeof v === 'object' && v && v.en != null ? md(T(v, 'en'), 'en', c) : '';
-        return `<${tag}><span class="fr" lang="fr">${fr}</span>${en && T(v, 'en') !== T(v, 'fr') ? `<span class="en" lang="en">${en}</span>` : ''}</${tag}>`;
-      };
+    table: (b, l, c) => {
       const wide = b.rows[0] && b.rows[0].length >= 5;
-      return `<div class="table-wrap"><table class="t${wide ? ' compact' : ''}">${b.head ? `<thead><tr>${b.head.map(h => cell(h, 'th')).join('')}</tr></thead>` : ''}<tbody>${
-        b.rows.map(r => `<tr>${r.map(v => cell(v, 'td')).join('')}</tr>`).join('')}</tbody></table></div>`;
+      return `<div class="table-wrap"><table class="t${wide ? ' compact' : ''}">${
+        b.head ? `<thead><tr>${b.head.map(h => `<th>${md(T(h, l), l, c)}</th>`).join('')}</tr></thead>` : ''
+      }<tbody>${b.rows.map(r => `<tr>${r.map(v => `<td>${md(T(v, l), l, c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     },
-    refs: (b, c) => `<div class="refs"><span class="lbl">Voir aussi</span>${b.items.map(r => {
-      const inner = `${md(T(r, 'fr'), 'fr', c)}<span class="en" lang="en">${md(T(r, 'en'), 'en', c)}</span>`;
-      return r.to ? `<a class="ref" href="#/${chapterOfPage(r.to)}/${r.to}">${inner}</a>` : `<span class="ref">${inner}</span>`;
+    frame: (b, l, c) => `<div class="ex-frame">${
+      b.title ? `<div class="ex-frame-title">${md(T(b.title, l), l, c)}</div>` : ''
+    }${renderListSide(b.body, l, c)}</div>`,
+    notes: (b, l) => l === 'fr'
+      ? `<textarea class="notes" data-note="${esc(b.id)}" data-ph-fr="${esc(T(b.placeholder, 'fr') || 'Vos notes…')}" data-ph-en="${esc(T(b.placeholder, 'en') || 'Your notes…')}" rows="${b.rows || 2}" spellcheck="false" placeholder="${esc(T(b.placeholder, 'fr') || 'Vos notes…')}"></textarea>`
+      : `<div class="fine" style="padding:6px 0;font-style:italic">${esc(T(b.placeholder, 'en') || 'Your notes…')}</div>`,
+    refs: (b, l, c) => `<div class="refs"><span class="lbl">${UI.seeAlso[l]}</span>${b.items.map(r => {
+      // Strip printed page numbers (", p. 12-14" / ", pp. 12–14") from refs when linking internally, keep clean text
+      const txt = md(T(r, l), l, c);
+      if (r.to && PAGE_SCREEN[r.to]) {
+        const s = PAGE_SCREEN[r.to];
+        return `<a class="ref" href="#/${s.ch}/${s.n}">${txt.replace(/,\s*pp?\.\s*[\d–-]+(?:\s*(?:et|and)\s*\d+)?/gi, '')}</a>`;
+      }
+      return `<span class="ref">${txt}</span>`;
     }).join('')}</div>`,
-    img: (b) => `<figure class="img"><img src="${esc(b.src)}" alt="${esc(T(b.alt, 'fr'))}" loading="lazy">${b.caption ? `<figcaption>${esc(T(b.caption, 'fr'))}</figcaption>` : ''}</figure>`,
-    frame: (b, c) => `<div class="frame">${b.title
-      ? `<div class="frame-bar"><span class="fr">${md(T(b.title, 'fr'), 'fr', c)}</span><span class="en" lang="en">${md(T(b.title, 'en'), 'en', c)}</span></div>` : ''
-      }<div class="frame-body">${blocks(b.body, c)}</div></div>`,
-    notes: (b) => `<textarea class="notes" data-note="${esc(b.id)}" rows="${b.rows || 3}" spellcheck="false" placeholder="${esc(T(b.placeholder, 'fr') || 'Vos notes…')}"></textarea>`,
-    exercise: (b, c) => {
-      const ex = Object.assign({}, c, { ex: b.id, n: 0 });
-      EX_KEYS[b.id] = EX_KEYS[b.id] || [];
-      addIndex({ id: b.id, kind: 'Exercice', n: b.n, fr: plain(T(b.instr, 'fr')), en: plain(T(b.instr, 'en')) }, c);
-      c.page._exercises.push(b);
-      const head = `<div class="ex-head">
-        <span class="ex-no${b.recap ? ' recap' : ''}" title="${b.recap ? 'Exercice récapitulatif' : 'Exercice'}">${b.n}</span>
-        ${b.free ? '<span class="ex-free" title="Production libre ou guidée">»</span>' : ''}
-        <div class="ex-instr">${pair('', b.instr, ex)}</div>
-        <div class="ex-tools"><button class="chip quiet" data-act="reveal" title="Afficher les réponses de cet exercice">Réponses</button><button class="chip quiet" data-act="clear" title="Effacer cet exercice">Effacer</button></div>
-      </div>`;
-      return `<section class="exercise" id="${b.id}">${head}<div class="ex-body">${blocks(b.body, ex)}</div></section>`;
-    }
+    img: (b, l) => `<figure class="img"><img src="${esc(b.src)}" alt="${esc(T(b.alt, l))}" loading="lazy">${b.caption ? `<figcaption>${esc(T(b.caption, l))}</figcaption>` : ''}</figure>`,
   };
 
-  function chapterOfPage(id) {
-    const n = +String(id).replace(/\D/g, '');
-    const ch = B.chapters.find(c => c.pages.includes(n));
-    return ch ? ch.n : 1;
+  /* ───────────── Screen pagination & index ───────────── */
+  const SCREENS = [];       // flat ordered list of all screens across chapters
+  const CH_SCREENS = {};    // ch.n -> screens in that chapter
+  const PAGE_SCREEN = {};   // 'p8' -> first screen of that page (for cross-refs)
+  const EX_SCREEN = {};     // 'p9e1' -> screen containing that exercise
+  const INDEX = [];         // command palette entries
+
+  function splitBlocks(list) {
+    const out = [[]];
+    for (const b of list || []) {
+      if (b.t === 'break') { if (out[out.length - 1].length) out.push([]); }
+      else out[out.length - 1].push(b);
+    }
+    return out.filter(g => g.length);
   }
 
-  function renderPage(p, ch) {
-    p._sections = []; p._exercises = [];
-    const c = { ch, page: p, pageId: p.id, ex: `${p.id}x`, n: 0, h: 0, s: 0 };
-    PAGE_KEYS[p.id] = PAGE_KEYS[p.id] || [];
-    addIndex({ id: p.id, kind: p.kind === 'exercises' ? 'Exercices' : 'Leçon', fr: plain(T(p.title, 'fr')), en: plain(T(p.title, 'en')) }, c);
-    return `<section class="page ${p.kind}" id="${p.id}" data-page="${p.page}">
-      <div class="page-mark"><span>Page ${p.page}</span></div>
-      <h2 class="page-title">${md(T(p.title, 'fr'), 'fr', c)}<span class="en-sub" lang="en">${md(T(p.title, 'en'), 'en', c)}</span></h2>
-      ${blocks(p.blocks, c)}
-    </section>`;
+  function renderBlockRow(b, ctx) {
+    if (b.t === 'exercise') {
+      const exCtx = Object.assign({}, ctx, { ex: b.id, n: 0, lastKey: null });
+      const frBody = renderListSide(b.body, 'fr', exCtx);
+      const enBody = renderListSide(b.body, 'en', exCtx);
+      const head = (l, tools) => `<div class="ex-head">
+        <span class="ex-no${b.recap ? ' recap' : ''}" data-tip="${b.recap ? 'recapTip' : ''}" title="${b.recap ? UI.recapTip.fr : ''}">${b.n}</span>
+        ${b.free ? `<span class="ex-free" data-tip="freeTip" title="${UI.freeTip.fr}">»</span>` : ''}
+        <div class="ex-instr">${md(T(b.instr, l), l, exCtx)}</div>
+        ${tools ? `<div class="ex-tools">
+          <button data-act="reveal" data-ui="showAns" data-tip="showAnsTip"><span class="u-lbl">Réponses</span></button>
+          <button data-act="clear" data-ui="clear" data-tip="clearTip"><span class="u-lbl">Effacer</span></button>
+        </div>` : ''}
+      </div>`;
+      return `<section class="exercise split row row-exercise" id="${b.id}">
+        <div class="fr" lang="fr">${head('fr', true)}${frBody}</div>
+        <div class="en" lang="en">${head('en', false)}${enBody}</div>
+      </section>`;
+    }
+    const kind = b.t === 'h' ? 'row-h' : b.t === 'box' ? 'row-box' : b.t === 'ex' ? 'row-ex' : b.t === 'refs' ? 'row-refs' : '';
+    const fr = renderSide(b, 'fr', ctx);
+    const en = renderSide(b, 'en', ctx);
+    return `<div class="split row ${kind}"><div class="fr" lang="fr">${fr}</div><div class="en" lang="en">${en}</div></div>`;
   }
 
-  const CHAPTER_HTML = {};
   function prepare() {
-    B.chapters.forEach((ch, i) => {
-      const pages = ch.pages.map(n => B.pages[n]).filter(Boolean);
-      ID_CHAPTER[`c${ch.n}`] = ch.n;
-      INDEX.push({ id: `c${ch.n}`, kind: 'Chapitre', fr: plain(T(ch.title, 'fr')), en: plain(T(ch.title, 'en')), href: `#/${ch.n}`, chapter: ch.n, page: ch.pages[0] });
-      const prev = B.chapters[i - 1], next = B.chapters[i + 1];
-      const range = `pp. ${ch.pages[0]}–${ch.pages[ch.pages.length - 1]}`;
-      CHAPTER_HTML[ch.n] = `
-        <header class="chapter-head">
-          <div class="breadcrumb"><span>Chapitre ${ch.n}</span><span>${range}</span></div>
-          <h1><span class="no">${ch.n}</span>${md(T(ch.title, 'fr'), 'fr', {})}</h1>
-          <div class="en-sub" lang="en">${md(T(ch.title, 'en'), 'en', {})}</div>
-        </header>
-        ${pages.map(p => renderPage(p, ch)).join('')}
-        <nav class="pager">
-          ${prev ? `<a class="prev" href="#/${prev.n}">Précédent<span>${md(T(prev.title, 'fr'), 'fr', {})}</span></a>` : `<a class="prev" href="#/">Accueil<span>Sommaire</span></a>`}
-          ${next ? `<a class="next" href="#/${next.n}">Suivant<span>${md(T(next.title, 'fr'), 'fr', {})}</span></a>` : ''}
-        </nav>`;
+    // Pass 1: build screen list so PAGE_SCREEN is populated before rendering refs
+    B.chapters.forEach(ch => {
+      CH_SCREENS[ch.n] = [];
+      let n = 0;
+      INDEX.push({ kind: 'chapter', fr: plain(T(ch.title, 'fr')), en: plain(T(ch.title, 'en')), ch: ch.n, href: `#/${ch.n}/1` });
+      ch.pages.map(num => B.pages[num]).filter(Boolean).forEach(p => {
+        const chunks = splitBlocks(p.blocks);
+        chunks.forEach((blocks, ci) => {
+          n++;
+          const scr = {
+            ch: ch.n,
+            n,
+            globalIdx: SCREENS.length,
+            chapter: ch,
+            page: p,
+            part: ci,
+            parts: chunks.length,
+            blocks,
+            isFirstOfCh: n === 1,
+          };
+          if (ci === 0) PAGE_SCREEN[p.id] = scr;
+          SCREENS.push(scr);
+          CH_SCREENS[ch.n].push(scr);
+          if (ci === 0 && p.kind === 'lesson') {
+            INDEX.push({ kind: 'lesson', fr: plain(T(p.title, 'fr')), en: plain(T(p.title, 'en')), ch: ch.n, href: `#/${ch.n}/${n}` });
+          }
+          blocks.forEach(b => {
+            if (b.t === 'exercise') {
+              EX_SCREEN[b.id] = scr;
+              INDEX.push({ kind: 'exercise', n: b.n, fr: plain(T(b.instr, 'fr')), en: plain(T(b.instr, 'en')), ch: ch.n, href: `#/${ch.n}/${n}` });
+            } else if (b.t === 'h') {
+              INDEX.push({ kind: 'point', fr: plain(T(b, 'fr')), en: plain(T(b, 'en')), ch: ch.n, href: `#/${ch.n}/${n}` });
+            }
+          });
+        });
+      });
+    });
+
+    // Pass 2: pre-render each screen's HTML (clean split rows)
+    SCREENS.forEach(scr => {
+      const ctx = { ch: scr.chapter, page: scr.page, ex: `${scr.page.id}x`, n: 0, lastKey: null };
+      const ch = scr.chapter, p = scr.page;
+      const headFr = `<div class="screen-head">
+        ${scr.isFirstOfCh
+          ? `<div class="kicker">${UI.chapter.fr} ${ch.n}</div><h1>${md(T(ch.title, 'fr'), 'fr', {})}</h1><h2>${md(T(p.title, 'fr'), 'fr', {})}</h2>`
+          : `<h2>${md(T(p.title, 'fr'), 'fr', {})}</h2>`}
+      </div>`;
+      const headEn = `<div class="screen-head">
+        ${scr.isFirstOfCh
+          ? `<div class="kicker">${UI.chapter.en} ${ch.n}</div><h1>${md(T(ch.title, 'en'), 'en', {})}</h1><h2>${md(T(p.title, 'en'), 'en', {})}</h2>`
+          : `<h2>${md(T(p.title, 'en'), 'en', {})}</h2>`}
+      </div>`;
+      scr.html = `<div class="split row row-head"><div class="fr" lang="fr">${headFr}</div><div class="en" lang="en">${headEn}</div></div>`
+        + scr.blocks.map(b => renderBlockRow(b, ctx)).join('');
     });
   }
 
@@ -294,14 +373,12 @@
     if (!value.trim()) return a.line ? 'cmp' : 'empty';
     const idx = matchIdx(key, value);
     if (!idx.length) return a.line ? 'cmp' : 'bad';
-    // linked pair (e.g. « nous » + « sommes » vs « on » + « est »): both must pick the same alternative
     const partner = a.prev || a.next;
     const pv = partner ? (store.answers[partner] || '') : '';
     if (pv.trim()) {
       const pi = matchIdx(partner, pv);
       if (pi.length && !idx.some(i => pi.includes(i))) return 'bad';
     }
-    // set group: the same answer may not be used twice
     if (a.group) {
       const v = norm(value);
       const before = GROUPS[a.group].slice(0, GROUPS[a.group].indexOf(key));
@@ -326,16 +403,16 @@
     ex.querySelectorAll('.blank.line textarea').forEach(autosize);
   }
 
-  /* ───────────── Fields ───────────── */
+  /* ───────────── Inputs ───────────── */
   const measureCtx = document.createElement('canvas').getContext('2d');
   function autosize(t) {
-    // line blanks are inline boxes that grow with their text, then wrap and grow in height
     const cs = getComputedStyle(t);
     measureCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const longest = Math.max(0, ...t.value.split('\n').map(l => measureCtx.measureText(l).width));
     const a = ANS[t.parentElement.dataset.key];
-    const target = a && a.alts[0] ? Math.min(measureCtx.measureText(a.alts[0]).width * 1.05, 520) : 150;
-    t.style.width = Math.ceil(Math.max(longest, target, 90) + 18) + 'px';
+    const cap = document.body.classList.contains('en-on') ? 380 : 480;
+    const target = a && a.alts[0] ? Math.min(measureCtx.measureText(a.alts[0]).width * 1.04, cap) : 140;
+    t.style.width = Math.ceil(Math.max(longest, target, 84) + 14) + 'px';
     t.style.height = 'auto';
     t.style.height = t.scrollHeight + 'px';
   }
@@ -353,28 +430,6 @@
     requestAnimationFrame(() => $$('.blank.line textarea', content).forEach(autosize));
   }
 
-  content.addEventListener('input', e => {
-    const t = e.target;
-    const bl = t.closest('.blank');
-    if (bl) {
-      const v = t.value;
-      if (v) store.answers[bl.dataset.key] = v; else delete store.answers[bl.dataset.key];
-      if (t.tagName === 'INPUT') sizeInput(t); else autosize(t);
-      updateBlank(bl);
-      const a = ANS[bl.dataset.key];
-      [a && a.prev, a && a.next, ...(a && a.group ? GROUPS[a.group] : [])].filter(Boolean).forEach(k => {
-        const other = content.querySelector(`.blank[data-key="${k}"]`);
-        if (other) updateBlank(other);
-      });
-      save(true);
-      scheduleProgress();
-    } else if (t.matches('textarea.notes')) {
-      if (t.value) store.notes[t.dataset.note] = t.value; else delete store.notes[t.dataset.note];
-      save(true);
-    }
-  });
-
-  // Fields in reading order (column-ordered grids are read column by column)
   function fieldOrder() {
     const list = $$('.blank input, .blank textarea', content);
     const out = [];
@@ -389,6 +444,26 @@
     }
     return out;
   }
+
+  content.addEventListener('input', e => {
+    const t = e.target;
+    const bl = t.closest('.blank');
+    if (bl) {
+      const v = t.value;
+      if (v) store.answers[bl.dataset.key] = v; else delete store.answers[bl.dataset.key];
+      if (t.tagName === 'INPUT') sizeInput(t); else autosize(t);
+      updateBlank(bl);
+      const a = ANS[bl.dataset.key];
+      [a && a.prev, a && a.next, ...(a && a.group ? GROUPS[a.group] : [])].filter(Boolean).forEach(k => {
+        const other = content.querySelector(`.blank[data-key="${k}"]`);
+        if (other) updateBlank(other);
+      });
+      save(true);
+    } else if (t.matches('textarea.notes')) {
+      if (t.value) store.notes[t.dataset.note] = t.value; else delete store.notes[t.dataset.note];
+      save(true);
+    }
+  });
 
   content.addEventListener('keydown', e => {
     const t = e.target;
@@ -407,15 +482,17 @@
     if (!btn) return;
     const ex = btn.closest('.exercise');
     if (btn.dataset.act === 'reveal') {
-      anchored(() => setRevealed(ex, !ex.classList.contains('revealed')));
+      setRevealed(ex, !ex.classList.contains('revealed'));
     } else if (btn.dataset.act === 'clear') {
+      const lbl = btn.querySelector('.u-lbl');
       if (btn.dataset.confirm !== '1') {
         btn.dataset.confirm = '1';
-        btn.textContent = 'Confirmer ?';
-        setTimeout(() => { btn.dataset.confirm = ''; btn.textContent = 'Effacer'; }, 2500);
+        lbl.textContent = U('confirm');
+        setTimeout(() => { btn.dataset.confirm = ''; lbl.textContent = U('clear'); }, 2500);
         return;
       }
-      btn.dataset.confirm = ''; btn.textContent = 'Effacer';
+      btn.dataset.confirm = '';
+      lbl.textContent = U('clear');
       ex.querySelectorAll('.blank').forEach(bl => {
         const f = bl.querySelector('input,textarea');
         f.value = ''; delete store.answers[bl.dataset.key];
@@ -424,49 +501,76 @@
       });
       ex.querySelectorAll('textarea.notes').forEach(t => { t.value = ''; delete store.notes[t.dataset.note]; });
       save(true);
-      scheduleProgress();
     }
   });
 
-  /* ───────────── Scroll anchoring (keep your place when layout changes) ───────────── */
-  function anchorEl() {
-    const top = 60 + 8;
-    const active = document.activeElement;
-    if (active && content.contains(active)) {
-      const r = active.getBoundingClientRect();
-      if (r.bottom > top && r.top < innerHeight) return active;
-    }
-    const cands = $$('.pair, h2, h3, .ex-head, .frame-bar, table.t, .chapter-head', content);
-    for (const el of cands) {
-      if (el.offsetParent === null) continue;
-      const r = el.getBoundingClientRect();
-      if (r.bottom > top) return el;
-    }
-    return null;
+  /* ───────────── Full UI translation sync ───────────── */
+  function syncUI() {
+    const l = langNow();
+    $$('[data-ui]').forEach(el => {
+      const k = el.dataset.ui;
+      let text = '';
+      if (k === 'theme') text = document.documentElement.dataset.theme === 'dark' ? UI.themeLight[l] : UI.themeDark[l];
+      else if (UI[k]) text = UI[k][l];
+      const lbl = el.querySelector('.u-lbl');
+      if (lbl) lbl.textContent = text;
+      else el.textContent = text;
+    });
+    $$('[data-tip]').forEach(el => {
+      const k = el.dataset.tip;
+      if (k && UI[k]) el.title = UI[k][l];
+    });
+    $$('textarea.notes', content).forEach(t => {
+      t.placeholder = l === 'en' ? t.dataset.phEn : t.dataset.phFr;
+    });
+    $$('.blank .ans[data-tag-kind]', content).forEach(el => {
+      el.dataset.tag = el.dataset.tagKind === 'sample' ? UI.sampleTag[l] : UI.answerTag[l];
+    });
+    // Sidebar chapter titles
+    $$('#side-nav .ch-link').forEach(a => {
+      const ch = B.chapters.find(c => c.n === +a.dataset.ch);
+      if (ch) {
+        a.querySelector('.lbl').innerHTML = md(T(ch.title, l), l, {});
+        a.title = l === 'fr' ? plain(T(ch.title, 'en')) : plain(T(ch.title, 'fr'));
+      }
+    });
+    // Palette + help strings
+    $('#palette-q').placeholder = UI.palPlaceholder[l];
+    $('#palette-foot').innerHTML = `<span><kbd>↑</kbd> <kbd>↓</kbd> ${UI.palNav[l]}</span><span><kbd>↵</kbd> ${UI.palOpen[l]}</span><span><kbd>Esc</kbd> ${UI.palClose[l]}</span>`;
+    $('#help-title').textContent = UI.shortcuts[l];
+    $('#help-body').innerHTML = shortcutsHTML();
+    $('#help-note').textContent = UI.helpNote[l];
+    renderCrumb();
+    renderPager();
+    if (currentScreen == null) renderHome();
   }
-  function anchored(fn) {
-    const a = anchorEl();
-    const before = a ? a.getBoundingClientRect().top : 0;
-    fn();
-    if (a) {
-      const after = a.getBoundingClientRect().top;
-      if (Math.abs(after - before) > 1) window.scrollBy(0, after - before);
-    }
+
+  function shortcutsHTML() {
+    const l = langNow();
+    return `<dl class="shortcuts">
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>${UI.scTurn[l]} <span>${UI.scTurnSub[l]}</span></dd>
+      <dt><kbd>T</kbd></dt><dd>${UI.scTrans[l]} <span>${UI.scHold[l]}</span></dd>
+      <dt><kbd>A</kbd></dt><dd>${UI.scAns[l]} <span>${UI.scHold[l]}</span></dd>
+      <dt><kbd>⌥T</kbd> <kbd>⌥A</kbd></dt><dd>${UI.scWhile[l]}</dd>
+      <dt><kbd>⌘K</kbd> · <kbd>/</kbd></dt><dd>${UI.scJump[l]}</dd>
+      <dt><kbd>↵</kbd></dt><dd>${UI.scEnter[l]} <span>· <kbd>Esc</kbd> ${UI.scEsc[l]}</span></dd>
+      <dt><kbd>D</kbd></dt><dd>${UI.scTheme[l]}</dd>
+      <dt><kbd>?</kbd></dt><dd>${UI.scHelp[l]}</dd>
+    </dl>`;
   }
 
   /* ───────────── Toggles ───────────── */
   let answersOn = false;
   function setEn(on) {
-    anchored(() => {
-      document.body.classList.toggle('en-on', on);
-      $$('.blank.line textarea', content).forEach(autosize);
-    });
+    document.body.classList.toggle('en-on', on);
     store.en = on; save();
     $('#tg-en').setAttribute('aria-pressed', on);
+    syncUI();
+    requestAnimationFrame(() => $$('.blank.line textarea', content).forEach(autosize));
   }
   function setAnswers(on) {
     answersOn = on;
-    anchored(() => $$('.exercise', content).forEach(ex => setRevealed(ex, on)));
+    $$('.exercise', content).forEach(ex => setRevealed(ex, on));
     $('#tg-ans').setAttribute('aria-pressed', on);
   }
   $('#tg-en').addEventListener('click', () => setEn(!document.body.classList.contains('en-on')));
@@ -478,191 +582,128 @@
   function applyTheme(t, animate) {
     if (animate) {
       root.classList.add('theme-anim');
-      setTimeout(() => root.classList.remove('theme-anim'), 260);
+      setTimeout(() => root.classList.remove('theme-anim'), 240);
     }
     root.dataset.theme = t;
+    syncUI();
   }
   function toggleTheme() {
     const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    store.theme = t; save();           // an explicit choice overrides the system setting
+    store.theme = t; save();
     applyTheme(t, true);
   }
   darkMQ.addEventListener('change', e => { if (!store.theme) applyTheme(e.matches ? 'dark' : 'light', true); });
   $('#tg-theme').addEventListener('click', toggleTheme);
-  applyTheme(store.theme || (darkMQ.matches ? 'dark' : 'light'));
 
-  /* ───────────── Progress ───────────── */
-  const filled = keys => keys.filter(k => (store.answers[k] || '').trim()).length;
-  let progTimer;
-  function scheduleProgress() { clearTimeout(progTimer); progTimer = setTimeout(updateProgress, 150); }
-  function updateProgress() {
-    $$('[data-prog-page]').forEach(el => {
-      const keys = PAGE_KEYS[el.dataset.progPage] || [];
-      const f = filled(keys);
-      el.textContent = keys.length ? (f === keys.length ? '✓' : `${f}/${keys.length}`) : '';
-      el.classList.toggle('done', keys.length > 0 && f === keys.length);
-    });
-    $$('[data-prog-ex]').forEach(el => {
-      const keys = EX_KEYS[el.dataset.progEx] || [];
-      const f = filled(keys);
-      el.classList.toggle('part', f > 0 && f < keys.length);
-      el.classList.toggle('done', keys.length > 0 && f === keys.length);
-    });
-    $$('[data-prog-ch]').forEach(el => {
-      const ch = B.chapters.find(c => c.n === +el.dataset.progCh);
-      const keys = ch.pages.flatMap(n => B.pages[n] ? PAGE_KEYS[B.pages[n].id] || [] : []);
-      const f = filled(keys);
-      el.textContent = keys.length ? `${Math.round(100 * f / keys.length)} %` : '';
-    });
-  }
-
-  /* ───────────── Sidebar ───────────── */
+  /* ───────────── Sidebar (one quiet entry per chapter) ───────────── */
   function renderSidebar() {
-    $('#side-nav').innerHTML = B.chapters.map(ch => `
-      <div class="side-group">
-        <h4><a href="#/${ch.n}"><span class="no">Chapitre ${ch.n}</span>${md(T(ch.title, 'fr'), 'fr', {})}</a></h4>
-        <ul>${ch.pages.map(n => B.pages[n]).filter(Boolean).map(p => {
-          const isEx = p.kind === 'exercises';
-          let h = `<li><a class="side-link" data-target="${p.id}" href="#/${ch.n}/${p.id}"><span class="lbl">${md(T(p.title, 'fr'), 'fr', {})}</span>${
-            isEx ? `<span class="meta" data-prog-page="${p.id}"></span>` : `<span class="meta">p. ${p.page}</span>`}</a>`;
-          (p._sections || []).forEach(s => {
-            h += `<a class="side-link sub" data-target="${s.id}" href="#/${ch.n}/${s.id}"><span class="lbl">${md(T(s.title, 'fr'), 'fr', {})}</span></a>`;
-          });
-          if (isEx && p._exercises.length) {
-            h += `<div class="ex-dots">${p._exercises.map(e =>
-              `<a href="#/${ch.n}/${e.id}" data-target="${e.id}" data-prog-ex="${e.id}" title="Exercice ${e.n} · p. ${p.page}" class="${e.recap ? 'recap' : ''}">${e.n}</a>`).join('')}</div>`;
-          }
-          return h + '</li>';
-        }).join('')}</ul>
-      </div>`).join('');
-    updateProgress();
+    $('#side-nav').innerHTML = B.chapters.map(ch =>
+      `<li><a class="ch-link" data-ch="${ch.n}" href="#/${ch.n}/1"><span class="no">${ch.n}.</span><span class="lbl">${md(T(ch.title, 'fr'), 'fr', {})}</span></a></li>`
+    ).join('');
+  }
+  function setActiveChapter(n) {
+    $$('#side-nav .ch-link').forEach(a => a.classList.toggle('active', +a.dataset.ch === n));
   }
 
-  /* ───────────── Home ───────────── */
-  function renderHome() {
-    const last = store.last && ID_CHAPTER[store.last.split('/').pop()] ? store.last : null;
-    const lastEntry = last ? INDEX.find(x => x.href === last) : null;
-    content.innerHTML = `
-      <section class="hero"><div class="hero-inner">
-        <div class="kicker">${T(B.level, 'fr')} · CLE International</div>
-        <h1>${T(B.title, 'fr')}</h1>
-        <p>Les leçons et les exercices du livre, avec la traduction anglaise à portée de main, les réponses, et votre progression enregistrée dans ce navigateur.</p>
-        <a class="cta" href="${last || '#/1'}">${last ? 'Reprendre' : 'Commencer'} →</a>
-        ${lastEntry ? `<div class="fine" style="margin-top:6px">${lastEntry.kind} · ${esc(lastEntry.fr)} · p. ${lastEntry.page}</div>` : ''}
-      </div></section>
-      <div class="home-body">
-        <h2>Sommaire</h2>
-        <ul class="toc-list">${B.chapters.map(ch => `
-          <li><a href="#/${ch.n}"><span class="n">${ch.n}</span><span class="t">${md(T(ch.title, 'fr'), 'fr', {})}<small>${md(T(ch.title, 'en'), 'en', {})}</small></span><span class="p"><span data-prog-ch="${ch.n}"></span> · pp. ${ch.pages[0]}–${ch.pages[ch.pages.length - 1]}</span></a></li>`).join('')}
-        </ul>
-        <h2>Raccourcis</h2>
-        ${shortcutsHTML()}
-        <p class="fine">Les réponses ne figurent pas dans le livre (elles sont dans un livret séparé) : celles-ci ont été rédigées pour ce site. Les exercices libres proposent une suggestion. Votre progression est enregistrée localement ; utilisez « Exporter » dans le menu pour la sauvegarder.</p>
-      </div>`;
-    updateProgress();
+  /* ───────────── Crumb, Pager, Home ───────────── */
+  let currentScreen = null;
+
+  function renderCrumb() {
+    const el = $('#crumb');
+    if (!currentScreen) { el.textContent = ''; return; }
+    const l = langNow();
+    const total = CH_SCREENS[currentScreen.ch].length;
+    el.textContent = `${UI.chapter[l]} ${currentScreen.ch} · ${plain(T(currentScreen.chapter.title, l))}  (${currentScreen.n}/${total})`;
   }
-  function shortcutsHTML() {
-    return `<dl class="shortcuts">
-      <dt><kbd>T</kbd></dt><dd>Traduction anglaise <span>— appui long : aperçu momentané</span></dd>
-      <dt><kbd>A</kbd></dt><dd>Afficher les réponses <span>— appui long : aperçu momentané</span></dd>
-      <dt><kbd>⌥</kbd> <kbd>T</kbd> · <kbd>⌥</kbd> <kbd>A</kbd></dt><dd>Les mêmes, pendant la saisie d’une réponse</dd>
-      <dt><kbd>⌘</kbd> <kbd>K</kbd> · <kbd>/</kbd></dt><dd>Aller à… (chapitre, page, exercice)</dd>
-      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Page précédente / suivante</dd>
-      <dt><kbd>D</kbd></dt><dd>Thème clair / sombre</dd>
-      <dt><kbd>Entrée</kbd></dt><dd>Réponse suivante <span>· <kbd>Échap</kbd> quitte le champ</span></dd>
-      <dt><kbd>?</kbd></dt><dd>Aide</dd>
-    </dl>`;
+
+  function renderPager() {
+    const el = $('#pager');
+    if (!currentScreen) { el.innerHTML = ''; el.style.display = 'none'; return; }
+    el.style.display = 'flex';
+    const l = langNow();
+    const prev = SCREENS[currentScreen.globalIdx - 1];
+    const next = SCREENS[currentScreen.globalIdx + 1];
+    const total = CH_SCREENS[currentScreen.ch].length;
+    el.innerHTML = `
+      ${prev ? `<a href="#/${prev.ch}/${prev.n}" data-tip="prev" title="${UI.prev.en}">← ${UI.prev[l]} <kbd>←</kbd></a>`
+             : `<a href="#/">← ${UI.contents[l]}</a>`}
+      <span class="pager-mid">${currentScreen.n} / ${total}</span>
+      ${next ? `<a href="#/${next.ch}/${next.n}" data-tip="next" title="${UI.next.en}">${UI.next[l]} → <kbd>→</kbd></a>`
+             : `<span class="dis">${UI.next[l]} →</span>`}`;
+  }
+
+  const filled = keys => (keys || []).filter(k => (store.answers[k] || '').trim()).length;
+
+  function renderHome() {
+    const l = langNow();
+    const last = store.last && parseScreenHash(store.last) ? store.last : null;
+    content.innerHTML = `
+      <h1 class="home-title">${T(B.title, l)}</h1>
+      <p class="home-sub">${UI.level[l]} · CLE International</p>
+      ${last ? `<a class="home-resume" href="${last}">${UI.resume[l]} →</a>` : ''}
+      <ul class="home-list">${B.chapters.map(ch => {
+        const keys = CH_KEYS[ch.n] || [];
+        const pct = keys.length ? Math.round(100 * filled(keys) / keys.length) : 0;
+        return `<li><a href="#/${ch.n}/1">
+          <span class="n">${ch.n}</span>
+          <span class="t">${md(T(ch.title, l), l, {})}<small>${md(T(ch.title, l === 'fr' ? 'en' : 'fr'), l === 'fr' ? 'en' : 'fr', {})}</small></span>
+          <span class="p">${pct} %</span>
+        </a></li>`;
+      }).join('')}</ul>
+      ${shortcutsHTML()}
+      <p class="fine">${UI.homeNote[l]}</p>`;
   }
 
   /* ───────────── Router ───────────── */
-  let currentCh = null;
-  function parseHash() {
-    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-    if (!h) return { home: true };
+  function parseScreenHash(raw) {
+    const h = decodeURIComponent((raw || '').replace(/^#\/?/, ''));
+    if (!h) return null;
     const [a, b] = h.split('/');
-    if (/^\d+$/.test(a) && CHAPTER_HTML[+a]) return { ch: +a, target: b };
-    if (ID_CHAPTER[a]) return { ch: ID_CHAPTER[a], target: a };
-    return { home: true };
+    if (/^\d+$/.test(a) && CH_SCREENS[+a]) {
+      const list = CH_SCREENS[+a];
+      const idx = b && /^\d+$/.test(b) ? Math.min(list.length, Math.max(1, +b)) - 1 : 0;
+      return list[idx];
+    }
+    if (PAGE_SCREEN[a]) return PAGE_SCREEN[a];
+    if (EX_SCREEN[a]) return EX_SCREEN[a];
+    if (b && PAGE_SCREEN[b]) return PAGE_SCREEN[b];
+    if (b && EX_SCREEN[b]) return EX_SCREEN[b];
+    return null;
   }
+
   function route() {
-    const r = parseHash();
     document.body.classList.remove('nav-open');
-    if (r.home) {
-      currentCh = null;
-      content.classList.add('home');
+    const scr = parseScreenHash(location.hash);
+    if (!scr) {
+      currentScreen = null;
+      setActiveChapter(null);
       renderHome();
-      document.title = T(B.title, 'fr');
+      renderCrumb();
+      renderPager();
+      document.title = T(B.title, langNow());
       window.scrollTo(0, 0);
-      setActive(null);
       return;
     }
-    if (currentCh !== r.ch) {
-      currentCh = r.ch;
-      content.classList.remove('home');
-      content.innerHTML = CHAPTER_HTML[r.ch];
-      hydrate();
-      if (answersOn) $$('.exercise', content).forEach(ex => setRevealed(ex, true));
-      const ch = B.chapters.find(c => c.n === r.ch);
-      document.title = `${plain(T(ch.title, 'fr'))} — ${T(B.title, 'fr')}`;
-    }
-    const el = r.target && document.getElementById(r.target);
-    if (el) el.scrollIntoView({ block: 'start' });
-    else window.scrollTo(0, 0);
-    onScroll();
+    currentScreen = scr;
+    content.innerHTML = scr.html;
+    hydrate();
+    if (answersOn) $$('.exercise', content).forEach(ex => setRevealed(ex, true));
+    setActiveChapter(scr.ch);
+    syncUI();
+    store.last = `#/${scr.ch}/${scr.n}`;
+    save();
+    document.title = `${plain(T(scr.chapter.title, langNow()))} — ${T(B.title, langNow())}`;
+    window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
 
-  /* ───────────── Scroll spy ───────────── */
-  let spyRaf = 0, lastSaveSpot = '';
-  function onScroll() {
-    if (spyRaf) return;
-    spyRaf = requestAnimationFrame(() => {
-      spyRaf = 0;
-      if (currentCh == null) return;
-      const line = 60 + innerHeight * 0.25;
-      let page = null, sub = null, ex = null;
-      for (const el of $$('.page, .section-title, .exercise', content)) {
-        const top = el.getBoundingClientRect().top;
-        if (top > line) break;
-        if (el.classList.contains('page')) { page = el; sub = null; ex = null; }
-        else if (el.classList.contains('section-title')) sub = el;
-        else ex = el;
-      }
-      if (!page) page = $('.page', content);
-      setActive(page && page.id, sub && sub.id, ex && ex.id);
-      const spot = `#/${currentCh}/${(ex || sub || page || {}).id || ''}`;
-      if (spot !== lastSaveSpot) { lastSaveSpot = spot; store.last = spot; save(); }
-    });
-  }
-  function setActive(pageId, subId, exId) {
-    $$('#side-nav [data-target]').forEach(a => {
-      const t = a.dataset.target;
-      const on = a.classList.contains('sub') ? t === subId
-        : a.classList.contains('side-link') ? (t === pageId && !subId)
-        : t === exId;
-      a.classList.toggle('active', !!on);
-    });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  /* ───────────── Page stepping ───────────── */
-  function stepPage(dir) {
-    const order = B.chapters.flatMap(ch => ch.pages.map(n => B.pages[n]).filter(Boolean).map(p => ({ ch: ch.n, id: p.id })));
-    if (currentCh == null) { if (dir > 0) location.hash = `#/${order[0].ch}/${order[0].id}`; return; }
-    const line = 60 + 24;
-    let idx = 0;
-    order.forEach((o, i) => {
-      const el = document.getElementById(o.id);
-      if (el && el.getBoundingClientRect().top <= line + 4) idx = i;
-    });
-    const cur = order[idx];
-    const curEl = document.getElementById(cur.id);
-    // going back from the middle of a page → go to that page's top first
-    if (dir < 0 && curEl && curEl.getBoundingClientRect().top < line - 40) { location.hash = `#/${cur.ch}/${cur.id}`; if (location.hash === `#/${cur.ch}/${cur.id}`) curEl.scrollIntoView({ block: 'start' }); return; }
-    const t = order[Math.min(order.length - 1, Math.max(0, idx + dir))];
-    const h = `#/${t.ch}/${t.id}`;
-    if (location.hash === h) document.getElementById(t.id)?.scrollIntoView({ block: 'start' });
-    else location.hash = h;
+  function stepScreen(dir) {
+    if (!currentScreen) {
+      if (dir > 0 && SCREENS[0]) location.hash = `#/${SCREENS[0].ch}/${SCREENS[0].n}`;
+      return;
+    }
+    const target = SCREENS[currentScreen.globalIdx + dir];
+    if (target) location.hash = `#/${target.ch}/${target.n}`;
   }
 
   /* ───────────── Palette ───────────── */
@@ -677,20 +718,20 @@
   }
   function closePalette() { pal.classList.remove('open'); }
   function filterPalette() {
+    const l = langNow();
     const q = fold(palInput.value.trim());
     const terms = q.split(/\s+/).filter(Boolean);
     palItems = INDEX.filter(x => {
-      if (!terms.length) return x.kind !== 'Point';
-      const hay = fold(`${x.kind} ${x.n ? x.n : ''} ${x.fr} ${x.en} p${x.page} p. ${x.page} ch${x.chapter}`);
+      if (!terms.length) return x.kind !== 'point';
+      const hay = fold(`${UI[x.kind].fr} ${UI[x.kind].en} ${x.n || ''} ${x.fr} ${x.en} ch${x.ch}`);
       return terms.every(t => hay.includes(t));
-    }).slice(0, 60);
+    }).slice(0, 50);
     palSel = 0;
     palList.innerHTML = palItems.length ? palItems.map((x, i) => `
       <li data-i="${i}" class="${i === palSel ? 'sel' : ''}">
-        <span class="k">${x.kind}${x.n ? ' ' + x.n : ''}</span>
-        <span class="x"><b>${esc(x.fr)}</b><i>${esc(x.en)}</i></span>
-        <span class="pg">${x.kind === 'Chapitre' ? 'ch. ' + x.chapter : 'p. ' + x.page}</span>
-      </li>`).join('') : '<div class="palette-empty">Aucun résultat</div>';
+        <span class="k">${UI[x.kind][l]}${x.n ? ' ' + x.n : ''}</span>
+        <span class="x"><b>${esc(l === 'en' ? x.en : x.fr)}</b><i>${esc(l === 'en' ? x.fr : x.en)}</i></span>
+      </li>`).join('') : `<div class="palette-empty">${UI.palEmpty[l]}</div>`;
   }
   function movePal(d) {
     if (!palItems.length) return;
@@ -722,7 +763,6 @@
 
   /* ───────────── Help ───────────── */
   const help = $('#help');
-  $('#help-body').innerHTML = shortcutsHTML();
   const openHelp = () => help.classList.add('open');
   const closeHelp = () => help.classList.remove('open');
   help.addEventListener('mousedown', e => { if (e.target === help) closeHelp(); });
@@ -745,6 +785,11 @@
     }
     if (e.metaKey || e.ctrlKey) return;
     const alt = e.altKey;
+    if (alt && (k === 'ArrowRight' || k === 'ArrowLeft')) {
+      e.preventDefault();
+      stepScreen(k === 'ArrowRight' ? 1 : -1);
+      return;
+    }
     if (typing && !alt) return;
     const which = alt ? (e.code === 'KeyT' ? 't' : e.code === 'KeyA' ? 'a' : '') : (k.toLowerCase() === 't' ? 't' : k.toLowerCase() === 'a' ? 'a' : '');
     if (which) {
@@ -757,17 +802,17 @@
     }
     if (typing || alt) return;
     if (k === '/') { e.preventDefault(); openPalette(); }
-    else if (k.toLowerCase() === 'd') { e.preventDefault(); toggleTheme(); }
     else if (k === '?') { e.preventDefault(); help.classList.contains('open') ? closeHelp() : openHelp(); }
-    else if (k === ']') { e.preventDefault(); stepPage(1); }
-    else if (k === '[') { e.preventDefault(); stepPage(-1); }
+    else if (k.toLowerCase() === 'd') { e.preventDefault(); toggleTheme(); }
+    else if (k === 'ArrowRight' || k === ']') { e.preventDefault(); stepScreen(1); }
+    else if (k === 'ArrowLeft' || k === '[') { e.preventDefault(); stepScreen(-1); }
   });
   document.addEventListener('keyup', e => {
     const which = e.code === 'KeyT' || e.key.toLowerCase() === 't' ? 't' : e.code === 'KeyA' || e.key.toLowerCase() === 'a' ? 'a' : '';
     if (!which || !held[which]) return;
     const dur = performance.now() - held[which];
     held[which] = 0;
-    if (dur > HOLD_MS) { // press-and-hold = momentary peek
+    if (dur > HOLD_MS) {
       if (which === 't') setEn(!document.body.classList.contains('en-on'));
       else setAnswers(!answersOn);
     }
@@ -776,6 +821,7 @@
 
   /* ───────────── Mobile nav ───────────── */
   $('#menu-btn').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  $('#nav-close').addEventListener('click', () => document.body.classList.remove('nav-open'));
   $('#side-nav').addEventListener('click', e => { if (e.target.closest('a')) document.body.classList.remove('nav-open'); });
 
   /* ───────────── Export / import ───────────── */
@@ -796,9 +842,9 @@
       Object.assign(store.answers, data.answers || {});
       Object.assign(store.notes, data.notes || {});
       save(true);
-      if (currentCh != null) { hydrate(); $$('.blank', content).forEach(updateBlank); }
-      updateProgress();
-    } catch (err) { alert('Fichier invalide.'); }
+      if (currentScreen) { hydrate(); $$('.blank', content).forEach(updateBlank); }
+      else renderHome();
+    } catch { alert(U('invalidFile')); }
     importInput.value = '';
   });
 
@@ -806,7 +852,8 @@
   prepare();
   renderSidebar();
   if (store.en) { document.body.classList.add('en-on'); $('#tg-en').setAttribute('aria-pressed', 'true'); }
+  applyTheme(store.theme || (darkMQ.matches ? 'dark' : 'light'));
   route();
-  window.addEventListener('resize', () => { if (currentCh != null) $$('.blank.line textarea', content).forEach(autosize); });
-  window.__gpf = { ANS, INDEX, store, norm, stateOf }; // for debugging / tests
+  window.addEventListener('resize', () => { if (currentScreen) $$('.blank.line textarea', content).forEach(autosize); });
+  window.__gpf = { ANS, INDEX, SCREENS, CH_SCREENS, store, norm, stateOf };
 })();

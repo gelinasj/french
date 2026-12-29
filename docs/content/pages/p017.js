@@ -27,6 +27,7 @@ BOOK.page({
         ] }
       ] },
 
+    { t: 'break' },
     { t: 'exercise', n: 2, id: 'p17e2', recap: true,
       instr: { fr: 'Complétez les dialogues. Accordez les adjectifs.', en: 'Complete the dialogues. Make the adjectives agree.' },
       body: [
@@ -51,6 +52,7 @@ BOOK.page({
           en: '– Are you calm or nervous before an exam, Léo? – Generally, [[I am]] nervous.\n– And you, Paul and Marie, [[are]] you [[nervous]]? – No, we [[are calm]].' }
       ] },
 
+    { t: 'break' },
     { t: 'exercise', n: 3, id: 'p17e3',
       instr: { fr: 'Associez les adjectifs. Faites des phrases avec « on » (plusieurs possibilités).',
                en: 'Match the adjectives. Make sentences with “on” (several possible answers).' },

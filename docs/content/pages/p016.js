@@ -47,6 +47,7 @@ BOOK.page({
       ]
     ] },
 
+    { t: 'break' },
     { t: 'cols', cols: [
       [
         { t: 'h',

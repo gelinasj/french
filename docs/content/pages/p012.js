@@ -34,8 +34,7 @@ BOOK.page({
       en: 'If the masculine ends in “**-e**”, the feminine is identical:' },
     { t: 'cols', cols: [
       [ { t: 'ex', fr: '*Il est sympathique.*', en: '*He is nice.*' } ],
-      [ { t: 'ex', fr: '*Elle est sympathique.*', en: '*She is nice.*' } ],
-      []
+      [ { t: 'ex', fr: '*Elle est sympathique.*', en: '*She is nice.*' } ]
     ] },
     { t: 'li', icon: 'note',
       fr: 'Les finales « **-s** », « **-d** », « **-t** » sont muettes au masculin mais sonores au féminin, à cause du « **-e** » :',
@@ -63,6 +62,7 @@ BOOK.page({
       ]
     ] },
 
+    { t: 'break' },
     { t: 'h',
       fr: 'Parfois, toute la finale change au féminin :',
       en: 'Sometimes the whole ending changes in the feminine:' },

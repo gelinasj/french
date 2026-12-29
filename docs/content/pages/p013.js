@@ -33,6 +33,7 @@ BOOK.page({
         ] }
       ] },
 
+    { t: 'break' },
     { t: 'exercise', n: 2, id: 'p13e2',
       instr: { fr: 'Mettez au féminin ou au masculin, selon le modèle.',
                en: 'Put into the feminine or the masculine, following the model.' },
@@ -71,6 +72,7 @@ BOOK.page({
         ] }
       ] },
 
+    { t: 'break' },
     { t: 'exercise', n: 3, id: 'p13e3',
       instr: { fr: 'Mettez au féminin, selon le modèle.', en: 'Put into the feminine, following the model.' },
       body: [
@@ -84,6 +86,7 @@ BOOK.page({
         { t: 'item', n: 8, fr: 'Un film génial et une pièce [[géniale]]', en: 'A brilliant film and a [[brilliant]] play' }
       ] },
 
+    { t: 'break' },
     { t: 'exercise', n: 4, id: 'p13e4',
       instr: { fr: 'Classez selon le genre.', en: 'Sort by gender.' },
       body: [
