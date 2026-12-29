@@ -1,0 +1,87 @@
+BOOK.page({
+  page: 83,
+  chapter: 10,
+  kind: 'exercises',
+  id: 'p83',
+  title: { fr: 'Exercices', en: 'Exercises' },
+  blocks: [
+    { t: 'exercise', n: 1, id: 'p83e1',
+      instr: { fr: 'Formez des adjectifs verbaux comme dans l’exemple.',
+               en: 'Form verbal adjectives as in the example.' },
+      body: [
+        { t: 'ex',
+          fr: 'Des enfants qui obéissent *sont des enfants obéissants.*',
+          en: 'Children who obey *are obedient children.*' },
+        { t: 'item', n: 1,
+          fr: 'Une couleur qu’on voit bien [[_est une couleur voyante.]]',
+          en: 'A color you can easily see [[is a showy/bright color.]]' },
+        { t: 'item', n: 2,
+          fr: 'Des enfants qui font du bruit [[_sont des enfants bruyants.]]',
+          en: 'Children who make noise [[are noisy children.]]' },
+        { t: 'item', n: 3,
+          fr: 'Un enfant qui sourit souvent [[_est un enfant souriant.]]',
+          en: 'A child who smiles often [[is a smiling child.]]' },
+        { t: 'item', n: 4,
+          fr: 'Des femmes qui charment [[_sont des femmes charmantes.]]',
+          en: 'Women who charm [[are charming women.]]' },
+        { t: 'item', n: 5,
+          fr: 'Des articles qui intéressent les lecteurs [[_sont des articles intéressants.]]',
+          en: 'Articles that interest readers [[are interesting articles.]]' }
+      ] },
+
+    { t: 'exercise', n: 2, id: 'p83e2',
+      instr: { fr: 'Complétez par l’adjectif verbal ou le participe présent. Attention à la graphie (utilisez le tableau).',
+               en: 'Complete with the verbal adjective or the present participle. Watch the spelling (use the table).' },
+      body: [
+        { t: 'line',
+          fr: 'Je l’avais rencontré l’année (*précéder*) [[précédente]] ; c’était un jour du mois (*précéder*) [[précédant]] les fêtes. Nous avions échangé des idées (*converger*) [[convergentes]] sur bien des points, mais nous avions des opinions (*diverger*) [[divergeant|divergentes]] sur le néolibéralisme. Ses arguments me (*convaincre*) [[convainquant]], nous avions bu un (*exceller*) [[excellent]] champagne pour fêter notre rencontre. Après, je ne l’ai plus revu. Il est devenu, paraît-il, un homme (*influer*) [[influent]] mais aussi (*intriguer*) [[intrigant]], hélas ! Qu’importe, je ne suis pas (*adhérer*) [[adhérent|adhérente]] à son parti, ni à sa politique.',
+          en: 'I had met him the [[previous]] year; it was a day in the month [[preceding]] the holidays. We had exchanged [[converging]] ideas on many points, but we had [[diverging]] opinions on neoliberalism. His arguments [[convincing]] me, we drank an [[excellent]] champagne to celebrate our meeting. Afterward, I never saw him again. He has become, it seems, an [[influential]] man, yet also a [[scheming]] one, alas! No matter, I am not a [[member]] of his party, nor of his politics.' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 3, id: 'p83e3',
+      instr: { fr: 'Transformez les phrases en utilisant un adjectif verbal (reportez-vous au tableau pour la graphie).',
+               en: 'Transform the sentences using a verbal adjective (refer to the table for spelling).' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'C’était un enfant qui remuait tout le temps. *En effet, il était* [[_remuant.]]',
+          en: 'He was a child who fidgeted all the time. *Indeed, he was* [[restless.]]' },
+        { t: 'item', n: 2,
+          fr: 'C’était une fille qui provoquait tous les garçons. *En effet, elle* [[_était provocante.]]',
+          en: 'She was a girl who provoked all the boys. *Indeed, she* [[was provocative.]]' },
+        { t: 'item', n: 3,
+          fr: 'C’est un ouvrier qui néglige trop son travail. *En effet, il* [[_est négligent.]]',
+          en: 'He is a worker who neglects his work too much. *Indeed, he* [[is negligent.]]' },
+        { t: 'item', n: 4,
+          fr: 'On a fait une marche qui nous a fatigués. *En effet,* [[_c’était une marche fatigante.]]',
+          en: 'We went on a walk that tired us out. *Indeed,* [[it was a tiring walk.]]' },
+        { t: 'item', n: 5,
+          fr: 'J’ai vu un spectacle qui a enthousiasmé tout le monde. *C’est vrai,* [[_c’est un spectacle enthousiasmant.|c’était un spectacle enthousiasmant.]]',
+          en: 'I saw a show that thrilled everyone. *That’s true,* [[it is an exciting show.]]' },
+        { t: 'item', n: 6,
+          fr: 'Il a fait une chaleur qui nous suffoquait. *Ah oui,* [[_c’était une chaleur suffocante.]]',
+          en: 'There was a heat that suffocated us. *Oh yes,* [[it was a suffocating heat.]]' }
+      ] },
+
+    { t: 'exercise', n: 4, id: 'p83e4',
+      instr: { fr: 'Transformez ces phrases pour faire apparaître un adjectif verbal ou un participe présent.',
+               en: 'Transform these sentences so that a verbal adjective or a present participle appears.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Je l’ai vu le jour qui précédait la rentrée. [[_Je l’ai vu le jour précédant la rentrée.|le jour précédant la rentrée]]',
+          en: 'I saw him the day before school started. [[I saw him the day preceding the start of school.]]' },
+        { t: 'item', n: 2,
+          fr: 'Ses arguments nous ont convaincus. [[_Ses arguments étaient convaincants.|Ses arguments sont convaincants.]]',
+          en: 'His arguments convinced us. [[His arguments were convincing.]]' },
+        { t: 'item', n: 3,
+          fr: 'Cet enfant me fatigue beaucoup. [[_Cet enfant est fatigant.|Cet enfant est très fatigant.]]',
+          en: 'This child tires me a lot. [[This child is tiring.]]' },
+        { t: 'item', n: 4,
+          fr: 'C’est une personne qui a de l’influence. [[_C’est une personne influente.]]',
+          en: 'He/She is a person who has influence. [[He/She is an influential person.]]' },
+        { t: 'item', n: 5,
+          fr: 'On l’a aperçu qui émergeait de l’eau. [[_On l’a aperçu émergeant de l’eau.]]',
+          en: 'We spotted him emerging from the water. [[We spotted him emerging from the water.]]' }
+      ] }
+  ]
+});

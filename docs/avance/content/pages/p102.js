@@ -1,0 +1,65 @@
+BOOK.page({
+  page: 102,
+  chapter: 15,
+  kind: 'lesson',
+  id: 'p102',
+  title: { fr: 'Les adverbes de modalité', en: 'Modal adverbs' },
+  blocks: [
+    { t: 'h',
+      fr: 'Ils servent à indiquer l’attitude de celui qui parle par rapport à ce qu’il dit. Ils peuvent exprimer :',
+      en: 'They serve to indicate the speaker’s attitude toward what they are saying. They can express:' },
+
+    { t: 'li',
+      fr: 'le **jugement** : *peut-être, évidemment, naturellement, certes, dommage, malheureusement, bien sûr, hélas*, etc.',
+      en: '**judgment**: *peut-être* (maybe), *évidemment* (obviously), *naturellement* (naturally), *certes* (admittedly), *dommage* (too bad), *malheureusement* (unfortunately), *bien sûr* (of course), *hélas* (alas), etc.' },
+    { t: 'ex',
+      fr: '*On avait rendez-vous à midi : **évidemment** elle était en retard !*',
+      en: '*We had an appointment at noon: **obviously** she was late!*' },
+
+    { t: 'li',
+      fr: 'l’**affirmation** : *oui, si, certes, en effet, sans doute*, etc.',
+      en: '**affirmation**: *oui* (yes), *si* (yes), *certes* (certainly), *en effet* (indeed), *sans doute* (undoubtedly / probably), etc.' },
+    { t: 'ex',
+      fr: '*– Tu as revu Myriam. – **En effet** on a dîné ensemble hier.*',
+      en: '*– You saw Myriam again. – **Indeed**, we had dinner together yesterday.*' },
+
+    { t: 'li',
+      fr: 'la **négation** : *aucunement, nullement*, etc.',
+      en: '**negation**: *aucunement* (not in the least), *nullement* (not at all), etc.' },
+    { t: 'ex',
+      fr: '*Je n’ai **aucunement** promis de l’emmener au cinéma.*',
+      en: '*I did **not in the least** promise to take him/her to the movies.*' },
+
+    { t: 'li',
+      fr: 'l’**exclamation** : *comme, que, bravo, chapeau*, etc.',
+      en: '**exclamation**: *comme* (how), *que* (how), *bravo* (bravo), *chapeau* (hats off), etc.' },
+    { t: 'ex',
+      fr: '***Comme** tu es belle !*\n***Que** tu as grandi, mon enfant !*\n*Alors là, je dis **chapeau** !*',
+      en: '***How** beautiful you are!*\n***How** you have grown, my child!*\n*Well now, **hats off**!*' },
+
+    { t: 'break' },
+    { t: 'li',
+      fr: 'l’**ordre des événements** : *d’abord, ensuite, puis, enfin, finalement*, etc.',
+      en: '**the order of events**: *d’abord* (first), *ensuite* (next), *puis* (then), *enfin* (finally), *finalement* (ultimately), etc.' },
+    { t: 'ex',
+      fr: '*Nous visiterons **d’abord** le Musée d’Orsay, **puis** nous irons nous promener sur les quais de la Seine et **enfin** nous ferons la visite guidée de Notre-Dame.*',
+      en: '*We will **first** visit the Musée d’Orsay, **then** we will go for a walk along the banks of the Seine, and **finally** we will take the guided tour of Notre-Dame.*' },
+    { t: 'li', icon: 'warn',
+      fr: '« **D’abord** », « **par ailleurs** », « **de plus** », « **en outre** », « **enfin** » sont des adverbes utilisés à l’écrit pour indiquer l’organisation et la hiérarchisation des idées :\n*L’image de la femme est présentée de façon négative dans la publicité. **D’abord** elle est présentée comme un objet de consommation. **De plus** sa nudité est exploitée. **Par ailleurs**, on lui impose une image à laquelle elle doit ressembler, etc.*',
+      en: '“**D’abord**” (first), “**par ailleurs**” (moreover / furthermore), “**de plus**” (in addition), “**en outre**” (furthermore), and “**enfin**” (finally) are adverbs used in writing to indicate the organization and hierarchy of ideas:\n*The image of women is presented negatively in advertising. **First**, she is presented as an object of consumption. **In addition**, her nudity is exploited. **Furthermore**, an image is imposed on her that she must resemble, etc.*' },
+
+    { t: 'li',
+      fr: 'la **précision** : *même, notamment, plutôt, surtout, seulement*, etc.',
+      en: '**specification / emphasis**: *même* (even), *notamment* (notably / in particular), *plutôt* (rather), *surtout* (especially), *seulement* (only), etc.' },
+    { t: 'ex',
+      fr: '*On annonce des grèves pour la semaine prochaine, **notamment** dans les transports.*\n*Ils sont agaçants, je dirais **même** insupportables.*',
+      en: '*Strikes are being announced for next week, **especially** in public transit.*\n*They are annoying, I would **even** say unbearable.*' },
+
+    { t: 'li',
+      fr: 'la **restriction** : *au moins, du moins*, etc.',
+      en: '**restriction**: *au moins* (at least), *du moins* (at least / at any rate), etc.' },
+    { t: 'ex',
+      fr: '*Ils se sont mariés sans inviter leurs amis ; ils auraient pu **au moins** envoyer un faire-part de mariage !*\n*Il va être nommé directeur du service ; **du moins** c’est ce qu’on dit.*',
+      en: '*They got married without inviting their friends; they could **at least** have sent a wedding announcement!*\n*He is going to be appointed head of the department; **at least** that’s what people say.*' }
+  ]
+});

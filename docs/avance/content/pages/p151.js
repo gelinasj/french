@@ -1,0 +1,100 @@
+BOOK.page({
+  page: 151,
+  chapter: 24,
+  kind: 'exercises',
+  id: 'p151',
+  title: { fr: 'Exercices', en: 'Exercises' },
+  blocks: [
+    { t: 'exercise', n: 1, id: 'p151e1',
+      instr: { fr: 'Complétez les phrases suivantes.',
+               en: 'Complete the following sentences.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Ce candidat est populaire auprès des jeunes alors que [[_~celui-là ne l’est pas.]]',
+          en: 'This candidate is popular with young people whereas [[that one is not.]]' },
+        { t: 'item', n: 2,
+          fr: 'Cet avion fait escale à Athènes tandis que [[_~celui-ci est direct.]]',
+          en: 'This plane stops over in Athens whereas [[this one is direct.]]' },
+        { t: 'item', n: 3,
+          fr: 'Elle ressemble à sa mère alors que [[_~son frère ressemble à son père.]]',
+          en: 'She looks like her mother whereas [[her brother looks like his father.]]' },
+        { t: 'item', n: 4,
+          fr: 'Ils ont commencé par traduire le texte alors que [[_~il fallait commencer par répondre aux questions proposées.]]',
+          en: 'They started by translating the text whereas [[they were supposed to start by answering the questions provided.]]' }
+      ] },
+
+    { t: 'exercise', n: 2, id: 'p151e2',
+      instr: { fr: 'Reliez les deux phrases par « tandis que » ou « pendant que ».',
+               en: 'Connect the two sentences with “tandis que” or “pendant que”.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Elle travaillait dur. – Ils jouaient aux cartes.\n[[_Elle travaillait dur pendant qu’ils jouaient aux cartes.|Elle travaillait dur tandis qu’ils jouaient aux cartes.]]',
+          en: 'She was working hard. – They were playing cards.\n[[She was working hard while they were playing cards.]]' },
+        { t: 'item', n: 2,
+          fr: 'Tout le monde se prépare pour la fête. – Elle pleure dans sa chambre.\n[[_Tout le monde se prépare pour la fête tandis qu’elle pleure dans sa chambre.|Tout le monde se prépare pour la fête pendant qu’elle pleure dans sa chambre.]]',
+          en: 'Everyone is getting ready for the party. – She is crying in her room.\n[[Everyone is getting ready for the party while she is crying in her room.]]' },
+        { t: 'item', n: 3,
+          fr: 'Les voleurs cambriolaient leur appartement. – Ils dormaient à poings fermés.\n[[_Les voleurs cambriolaient leur appartement pendant qu’ils dormaient à poings fermés.|Les voleurs cambriolaient leur appartement tandis qu’ils dormaient à poings fermés.|Les voleurs cambriolaient la maison pendant qu’ils dormaient à poings fermés.]]',
+          en: 'The burglars were breaking into their apartment. – They were fast asleep.\n[[The burglars were breaking into their apartment while they were fast asleep.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 3, id: 'p151e3',
+      instr: { fr: 'Transformez les phrases en introduisant « au lieu de » + infinitif ou nom.',
+               en: 'Transform the sentences by introducing “au lieu de” + infinitive or noun.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Je ne boirai pas d’apéritif mais je prendrai un jus d’orange.\n[[_Au lieu de boire un apéritif, je prendrai un jus d’orange.|Je prendrai un jus d’orange au lieu de boire un apéritif.|Je prendrai un jus d’orange au lieu d’un apéritif.]]',
+          en: 'I won’t drink an aperitif, but I will have an orange juice.\n[[Instead of drinking an aperitif, I will have an orange juice.]]' },
+        { t: 'item', n: 2,
+          fr: 'Ne mettez pas d’huile mais utilisez du beurre. C’est meilleur !\n[[_Au lieu de mettre de l’huile, utilisez du beurre.|Au lieu de mettre de l’huile, utilisez du beurre. C’est meilleur !|Utilisez du beurre au lieu de mettre de l’huile.|Utilisez du beurre au lieu d’huile.]]',
+          en: 'Don’t put in oil, use butter instead. It’s better!\n[[Instead of putting in oil, use butter.]]' },
+        { t: 'item', n: 3,
+          fr: 'Nous prendrons le train mais pas l’avion. C’est trop cher !\n[[_Nous prendrons le train au lieu de l’avion.|Nous prendrons le train au lieu de l’avion. C’est trop cher !|Au lieu de prendre l’avion, nous prendrons le train.]]',
+          en: 'We will take the train and not the plane. It’s too expensive!\n[[We will take the train instead of the plane.]]' },
+        { t: 'item', n: 4,
+          fr: 'Pour son anniversaire elle veut un disque et non un livre.\n[[_Pour son anniversaire elle veut un disque au lieu d’un livre.|Pour son anniversaire, elle veut un disque au lieu d’un livre.]]',
+          en: 'For her birthday she wants a record and not a book.\n[[For her birthday she wants a record instead of a book.]]' },
+        { t: 'item', n: 5,
+          fr: 'Je préfère un hors-d’œuvre et un dessert et pas de plat.\n[[_Je prendrai un hors-d’œuvre et un dessert au lieu d’un plat.|Je préfère un hors-d’œuvre et un dessert au lieu d’un plat.]]',
+          en: 'I prefer an appetizer and a dessert and no main course.\n[[I will have an appetizer and a dessert instead of a main course.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 4, id: 'p151e4',
+      instr: { fr: 'Complétez les phrases suivantes.',
+               en: 'Complete the following sentences.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Elle a un appétit d’oiseau, contrairement à [[_~son frère qui mange comme un ogre.]]',
+          en: 'She eats like a bird, unlike [[her brother who eats like a horse.]]' },
+        { t: 'item', n: 2,
+          fr: 'Contrairement à New York, [[_~Paris est une ville ancienne.]]',
+          en: 'Unlike New York, [[Paris is an ancient city.]]' },
+        { t: 'item', n: 3,
+          fr: 'Il est têtu et colérique, contrairement à [[_~sa sœur qui est docile et calme.]]',
+          en: 'He is stubborn and quick-tempered, unlike [[his sister who is docile and calm.]]' },
+        { t: 'item', n: 4,
+          fr: 'Le ciel du nord de la France est gris et brumeux, contrairement à [[_~celui du sud qui est souvent ensoleillé.]]',
+          en: 'The sky in northern France is gray and misty, unlike [[that of the south which is often sunny.]]' }
+      ] },
+
+    { t: 'exercise', n: 5, id: 'p151e5',
+      instr: { fr: 'Utilisez « mais », « en revanche » ou « par contre » pour exprimer une opposition.',
+               en: 'Use “mais”, “en revanche” or “par contre” to express opposition.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Les jeunes aiment les films d’aventures ; [[_~en revanche ils n’aiment pas les films psychologiques.]]',
+          en: 'Young people like adventure movies; [[on the other hand, they don’t like psychological movies.]]' },
+        { t: 'item', n: 2,
+          fr: 'Il aime aller à la pêche ; [[_~par contre il déteste la chasse.]]',
+          en: 'He likes going fishing; [[on the other hand, he hates hunting.]]' },
+        { t: 'item', n: 3,
+          fr: 'Je voulais être médecin ; [[_~en revanche je n’aurais pas voulu être chirurgien.]]',
+          en: 'I wanted to be a doctor; [[however, I would not have wanted to be a surgeon.]]' },
+        { t: 'item', n: 4,
+          fr: 'Elle désirait une fille ; [[_~par contre son mari voulait un garçon.]]',
+          en: 'She wanted a girl; [[on the other hand, her husband wanted a boy.]]' }
+      ] }
+  ]
+});

@@ -1,0 +1,101 @@
+BOOK.page({
+  page: 89,
+  chapter: 12,
+  kind: 'exercises',
+  id: 'p89',
+  title: { fr: 'Exercices', en: 'Exercises' },
+  blocks: [
+    { t: 'exercise', n: 1, id: 'p89e1',
+      instr: { fr: 'Conjuguez le verbe « se coucher tard tous les soirs ».',
+               en: 'Conjugate the verb “se coucher tard tous les soirs” (to go to bed late every evening).' },
+      body: [
+        { t: 'item', n: 1,
+          fr: '– Tu [[te couches tard|te couches tard tous les soirs]] ? – Non, au contraire je [[me couche]] de bonne heure.',
+          en: '– Do you [[go to bed late]]? – No, on the contrary, I [[go to bed]] early.' },
+        { t: 'item', n: 2,
+          fr: '– Il [[se couche tard|se couche tard tous les soirs]] ? – Oui, je crois qu’[[il se couche tard|il se couche tard tous les soirs]].',
+          en: '– Does he [[go to bed late]]? – Yes, I think [[he goes to bed late]].' },
+        { t: 'item', n: 3,
+          fr: '– Elles [[se couchent tard|se couchent tard tous les soirs]] ? – Non, [[elles se couchent de bonne heure|elles ne se couchent pas tard]].',
+          en: '– Do they [[go to bed late]]? – No, [[they go to bed early]].' }
+      ] },
+
+    { t: 'exercise', n: 2, id: 'p89e2',
+      instr: { fr: 'Récrivez ce texte au passé et faites les accords si nécessaire.',
+               en: 'Rewrite this text in the past tense and make agreement where necessary.' },
+      body: [
+        { t: 'line',
+          fr: 'Elle s’assoit au volant de sa vieille voiture.\n[[_Elle s’est assise au volant de sa vieille voiture.]]',
+          en: 'She sits down at the wheel of her old car.\n[[She sat down at the wheel of her old car.]]' },
+        { t: 'line',
+          fr: 'Elle se regarde un instant dans le rétroviseur, histoire de remettre une mèche de cheveux en place.\n[[_Elle s’est regardée un instant dans le rétroviseur, histoire de remettre une mèche de cheveux en place.]]',
+          en: 'She looks at herself for a moment in the rearview mirror, just to put a lock of hair back in place.\n[[She looked at herself for a moment in the rearview mirror, just to put a lock of hair back in place.]]' },
+        { t: 'line',
+          fr: 'Elle s’allume une cigarette avant de mettre sa ceinture.\n[[_Elle s’est allumé une cigarette avant de mettre sa ceinture.]]',
+          en: 'She lights herself a cigarette before putting on her seatbelt.\n[[She lit herself a cigarette before putting on her seatbelt.]]' },
+        { t: 'line',
+          fr: 'Elle se met à penser, à réfléchir et soudain sans raison apparente elle se met à pleurer à grosses larmes, sans bruit.\n[[_Elle s’est mise à penser, à réfléchir et soudain sans raison apparente elle s’est mise à pleurer à grosses larmes, sans bruit.|Elle s’est mise à penser, à réfléchir et soudain, sans raison apparente, elle s’est mise à pleurer à grosses larmes, sans bruit.]]',
+          en: 'She begins to think, to reflect, and suddenly for no apparent reason she starts crying big tears, silently.\n[[She began to think, to reflect, and suddenly for no apparent reason she started crying big tears, silently.]]' },
+        { t: 'line',
+          fr: 'Son regard se fixe sur un point inexistant et cependant lointain.\n[[_Son regard s’est fixé sur un point inexistant et cependant lointain.]]',
+          en: 'Her gaze fixes on a nonexistent yet distant point.\n[[Her gaze fixed on a nonexistent yet distant point.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 3, id: 'p89e3',
+      instr: { fr: 'Récrivez ce texte au passé et faites les accords si nécessaire.',
+               en: 'Rewrite this text in the past tense and make agreement where necessary.' },
+      body: [
+        { t: 'line',
+          fr: 'Elle se lave les dents puis se brosse les cheveux avant de se mettre du rouge aux lèvres.\n[[_Elle s’est lavé les dents puis s’est brossé les cheveux avant de se mettre du rouge aux lèvres.|Elle s’est lavé les dents puis elle s’est brossé les cheveux avant de se mettre du rouge aux lèvres.]]',
+          en: 'She brushes her teeth then brushes her hair before putting on lipstick.\n[[She brushed her teeth then brushed her hair before putting on lipstick.]]' },
+        { t: 'line',
+          fr: 'Elle se regarde dans sa glace et se demande comment effacer ces petites rides aux coins de sa bouche et de ses yeux.\n[[_Elle s’est regardée dans sa glace et s’est demandé comment effacer ces petites rides aux coins de sa bouche et de ses yeux.|Elle s’est regardée dans sa glace et elle s’est demandé comment effacer ces petites rides aux coins de sa bouche et de ses yeux.]]',
+          en: 'She looks at herself in her mirror and wonders how to erase those little wrinkles at the corners of her mouth and eyes.\n[[She looked at herself in her mirror and wondered how to erase those little wrinkles at the corners of her mouth and eyes.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 4, id: 'p89e4',
+      instr: { fr: 'Soulignez dans ce texte les verbes qui ne sont pas réciproques. Puis récrivez ce texte au passé et faites les accords si nécessaire.',
+               en: 'Identify the verbs in this text that are not reciprocal. Then rewrite this text in the past tense and make agreement where necessary.' },
+      body: [
+        { t: 'line',
+          fr: 'Verbes non réciproques : [[elle s’absente, ils se dépêchent|s’absenter, se dépêcher|s’absente, se dépêchent]].',
+          en: 'Non-reciprocal verbs: [[elle s’absente, ils se dépêchent]].' },
+        { t: 'line',
+          fr: 'Ils se voient régulièrement depuis plusieurs mois.\n[[_Ils se sont vus régulièrement depuis plusieurs mois.|Ils se sont vus régulièrement pendant plusieurs mois.]]',
+          en: 'They have been seeing each other regularly for several months.\n[[They saw each other regularly over several months.]]' },
+        { t: 'line',
+          fr: 'Quand elle s’absente, ils s’écrivent régulièrement, se téléphonent tous les soirs.\n[[_Quand elle s’est absentée, ils se sont écrit régulièrement, se sont téléphoné tous les soirs.|Quand elle s’est absentée, ils se sont écrit régulièrement et se sont téléphoné tous les soirs.]]',
+          en: 'When she is away, they write to each other regularly and call each other every evening.\n[[When she was away, they wrote to each other regularly and called each other every evening.]]' },
+        { t: 'line',
+          fr: 'Parfois même, ils s’appellent la nuit.\n[[_Parfois même, ils se sont appelés la nuit.]]',
+          en: 'Sometimes they even call each other at night.\n[[Sometimes they even called each other at night.]]' },
+        { t: 'line',
+          fr: 'Quand elle revient ils se rencontrent au café de la Gare, où ils s’attendent et de peur d’être en retard ils se dépêchent tous les deux.\n[[_Quand elle est revenue, ils se sont rencontrés au café de la Gare où ils se sont attendus et, de peur d’être en retard, ils se sont dépêchés tous les deux.|Quand elle est revenue, ils se sont rencontrés au café de la Gare, où ils se sont attendus et de peur d’être en retard ils se sont dépêchés tous les deux.|Quand elle est revenue ils se sont rencontrés au café de la Gare, où ils se sont attendus et de peur d’être en retard ils se sont dépêchés tous les deux.]]',
+          en: 'When she comes back they meet at the Café de la Gare, where they wait for each other, and for fear of being late they both hurry.\n[[When she came back, they met at the Café de la Gare, where they waited for each other, and for fear of being late they both hurried.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 5, id: 'p89e5',
+      instr: { fr: 'Complétez avec le verbe au passé composé.',
+               en: 'Complete with the verb in the passé composé.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Ils (*s’en aller*) [[s’en sont allés|se sont en allés]] avant le dernier métro.',
+          en: 'They [[left]] before the last subway.' },
+        { t: 'item', n: 2,
+          fr: 'Elle (*se souvenir*) [[s’est souvenue]] qu’elle avait oublié son parapluie au cinéma.',
+          en: 'She [[remembered]] that she had forgotten her umbrella at the movie theater.' },
+        { t: 'item', n: 3,
+          fr: 'Elle (*se moquer*) [[s’est moquée]] de sa coupe de cheveux.',
+          en: 'She [[made fun]] of his/her haircut.' },
+        { t: 'item', n: 4,
+          fr: 'Elles (*se méfier*) [[se sont méfiées]] de ce client, il avait un drôle d’air.',
+          en: 'They [[distrusted]] that customer; he had a strange look.' },
+        { t: 'item', n: 5,
+          fr: 'Elles (*s’enfuir*) [[se sont enfuies]] en laissant tout derrière elles.',
+          en: 'They [[fled]], leaving everything behind them.' }
+      ] }
+  ]
+});

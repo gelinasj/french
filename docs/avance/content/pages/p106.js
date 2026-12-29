@@ -1,0 +1,57 @@
+BOOK.page({
+  page: 106,
+  chapter: 15,
+  kind: 'lesson',
+  id: 'p106',
+  title: { fr: 'La place de l’adverbe', en: 'The placement of adverbs' },
+  blocks: [
+    { t: 'li',
+      fr: 'Il se place **devant** un adjectif ou un adverbe :',
+      en: 'It is placed **before** an adjective or an adverb:' },
+    { t: 'ex',
+      fr: '*Ils sont **très** sympathiques. – Je vais **plutôt** bien en ce moment.*\n*– Elle est **excessivement** gentille. – C’est **tout à fait** vrai.*',
+      en: '*They are **very** nice. – I am doing **rather** well right now.*\n*– She is **exceedingly** kind. – That is **completely** true.*' },
+
+    { t: 'li',
+      fr: 'Il se place après un verbe conjugué à un temps simple :',
+      en: 'It is placed after a verb conjugated in a simple tense:' },
+    { t: 'ex',
+      fr: '*Elle travaille **beaucoup**. – Parle **doucement** !*\n*Je regarde **souvent** la télévision.*',
+      en: '*She works **a lot**. – Speak **softly**!*\n*I **often** watch television.*' },
+
+    { t: 'li',
+      fr: 'Il se place entre l’auxiliaire et le participe passé avec un verbe à un temps composé :',
+      en: 'It is placed between the auxiliary and the past participle with a verb in a compound tense:' },
+    { t: 'ex',
+      fr: '*Elle a **toujours** affirmé que c’était vrai.*\n*Sa lettre est **déjà** arrivée.*\n*Elle aurait **au moins** pu nous prévenir.*',
+      en: '*She has **always** claimed that it was true.*\n*Her letter has **already** arrived.*\n*She could **at least** have warned us.*' },
+    { t: 'li', icon: 'warn',
+      fr: 'Quand l’adverbe est « long » (plusieurs syllabes), il peut être placé après le participe passé :\n*Elle a **violemment** réagi. → Elle a réagi **violemment**.*',
+      en: 'When the adverb is “long” (several syllables), it can be placed after the past participle:\n*She reacted **violently**.*' },
+
+    { t: 'break' },
+    { t: 'li',
+      fr: 'L’adverbe de **lieu** est toujours placé après l’auxiliaire :',
+      en: 'The adverb of **place** is always placed after the verb (after the past participle in compound tenses):' },
+    { t: 'ex',
+      fr: '*Je l’ai cherché **partout** et je ne l’ai trouvé **nulle part**.*',
+      en: '*I looked for it **everywhere** and I found it **nowhere**.*' },
+
+    { t: 'li',
+      fr: 'Sa place varie quand il modifie l’ensemble d’une phrase :',
+      en: 'Its position varies when it modifies an entire sentence:' },
+    { t: 'ex',
+      fr: '***Autrefois**, les femmes ne travaillaient pas.*\n*Les femmes ne travaillaient pas, **autrefois**.*\n*Les femmes, **autrefois**, ne travaillaient pas.*',
+      en: '***In the past**, women did not work.*\n*Women did not work, **in the past**.*\n*Women, **in the past**, did not work.*' },
+
+    { t: 'li', icon: 'warn',
+      fr: 'Les adverbes « peut-être », « aussi », « ainsi », « à peine », « sans doute » sont suivis de l’inversion du verbe et du sujet quand ils sont placés au début de la phrase :\n*Il va **peut-être** venir dans la soirée.*\n*→ **Peut-être** va-t-il venir dans la soirée.*',
+      en: 'The adverbs “peut-être” (maybe), “aussi” (therefore), “ainsi” (thus), “à peine” (barely), and “sans doute” (probably) are followed by verb–subject inversion when placed at the beginning of the sentence:\n*He will **maybe** come in the evening.*\n*→ **Maybe** he will come in the evening.*' },
+    { t: 'p',
+      fr: 'Ce procédé est surtout utilisé à l’écrit :',
+      en: 'This structure is mainly used in writing:' },
+    { t: 'ex',
+      fr: '*On annonce une grève générale des transports en commun.*\n*Elle sera sans doute suivie de manifestations. [oral]*\n*Sans doute sera-t-elle suivie de manifestations. [écrit]*',
+      en: '*A general public transit strike is being announced.*\n*It will probably be followed by demonstrations. [spoken]*\n*No doubt it will be followed by demonstrations. [written]*' }
+  ]
+});

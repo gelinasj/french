@@ -1,0 +1,98 @@
+BOOK.page({
+  page: 131,
+  chapter: 19,
+  kind: 'exercises',
+  id: 'p131',
+  title: { fr: 'Exercices', en: 'Exercises' },
+  blocks: [
+    { t: 'exercise', n: 1, id: 'p131e1', free: true,
+      instr: { fr: 'Récrivez ce texte de façon qu’il ne reste aucune imprécision.',
+               en: 'Rewrite this text so that no vagueness remains.' },
+      body: [
+        { t: 'frame', body: [
+          { t: 'line',
+            fr: '– Quelqu’un m’a dit que vous aviez changé de femme et de travail ; mais pas de maison, j’espère ?',
+            en: '– Someone told me you had changed wives and jobs; not houses, I hope?' },
+          { t: 'line',
+            fr: '– Pas encore, mais j’y penserai.',
+            en: '– Not yet, but I’ll think about it.' },
+          { t: 'line',
+            fr: '– Quelqu’un, encore, m’a dit que vous aviez emporté quelque chose de précieux appartenant à votre femme. Mais je ne l’ai pas cru, car ce quelqu’un est vraiment quelqu’un de bizarre.',
+            en: '– Someone else, again, told me that you had taken something valuable belonging to your wife. But I didn’t believe him, because that someone is really someone strange.' },
+          { t: 'line',
+            fr: '– Un de ces jours vous apprendrez la vérité. Patientez.',
+            en: '– One of these days you will learn the truth. Be patient.' }
+        ] },
+        { t: 'line',
+          fr: '– [[_~Pierre m’a dit que vous aviez changé de femme et de travail ; mais pas de maison, j’espère ?]]',
+          en: '– [[Pierre told me you had changed wives and jobs; not houses, I hope?]]' },
+        { t: 'line',
+          fr: '– Pas encore, mais j’y penserai.',
+          en: '– Not yet, but I’ll think about it.' },
+        { t: 'line',
+          fr: '– [[_~Pierre m’a dit que vous aviez emporté un vase précieux appartenant à votre femme. Mais je ne l’ai pas cru, car Pierre est vraiment bizarre.]]',
+          en: '– [[Pierre told me you had taken a valuable vase belonging to your wife. But I didn’t believe him, because Pierre is really strange.]]' },
+        { t: 'line',
+          fr: '– [[_~Dans une semaine vous apprendrez la vérité. Patientez.]]',
+          en: '– [[In a week you will learn the truth. Be patient.]]' }
+      ] },
+
+    { t: 'exercise', n: 2, id: 'p131e2',
+      instr: { fr: 'Répondez à l’inspecteur à la place du voleur en utilisant l’imprécision.',
+               en: 'Answer the inspector in place of the thief using vague expressions.' },
+      body: [
+        { t: 'line',
+          fr: '– Qu’est-ce que tu as à me dire sur cette affaire ?\n– [[_~Rien.|Je n’ai rien à vous dire.]]',
+          en: '– What do you have to tell me about this case?\n– [[Nothing.]]' },
+        { t: 'line',
+          fr: '– Qui as-tu rencontré ce soir-là ?\n– [[_~Personne.|Je n’ai rencontré personne.]]',
+          en: '– Who did you meet that evening?\n– [[Nobody.]]' },
+        { t: 'line',
+          fr: '– Tu es allé au bar, au billard, à la boîte de nuit.\n– Non, [[_~nulle part.|je ne suis allé nulle part.]]',
+          en: '– You went to the bar, to the pool hall, to the nightclub.\n– No, [[nowhere.]]' },
+        { t: 'line',
+          fr: '– Mais quelqu’un t’a vu !\n– [[Tout le monde]] peut se tromper. L’erreur est humaine.',
+          en: '– But someone saw you!\n– [[Everyone]] can make a mistake. To err is human.' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 3, id: 'p131e3',
+      instr: { fr: 'Complétez le règlement suivant à l’aide des pronoms indéfinis qui conviennent.',
+               en: 'Complete the following set of rules using the appropriate indefinite pronouns.' },
+      body: [
+        { t: 'p',
+          fr: '[[Personne]] ne devra rentrer après 22 heures. Le matin, [[chacun]] fera son lit et son ménage. [[Rien]] ne devra traîner ; [[tout]] devra être en ordre. En cas de non-respect du règlement, [[chacun]] des coupables sera renvoyé.',
+          en: '[[Nobody]] may return after 10 p.m. In the morning, [[each person]] will make their bed and clean up. [[Nothing]] should be left lying around; [[everything]] must be in order. In case of non-compliance with the rules, [[each]] of the offenders will be expelled.' }
+      ] },
+
+    { t: 'exercise', n: 4, id: 'p131e4',
+      instr: { fr: 'Complétez avec le pronom indéfini qui convient.',
+               en: 'Complete with the appropriate indefinite pronoun.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Il appela sans que [[personne|personne ne]] réponde.',
+          en: 'He called without [[anyone]] answering.' },
+        { t: 'item', n: 2,
+          fr: 'Sauvez-vous avant que [[quelqu’un|quelqu’un ne]] vous voie.',
+          en: 'Run away before [[someone]] sees you.' },
+        { t: 'item', n: 3,
+          fr: 'Ce texte est trop difficile pour que j’y comprenne [[quelque chose]].',
+          en: 'This text is too difficult for me to understand [[anything]] in it.' },
+        { t: 'item', n: 4,
+          fr: 'Il en savait plus que [[les autres|tout le monde|personne]].',
+          en: 'He knew more than [[the others]].' },
+        { t: 'item', n: 5,
+          fr: 'Il y rencontrait beaucoup de gens mais c’était toujours [[les mêmes]].',
+          en: 'He met many people there, but it was always [[the same ones]].' },
+        { t: 'item', n: 6,
+          fr: 'Elle en avait assez de cette discussion ; elle aurait bien voulu qu’on parle [[d’autre chose]].',
+          en: 'She had had enough of this discussion; she would really have liked to talk [[about something else]].' },
+        { t: 'item', n: 7,
+          fr: 'Peut-on pleurer pour [[rien]].',
+          en: 'Can one cry for [[nothing]]?' },
+        { t: 'item', n: 8,
+          fr: '[[Certains|Les uns]] étaient pour, [[&d’autres|les autres]] étaient contre.',
+          en: '[[Some]] were in favor, [[others]] were against.' }
+      ] }
+  ]
+});

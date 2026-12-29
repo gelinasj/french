@@ -1,0 +1,73 @@
+BOOK.page({
+  page: 116,
+  chapter: 'bilan-5',
+  kind: 'exercises',
+  id: 'p116',
+  title: { fr: 'Bilan n° 5', en: 'Review Test 5' },
+  blocks: [
+    { t: 'exercise', n: 1, id: 'p116e1',
+      instr: { fr: 'Faites un petit texte avec ces phrases en utilisant l’interrogation indirecte.',
+               en: 'Write a short text with these sentences using indirect questions.' },
+      body: [
+        { t: 'p',
+          fr: 'Avant de prendre le départ de la course « Vendée-Globe » (autour du monde à la voile, seul, sans escale), le navigateur se demande :',
+          en: 'Before starting the “Vendée Globe” race (around the world under sail, solo, nonstop), the sailor wonders:' },
+        { t: 'item', n: 1,
+          fr: '– Est-ce que j’aurai assez d’eau ?\n[[_~Il se demande s’il aura assez d’eau.]]',
+          en: '– Will I have enough water?\n[[He wonders if he will have enough water.]]' },
+        { t: 'item', n: 2,
+          fr: '– Mes appareils de liaison résisteront-ils ?\n[[_~Il voudrait bien savoir si ses appareils de liaison résisteront.]]',
+          en: '– Will my communication devices hold up?\n[[He would really like to know whether his communication devices will hold up.]]' },
+        { t: 'item', n: 3,
+          fr: '– Comment sera la météo, favorable ou non ?\n[[_~Il aimerait bien savoir si la météo sera favorable ou non.]]',
+          en: '– What will the weather be like, favorable or not?\n[[He would really like to know whether the weather will be favorable or not.]]' },
+        { t: 'item', n: 4,
+          fr: '– Combien d’icebergs le bateau rencontrera-t-il ?\n[[_~Il se demande combien d’icebergs il rencontrera.]]',
+          en: '– How many icebergs will the boat encounter?\n[[He wonders how many icebergs he will encounter.]]' },
+        { t: 'item', n: 5,
+          fr: '– Aurai-je la force de résister à la solitude ?\n[[_~Il s’interroge pour savoir s’il aura la force de résister à la solitude.]]',
+          en: '– Will I have the strength to withstand the solitude?\n[[He wonders whether he will have the strength to withstand the solitude.]]' },
+        { t: 'item', n: 6,
+          fr: '– Dans les 40° rugissants (40° de latitude sud) comment réagira le bateau ?\n[[_~Il aimerait savoir comment le bateau réagira dans les 40e rugissants.]]',
+          en: '– In the Roaring Forties (40° south latitude), how will the boat react?\n[[He would like to know how the boat will react in the Roaring Forties.]]' },
+        { t: 'item', n: 7,
+          fr: '– Quand arriverai-je, si j’arrive ?\n[[_~Il voudrait bien savoir quand il arrivera et s’il arrivera.]]',
+          en: '– When will I arrive, if I arrive?\n[[He would really like to know when he will arrive and if he will arrive.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 2, id: 'p116e2',
+      instr: { fr: 'Rendez compte de la conférence du Premier ministre en faisant toutes les transformations nécessaires.',
+               en: 'Report the Prime Minister’s press conference, making all necessary transformations.' },
+      body: [
+        { t: 'p',
+          fr: '« Je ne changerai pas de cap. Les options que moi-même et mon gouvernement avons prises sont les meilleures. Il n’y en a pas d’autres possibles. Les résultats seront bientôt visibles. Il suffira d’un peu de patience pour que la situation ait le temps de s’améliorer et que tout le monde puisse bénéficier enfin de la bonne santé des entreprises et des finances publiques. »',
+          en: '“I will not change course. The choices that my government and I have made are the best ones. There are no other possible options. The results will soon be visible. It will only take a little patience for the situation to have time to improve and for everyone to finally benefit from healthy businesses and public finances.”' },
+        { t: 'line',
+          fr: '*Le Premier ministre a dit* [[_~qu’il ne changerait pas de cap, que lui-même et son gouvernement avaient pris les meilleures options.]]',
+          en: '*The Prime Minister said* [[that he would not change course, and that he and his government had made the best choices.]]' },
+        { t: 'line',
+          fr: '[[_~Qu’il n’y en avait pas d’autres possibles.]]',
+          en: '[[That there were no other possible options.]]' },
+        { t: 'line',
+          fr: '[[_~Que les résultats seraient bientôt visibles.]]',
+          en: '[[That the results would soon be visible.]]' },
+        { t: 'line',
+          fr: '[[_~Qu’il suffirait d’un peu de patience pour que la situation ait le temps de s’améliorer et que tout le monde puisse bénéficier enfin de la bonne santé des entreprises et des finances publiques.]]',
+          en: '[[That it would only take a little patience for the situation to have time to improve and for everyone to finally benefit from healthy businesses and public finances.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 3, id: 'p116e3',
+      instr: { fr: 'Complétez le texte à l’aide des expressions de temps suivantes.',
+               en: 'Complete the text using the following time expressions.' },
+      body: [
+        { t: 'p',
+          fr: '*nuit-là (2) – journée – soir (2) – lendemain (2) – matin – journée-là – veille – durant – pendant.*',
+          en: '*nuit-là (2) – journée – soir (2) – lendemain (2) – matin – journée-là – veille – durant – pendant.*' },
+        { t: 'p',
+          fr: '**L’examen d’un étudiant au Moyen Âge**\nLa [[veille]] de la soutenance [[pendant|durant]] la journée l’étudiant devait rassembler ses notes, préparer tout ce dont il aurait besoin le [[lendemain]]. Le [[soir]] même il devait retrouver ses camarades qui l’accompagneraient jusqu’au tombeau du Saint Patron. Là, il commencerait sa veillée jusqu’au [[lendemain]] matin. [[Durant|Pendant]] toute cette [[nuit-là]] il ne devait absolument pas dormir. Le [[matin]] il se préparerait pour se présenter devant le jury qui le questionnerait la [[journée]] entière. Le [[soir]] venu, après délibération, le jury le déclarerait admis ou « rejeté ». S’il n’était pas admis il lui faudrait sortir par une petite porte, mais sous les cris des autres étudiants qui lui jetteraient toutes sortes de légumes et de fruits pourris. Il se souviendrait toute sa vie de cette [[nuit-là|journée-là]] et de cette [[journée-là|nuit-là]].',
+          en: '**A student’s exam in the Middle Ages**\nThe [[eve]] of the thesis defense, [[during]] the day, the student had to gather his notes and prepare everything he would need the [[next day]]. That very [[evening]] he had to meet his fellow students who would accompany him to the tomb of the Patron Saint. There, he would begin his vigil until the [[next]] morning. [[Throughout]] that entire [[night]] he was strictly forbidden to sleep. In the [[morning]] he would get ready to appear before the examination board, which would question him the whole [[day]]. When [[evening]] came, after deliberation, the board would declare him passed or “rejected”. If he did not pass, he would have to leave through a small door, amid the jeers of the other students who would throw all kinds of rotten vegetables and fruit at him. He would remember that [[night]] and that [[day]] for the rest of his life.' }
+      ] }
+  ]
+});

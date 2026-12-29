@@ -1,0 +1,61 @@
+BOOK.page({
+  page: 82,
+  chapter: 10,
+  kind: 'lesson',
+  id: 'p82',
+  title: { fr: 'L’adjectif verbal', en: 'The verbal adjective' },
+  blocks: [
+    { t: 'box',
+      fr: 'C’est un livre **passionnant** que j’ai lu la semaine **précédente**.\nLeurs enfants sont **charmants** mais très **différents** l’un de l’autre.',
+      en: 'It’s a **fascinating** book that I read the **previous** week.\nTheir children are **charming** but very **different** from one another.' },
+
+    { t: 'section', fr: 'Formation', en: 'Formation' },
+    { t: 'li',
+      fr: 'L’adjectif verbal est formé à partir du verbe. Il s’accorde, comme les adjectifs, **avec le nom** qu’il qualifie :',
+      en: 'The verbal adjective is formed from the verb. Like adjectives, it agrees **with the noun** it modifies:' },
+    { t: 'ex',
+      fr: '*une histoire intéressante – un quartier bruyant*\n*des étoffes brillan**tes** – des enfants charman**ts***',
+      en: '*an interesting story – a noisy neighborhood*\n*shiny fabrics – charming children*' },
+    { t: 'li',
+      fr: 'Il est en général semblable graphiquement au participe présent, mais il peut dans certains cas être différent :',
+      en: 'In general it has the same spelling as the present participle, but in some cases it can differ:' },
+    { t: 'ex',
+      fr: 'Je l’ai vu la semaine ***précédente***. – La semaine ***précédant*** les examens, il n’y aura pas de cours.\nC’est un argument ***convaincant***. – Ses arguments nous ***convainquant***, nous avons voté le projet.',
+      en: 'I saw him the ***previous*** week. – The week ***preceding*** the exams, there will be no classes.\nThat is a ***convincing*** argument. – His arguments ***convincing*** us, we voted for the project.' },
+    { t: 'li', icon: 'warn',
+      fr: 'On ne peut pas former un adjectif verbal à partir de tous les verbes.',
+      en: 'You cannot form a verbal adjective from every verb.' },
+
+    { t: 'break' },
+    { t: 'li',
+      fr: 'La liste suivante présente les adjectifs verbaux et les participes présents ayant une graphie différente :',
+      en: 'The following list shows the verbal adjectives and present participles that have different spellings:' },
+    { t: 'table',
+      head: [
+        { fr: 'Verbe', en: 'Verb' },
+        { fr: 'Participe présent', en: 'Present participle' },
+        { fr: 'Adjectif verbal', en: 'Verbal adjective' }
+      ],
+      rows: [
+        [ '1. adhérer', 'adhérant', { fr: 'adhérent (adj. ou nom)', en: 'adhérent (adj. or noun)' } ],
+        [ 'converger', 'convergeant', 'convergent' ],
+        [ 'différer', 'différant', 'différent' ],
+        [ 'diverger', 'divergeant', 'divergent' ],
+        [ 'émerger', 'émergeant', 'émergent' ],
+        [ 'équivaloir', 'équivalant', 'équivalent' ],
+        [ 'exceller', 'excellant', 'excellent' ],
+        [ 'influer', 'influant', 'influent' ],
+        [ 'négliger', 'négligeant', 'négligent' ],
+        [ 'précéder', 'précédant', 'précédent' ],
+        [ 'somnoler', 'somnolant', 'somnolent' ],
+        [ '2. communiquer', 'communiquant', 'communicant' ],
+        [ 'convaincre', 'convainquant', 'convaincant' ],
+        [ 'fatiguer', 'fatiguant', 'fatigant' ],
+        [ 'intriguer', 'intriguant', 'intrigant' ],
+        [ 'naviguer', 'naviguant', 'navigant' ],
+        [ 'provoquer', 'provoquant', 'provocant' ],
+        [ 'suffoquer', 'suffoquant', 'suffocant' ],
+        [ 'vaquer', 'vaquant', 'vacant' ]
+      ] }
+  ]
+});

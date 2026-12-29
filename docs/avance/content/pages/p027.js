@@ -1,0 +1,100 @@
+BOOK.page({
+  page: 27,
+  chapter: 2,
+  kind: 'exercises',
+  id: 'p27',
+  title: { fr: 'Exercices', en: 'Exercises' },
+  blocks: [
+    { t: 'exercise', n: 1, id: 'p27e1',
+      instr: { fr: 'Dans ce dialogue remplacez les éléments soulignés par les adjectifs indéfinis qui conviennent.',
+               en: 'In this dialogue, replace the underlined elements with the appropriate indefinite adjectives.' },
+      body: [
+        { t: 'line',
+          fr: '– Comment avez-vous trouvé le film de Lelouch ?',
+          en: '– How did you find Lelouch’s movie?' },
+        { t: 'line',
+          fr: '– <u>Assez mauvais.</u> [[Quelconque.|quelconque]]',
+          en: '– <u>Rather bad.</u> [[Mediocre / unremarkable.]]' },
+        { t: 'line',
+          fr: '– Et les acteurs ?',
+          en: '– And the actors?' },
+        { t: 'line',
+          fr: '– La plupart n’ont <u>pas la moindre</u> [[aucune]] notion du métier d’acteur, ce qui fait que <u>l’ensemble du</u> [[tout le|tout]] groupe est médiocre.',
+          en: '– Most of them don’t have <u>the slightest</u> ([[any]]) notion of the acting profession, which makes <u>the whole</u> ([[the entire]]) cast mediocre.' },
+        { t: 'line',
+          fr: '– Vous êtes dur.',
+          en: '– You’re harsh.' },
+        { t: 'line',
+          fr: '– Non, car s’il n’y avait que <u>deux ou trois</u> [[quelques]] défauts, je serais moins sévère mais il y a tout de même des imperfections, même si elles ne sont pas nombreuses.',
+          en: '– No, because if there were only <u>two or three</u> ([[a few]]) flaws, I would be less strict, but there are still imperfections, even if they aren’t numerous.' }
+      ] },
+
+    { t: 'exercise', n: 2, id: 'p27e2',
+      instr: { fr: 'Récrivez ce texte en utilisant le maximum d’adjectifs indéfinis exprimant une quantité pas très importante ou nulle.',
+               en: 'Rewrite this text using as many indefinite adjectives expressing a small or zero quantity as possible.' },
+      body: [
+        { t: 'p',
+          fr: 'Il avait fait des voyages en Extrême-Orient à la suite desquels il avait écrit des articles dans un grand journal du soir. Il y avait des articles qui avaient eu du succès mais les autres étaient sans intérêt. Mais cela ne lui laissait pas la plus petite chance de devenir un jour un grand reporter.',
+          en: 'He had taken trips to the Far East, after which he had written articles in a major evening newspaper. There were articles that had been successful, while the others were uninteresting. But that didn’t leave him the smallest chance of one day becoming a great reporter.' },
+        { t: 'line',
+          fr: '[[_~Il avait fait quelques voyages en Extrême-Orient à la suite desquels il avait écrit plusieurs articles dans un grand journal du soir. Il y avait certains articles qui avaient eu du succès mais les autres étaient sans intérêt. Mais cela ne lui laissait aucune chance de devenir un jour un grand reporter.]]',
+          en: '[[He had taken a few trips to the Far East, after which he had written several articles in a major evening newspaper. There were certain articles that had been successful, while the others were uninteresting. But that left him no chance of one day becoming a great reporter.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 3, id: 'p27e3',
+      instr: { fr: 'Dites à peu près le contraire en utilisant des adjectifs indéfinis.',
+               en: 'Say roughly the opposite using indefinite adjectives.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Il a parlé d’un problème précis d’économie. → [[_Il a parlé d’un problème quelconque d’économie.|Il a parlé d’un certain problème d’économie.|Il a parlé d’un problème quelconque.|Il a parlé d’un certain problème.|un problème quelconque|un certain problème]]',
+          en: 'He spoke about a specific economic problem. → [[He spoke about some economic problem or other.]]' },
+        { t: 'item', n: 2,
+          fr: 'J’ai trouvé sa femme formidable. → [[_J’ai trouvé sa femme quelconque.|quelconque]]',
+          en: 'I found his wife wonderful. → [[I found his wife unremarkable.]]' },
+        { t: 'item', n: 3,
+          fr: 'Il me manque un seul papier pour obtenir ma carte de séjour. → [[_Il me manque plusieurs papiers pour obtenir ma carte de séjour.|Il me manque tous les papiers pour obtenir ma carte de séjour.|Il me manque plusieurs papiers.|Il me manque tous les papiers.|plusieurs papiers|tous les papiers]]',
+          en: 'I am missing a single document to get my residence permit. → [[I am missing several documents (all the documents) to get my residence permit.]]' },
+        { t: 'item', n: 4,
+          fr: 'Il a fait de nombreuses missions en Afrique. → [[_Il a fait quelques missions en Afrique.|Il a fait quelques missions.|quelques missions]]',
+          en: 'He carried out numerous missions in Africa. → [[He carried out a few missions in Africa.]]' },
+        { t: 'item', n: 5,
+          fr: 'Toutes les vignes seront arrachées. → [[_Aucune vigne ne sera arrachée.|aucune vigne]]',
+          en: 'All the vines will be uprooted. → [[No vine will be uprooted.]]' },
+        { t: 'item', n: 6,
+          fr: 'Beaucoup d’arbres fruitiers doivent être traités. → [[_Aucun arbre fruitier ne doit être traité.|Aucun arbre ne doit être traité.|aucun arbre|aucun arbre fruitier]]',
+          en: 'Many fruit trees need to be treated. → [[No fruit tree needs to be treated.]]' },
+        { t: 'item', n: 7,
+          fr: 'Il a fait des progrès énormes. → [[_Il n’a fait aucun progrès.|aucun progrès]]',
+          en: 'He has made enormous progress. → [[He has made no progress.]]' },
+        { t: 'item', n: 8,
+          fr: 'Il est très bon en français. → [[_Il est nul en français.|nul en français]]',
+          en: 'He is very good at French. → [[He is terrible at French.]]' },
+        { t: 'item', n: 9,
+          fr: 'Il a très envie d’aller en France l’année prochaine. → [[_Il n’a aucune envie d’aller en France l’année prochaine.|Il n’a aucune envie d’aller en France.|aucune envie]]',
+          en: 'He really wants to go to France next year. → [[He has no desire to go to France next year.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 4, id: 'p27e4',
+      instr: { fr: 'Récrivez ce texte en utilisant l’adjectif « tout » quand c’est possible.',
+               en: 'Rewrite this text using the adjective “tout” wherever possible.' },
+      body: [
+        { t: 'p',
+          fr: 'Le soir on sort du lycée et le matin il faut être à l’arrêt du car avant 7 heures sauf bien sûr le mercredi. Chaque semaine se ressemble, chaque mois est identique. Chacun est triste et fatigué. La classe rêve de vacances qui n’en finiraient pas.',
+          en: 'In the evening we leave high school and in the morning we have to be at the bus stop before 7 a.m., except of course on Wednesdays. Each week looks the same, each month is identical. Everyone is sad and tired. The class dreams of vacations that would never end.' },
+        { t: 'line',
+          fr: '[[_~Tous les soirs on sort du lycée et tous les matins il faut être à l’arrêt du car avant 7 heures sauf bien sûr tous les mercredis. Toutes les semaines se ressemblent, tous les mois sont identiques. Tout le monde est triste et fatigué. Toute la classe rêve de vacances qui n’en finiraient pas.]]',
+          en: '[[Every evening we leave high school and every morning we have to be at the bus stop before 7 a.m., except of course every Wednesday. All the weeks look alike, all the months are identical. Everybody is sad and tired. The whole class dreams of vacations that would never end.]]' }
+      ] },
+
+    { t: 'exercise', n: 5, id: 'p27e5',
+      instr: { fr: 'Complétez ce texte en utilisant des adjectifs indéfinis qui expriment l’identité ou la différence.',
+               en: 'Complete this text using indefinite adjectives that express identity or difference.' },
+      body: [
+        { t: 'p',
+          fr: 'J’ai aimé la première moitié de sa conférence de presse. Mais [[l’autre]] partie était vide. Elle contenait les [[mêmes]] idées, les [[mêmes]] propositions, dont il avait déjà parlé deux mois avant. Il a bien sûr abordé des thèmes [[différents]] mais c’était vague. Devant un [[tel]] problème, il faut envisager une [[autre]] solution.',
+          en: 'I liked the first half of his press conference. But [[the other]] part was empty. It contained the [[same]] ideas, the [[same]] proposals that he had already talked about two months earlier. Of course, he touched on [[different]] topics, but it was vague. Faced with [[such]] a problem, we must consider [[another]] solution.' }
+      ] }
+  ]
+});

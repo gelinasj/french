@@ -1,0 +1,70 @@
+BOOK.page({
+  page: 165,
+  chapter: 27,
+  kind: 'exercises',
+  id: 'p165',
+  title: { fr: 'Exercices', en: 'Exercises' },
+  blocks: [
+    { t: 'exercise', n: 1, id: 'p165e1',
+      instr: { fr: 'Exprimez, à partir des éléments suivants, que l’obligation vient de l’extérieur et complétez la phrase pour donner un contexte.',
+               en: 'Using the following elements, express that the obligation comes from the outside and complete the sentence to give context.' },
+      body: [
+        { t: 'line',
+          fr: 'Composter ses billets → {{Il est indispensable que vous compostiez vos billets avant de monter dans le train sinon vous risquez d’avoir une amende.}}',
+          en: 'To validate one’s tickets → {{It is essential that you validate your tickets before boarding the train, otherwise you risk getting a fine.}}' },
+        { t: 'item', n: 1,
+          fr: 'Passer une visite médicale.\n[[_~Il est indispensable que vous passiez une visite médicale sinon vous ne serez pas embauché.]]',
+          en: 'To undergo a medical exam.\n[[It is essential that you undergo a medical exam, otherwise you will not be hired.]]' },
+        { t: 'item', n: 2,
+          fr: 'Être vacciné contre la typhoïde.\n[[_~Il est indispensable que vous soyez vacciné contre la typhoïde sinon vous ne partirez pas.]]',
+          en: 'To be vaccinated against typhoid.\n[[It is essential that you be vaccinated against typhoid, otherwise you will not leave.]]' },
+        { t: 'item', n: 3,
+          fr: 'Avoir un visa.\n[[_~Il est impératif que vous ayez un visa sinon vous ne sortirez pas de la Communauté.]]',
+          en: 'To have a visa.\n[[It is imperative that you have a visa, otherwise you will not leave the Community.]]' },
+        { t: 'item', n: 4,
+          fr: 'S’inscrire avant le 15 juin.\n[[_~Il est souhaitable que vous soyez inscrit avant le 15 juin sinon vous risquez de ne pas avoir de places.]]',
+          en: 'To register before June 15.\n[[It is advisable that you be registered before June 15, otherwise you risk not getting a spot.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 2, id: 'p165e2',
+      instr: { fr: 'Exprimez, à partir des éléments suivants, que l’obligation vient du sujet « je » et complétez la phrase pour donner un contexte.',
+               en: 'Using the following elements, express that the obligation comes from the subject “I” (*je*) and complete the sentence to give context.' },
+      body: [
+        { t: 'line',
+          fr: 'Obligation de prendre de la vitamine C tous les matins, en hiver → {{Je m’oblige à prendre de la vitamine C tous les matins en hiver pour éviter les rhumes.}}',
+          en: 'Obligation to take vitamin C every morning in winter → {{I make myself take vitamin C every morning in winter to avoid colds.}}' },
+        { t: 'item', n: 1,
+          fr: 'Obligation de faire du sport tous les jours.\n[[_~Je m’oblige à faire du sport tous les jours.]]',
+          en: 'Obligation to exercise every day.\n[[I make myself exercise every day.]]' },
+        { t: 'item', n: 2,
+          fr: 'Obligation de lire avant de s’endormir.\n[[_~Je m’oblige à lire avant de m’endormir.]]',
+          en: 'Obligation to read before falling asleep.\n[[I make myself read before falling asleep.]]' },
+        { t: 'item', n: 3,
+          fr: 'Obligation de dormir huit heures par jour.\n[[_~Je m’oblige à dormir huit heures par jour.]]',
+          en: 'Obligation to sleep eight hours a day.\n[[I make myself sleep eight hours a day.]]' },
+        { t: 'item', n: 4,
+          fr: 'Obligation de ne pas accumuler du courrier.\n[[_~Je m’oblige à ne pas accumuler de courrier.]]',
+          en: 'Obligation not to let mail pile up.\n[[I make myself not let mail pile up.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 3, id: 'p165e3',
+      instr: { fr: 'Exprimez, à partir des phrases suivantes, l’éventualité avec probabilité plus ou moins forte.',
+               en: 'Using the following sentences, express eventuality with greater or lesser probability.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Il est loin, à l’heure qu’il est.\n[[_~Il doit être loin à l’heure qu’il est.]]',
+          en: 'He is far away by now.\n[[He must be far away by now.]]' },
+        { t: 'item', n: 2,
+          fr: 'Il a fait très froid cette nuit.\n[[_~Il a dû faire très froid cette nuit.]]',
+          en: 'It was very cold last night.\n[[It must have been very cold last night.]]' },
+        { t: 'item', n: 3,
+          fr: 'Elle est certainement belle pour être ainsi adorée.\n[[_~Elle doit être bien belle pour être ainsi adorée.]]',
+          en: 'She is certainly beautiful to be adored like that.\n[[She must be very beautiful to be adored like that.]]' },
+        { t: 'item', n: 4,
+          fr: 'Vous avez souffert avec ce zona.\n[[_~Vous avez dû beaucoup souffrir avec ce zona.]]',
+          en: 'You suffered with that shingles.\n[[You must have suffered a lot with that shingles.]]' }
+      ] }
+  ]
+});

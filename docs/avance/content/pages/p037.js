@@ -1,0 +1,87 @@
+BOOK.page({
+  page: 37,
+  chapter: 'bilan-1',
+  kind: 'exercises',
+  id: 'p37',
+  title: { fr: 'Bilan n° 1', en: 'Review Test 1' },
+  blocks: [
+    { t: 'exercise', n: 7, id: 'p37e7', recap: true,
+      instr: { fr: 'Mettez les phrases suivantes à la forme négative. (suite)',
+               en: 'Put the following sentences into the negative form. (continued)' },
+      body: [
+        { t: 'item', n: 6,
+          fr: 'Il t’a dit ça en plaisantant ou non ?\n[[_Il t’a dit ça sans plaisanter ?|Il ne t’a pas dit ça en plaisantant ?]]',
+          en: 'Did he tell you that jokingly or not?\n[[Did he tell you that without joking?]]' },
+        { t: 'item', n: 7,
+          fr: 'Dans notre région il neige souvent.\n[[_Dans notre région, il ne neige guère.|Dans notre région il ne neige guère.|Dans notre région, il ne neige jamais.|Dans notre région il ne neige jamais.]]',
+          en: 'In our region it snows often.\n[[In our region, it hardly ever snows.]]' },
+        { t: 'item', n: 8,
+          fr: 'Ils ont rencontré quelques problèmes.\n[[_Ils n’ont rencontré aucun problème.]]',
+          en: 'They ran into a few problems.\n[[They didn’t run into any problem.]]' }
+      ] },
+
+    { t: 'exercise', n: 8, id: 'p37e8', recap: true,
+      instr: { fr: 'Renforcez la négation selon le modèle.\nElle a répondu sans hésiter, sans aucune hésitation, pas une seule hésitation.',
+               en: 'Reinforce the negation following the model.\nShe answered without hesitating, without any hesitation, not a single hesitation.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Ils sont partis sans s’excuser, [[sans aucune excuse]], [[pas une seule excuse|pas la moindre excuse]].',
+          en: 'They left without apologizing, [[without any apology]], [[not a single apology]].' },
+        { t: 'item', n: 2,
+          fr: 'Elle est sortie sur la pointe des pieds sans faire de bruit, [[sans aucun bruit]], [[pas un seul bruit|pas le moindre bruit]].',
+          en: 'She tiptoed out without making a sound, [[without any sound]], [[not a single sound]].' },
+        { t: 'item', n: 3,
+          fr: 'Ils se sont quittés sans s’expliquer, [[sans aucune explication]], [[pas une seule explication|pas la moindre explication]].',
+          en: 'They parted without explaining themselves, [[without any explanation]], [[not a single explanation]].' },
+        { t: 'item', n: 4,
+          fr: 'Il a très bien réussi dans la vie sans avoir de diplômes, [[sans aucun diplôme]], [[pas un seul diplôme|pas le moindre diplôme]].',
+          en: 'He succeeded very well in life without having diplomas, [[without any diploma]], [[not a single diploma]].' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 9, id: 'p37e9', recap: true,
+      instr: { fr: 'Ajoutez « pas » partout où c’est possible.',
+               en: 'Add “pas” wherever it is possible.' },
+      body: [
+        { t: 'p',
+          fr: 'Il quitta l’auberge avant que le jour ne se lève. Il n’osa prendre une douche de peur que les autres voyageurs ne se réveillent. Il y avait longtemps qu’il ne s’était réveillé si tôt. À travers les fenêtres du couloir il crut voir le soleil se lever. Quand il fut dehors il s’aperçut qu’il faisait moins beau qu’il ne lui avait paru. Il craignit même qu’il n’y ait un épais brouillard de l’autre côté de la vallée. Il comprit qu’il ne pourrait franchir la frontière avant la nuit.',
+          en: 'He left the inn before daybreak. He dared not take a shower for fear the other travelers might wake up. It had been a long time since he had woken up so early. Through the hallway windows he thought he saw the sun rising. Once outside, he realized the weather was less nice than it had seemed to him. He even feared there might be thick fog on the other side of the valley. He understood that he would not be able to cross the border before nightfall.' },
+        { t: 'line',
+          fr: '[[_~Il n’osa pas prendre une douche … il ne s’était pas réveillé si tôt. … il ne pourrait pas franchir la frontière.]]',
+          en: '[[He did not dare take a shower … he had not woken up so early. … he would not be able to cross the border.]]' }
+      ] },
+
+    { t: 'exercise', n: 10, id: 'p37e10', recap: true,
+      instr: { fr: 'Dites le contraire.',
+               en: 'Say the opposite.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'J’ai toujours vu quelqu’un dans cette boutique. [[_Je n’ai jamais vu personne dans cette boutique.|Je n’ai jamais vu personne.]]',
+          en: 'I have always seen someone in this shop. [[I have never seen anyone in this shop.]]' },
+        { t: 'item', n: 2,
+          fr: 'Avec ces lunettes je vois absolument tout. [[_Avec ces lunettes je ne vois absolument rien.|Avec ces lunettes, je ne vois absolument rien.|Je ne vois absolument rien.]]',
+          en: 'With these glasses I see absolutely everything. [[With these glasses I see absolutely nothing.]]' },
+        { t: 'item', n: 3,
+          fr: 'Elle est sortie en disant n’importe quoi. [[_Elle est sortie sans rien dire.]]',
+          en: 'She went out saying just anything. [[She went out without saying anything.]]' },
+        { t: 'item', n: 4,
+          fr: 'Il est entré en saluant tout le monde. [[_Il est entré en ne saluant personne.|Il est entré sans saluer personne.|en ne saluant personne]]',
+          en: 'He came in greeting everyone. [[He came in greeting no one.]]' },
+        { t: 'item', n: 5,
+          fr: 'J’ai rencontré Marie et Arnaud. [[_Je n’ai rencontré ni Marie ni Arnaud.|Je n’ai rencontré ni Marie, ni Arnaud.]]',
+          en: 'I met Marie and Arnaud. [[I met neither Marie nor Arnaud.]]' },
+        { t: 'item', n: 6,
+          fr: 'Lui et moi sommes sensibles à la peinture moderne. [[_Ni lui ni moi ne sommes sensibles à la peinture moderne.|Ni lui, ni moi ne sommes sensibles à la peinture moderne.]]',
+          en: 'He and I are sensitive to modern painting. [[Neither he nor I am sensitive to modern painting.]]' },
+        { t: 'item', n: 7,
+          fr: 'Il fume vraiment beaucoup. [[_Il ne fume guère.|Il ne fume pas du tout.]]',
+          en: 'He smokes really a lot. [[He hardly smokes at all.]]' },
+        { t: 'item', n: 8,
+          fr: 'Elle y allait soit le matin soit le soir. [[_Elle n’y allait ni le matin ni le soir.|Elle n’y allait ni le matin, ni le soir.]]',
+          en: 'She used to go there either in the morning or in the evening. [[She went there neither in the morning nor in the evening.]]' },
+        { t: 'item', n: 9,
+          fr: 'Nous les voyons toujours de temps en temps. [[_Nous ne les voyons plus.|Nous ne les voyons jamais.]]',
+          en: 'We still see them from time to time. [[We no longer see them.]]' }
+      ] }
+  ]
+});

@@ -1,0 +1,57 @@
+BOOK.page({
+  page: 14,
+  chapter: 1,
+  kind: 'lesson',
+  id: 'p14',
+  title: { fr: 'L’article partitif (« du », « de l’ », « de la »)', en: 'The partitive article (“du”, “de l’”, “de la”)' },
+  blocks: [
+    { t: 'box',
+      fr: 'Buvez **de l’**eau, **du** jus de fruits : c’est bon pour la santé !\nIl a toujours eu **de la** chance.\nOlivier fait **de la** guitare et Anne, **du** piano.',
+      en: 'Drink **water** and **fruit** juice: it’s good for your health!\nHe has always had **luck**.\nOlivier plays **the** guitar and Anne plays **the** piano.' },
+
+    { t: 'li',
+      fr: 'Il est utilisé devant un nom concret ou abstrait non comptable pour désigner **une certaine quantité** d’une matière ou **une partie** d’une notion :',
+      en: 'It is used before an uncountable concrete or abstract noun to indicate **a certain quantity** of a substance or **part** of a concept:' },
+    { t: 'ex',
+      fr: '*Achète **du** lait, **de l’**huile et **de la** confiture.*\n*Pour ce métier, il faut **du** talent, **de la** patience et **de la** chance.*',
+      en: '*Buy **some** milk, **some** oil, and **some** jam.*\n*For this job, you need **talent**, **patience**, and **luck**.*' },
+    { t: 'li', icon: 'warn',
+      fr: 'À la forme négative, « du », « de l’ », « de la » devient « **de** ».\n*Il ne prend jamais **de** sucre dans son café.*',
+      en: 'In the negative form, “du”, “de l’”, “de la” becomes “**de**”.\n*He never takes **any** sugar in his coffee.*' },
+
+    { t: 'li',
+      fr: 'Il est souvent utilisé avec le verbe « **faire** » pour désigner une activité.',
+      en: 'It is often used with the verb “**faire**” to refer to an activity.' },
+    { t: 'ex',
+      fr: '*Faire **du** sport, **de l’**équitation, **de la** marche.*\n*Faire **de la** peinture ; faire **du** piano ; faire **de la** guitare.*',
+      en: '*To do **sports**, **horseback riding**, **walking**.*\n*To do **painting**; to play **the** piano; to play **the** guitar.*' },
+    { t: 'li', icon: 'warn',
+      fr: 'L’article défini peut également être utilisé pour désigner une activité :\n*faire **le** ménage ; faire **la** vaisselle ; faire **les** courses.*',
+      en: 'The definite article can also be used to refer to an activity:\n*to do **the** housework; to do **the** dishes; to do **the** shopping.*' },
+
+    { t: 'break' },
+    { t: 'li',
+      fr: 'Il est utilisé avec « **il y a** » pour parler de la météo :',
+      en: 'It is used with “**il y a**” to talk about the weather:' },
+    { t: 'ex',
+      fr: '*Aujourd’hui, il y a **du** soleil.*\n*Cette année il y a **de la** pluie presque tous les jours.*\n*Il y aura **de la** neige sur les Alpes et **du** verglas sur le Jura.*',
+      en: '*Today, it is **sunny**.*\n*This year there is **rain** almost every day.*\n*There will be **snow** in the Alps and **black ice** in the Jura.*' },
+
+    { t: 'li',
+      fr: 'Il est utilisé pour désigner la chair d’un animal ; il s’agit alors d’une matière :',
+      en: 'It is used to refer to the meat of an animal; it is then treated as a substance:' },
+    { t: 'ex',
+      fr: '*Nous mangions **du** bœuf ; nous mangeons aujourd’hui principalement **de l’**agneau, **du** poulet et surtout **du** poisson.*',
+      en: '*We used to eat **beef**; today we mainly eat **lamb**, **chicken**, and especially **fish**.*' },
+
+    { t: 'li',
+      fr: 'Il est utilisé avec des noms propres pour désigner une partie indéterminée de l’œuvre de la personne dont on parle :',
+      en: 'It is used with proper names to refer to an unspecified portion of that person’s work:' },
+    { t: 'ex',
+      fr: '*Elle a joué **du** Chopin et **du** Mozart.*',
+      en: '*She played **some** Chopin and **some** Mozart.*' },
+    { t: 'li', icon: 'warn',
+      fr: 'Cet emploi fait partie de la langue parlée.',
+      en: 'This usage belongs to spoken language.' }
+  ]
+});

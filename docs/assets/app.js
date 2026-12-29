@@ -7,11 +7,14 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const content = $('#content');
 
+  const GIST_FILE = B.gistFile || 'grammaire-progression.json';
+  const GIST_DESC = B.gistDesc || 'Grammaire progressive du français — progression';
+
   /* ───────────── Bilingual UI strings (every non-book word translates with T) ───────────── */
   const UI = {
     brand:        { fr: 'Grammaire progressive', en: 'Progressive Grammar' },
     brandTip:     { fr: 'Sommaire (Contents)', en: 'Table of contents' },
-    level:        { fr: 'Niveau intermédiaire', en: 'Intermediate level' },
+    level:        B.level || { fr: 'Niveau intermédiaire', en: 'Intermediate level' },
     chapters:     { fr: 'Chapitres', en: 'Chapters' },
     chaptersTip:  { fr: 'Ouvrir les chapitres (Open chapters)', en: 'Open chapters' },
     chapter:      { fr: 'Chapitre', en: 'Chapter' },
@@ -64,13 +67,13 @@
     syncStep1:    { fr: 'Créez un jeton GitHub avec uniquement la portée <code>gist</code> (sans expiration si vous le souhaitez) :',
                     en: 'Create a GitHub token with only the <code>gist</code> scope (choose No expiration if you’d like):' },
     syncCreateTok:{ fr: 'Créer un jeton GitHub (portée gist) ↗', en: 'Create GitHub token (gist scope) ↗' },
-    syncStep2:    { fr: 'Collez le jeton ci-dessous. Le site retrouve ou crée automatiquement le fichier <code>grammaire-progression.json</code>.',
-                    en: 'Paste the token below. The site automatically finds or creates <code>grammaire-progression.json</code>.' },
+    syncStep2:    { fr: `Collez le jeton ci-dessous. Le site retrouve ou crée automatiquement le fichier <code>${GIST_FILE}</code>.`,
+                    en: `Paste the token below. The site automatically finds or creates <code>${GIST_FILE}</code>.` },
     syncTokPh:    { fr: 'ghp_… ou github_pat_…', en: 'ghp_… or github_pat_…' },
     syncConnect:  { fr: 'Connecter', en: 'Connect' },
     syncConnecting:{ fr: 'Connexion…', en: 'Connecting…' },
     syncNow:      { fr: 'Synchroniser maintenant', en: 'Sync now' },
-    syncSyncing:  { fr: 'Synchronisation…', en: 'Syncing…' },
+    syncSyncing:  { fr: 'Synchronisation…', en: 'Synchronizing…' },
     syncSynced:   { fr: 'Synchronisé', en: 'Synced' },
     syncOffline:  { fr: 'Hors ligne (enregistré localement)', en: 'Offline (saved locally)' },
     syncErrShort: { fr: 'Erreur de synchro', en: 'Sync error' },
@@ -101,8 +104,8 @@
   };
 
   /* ───────────── Storage ───────────── */
-  const STORE_KEY = 'gpf.v1';
-  const SYNC_KEY = 'gpf.sync.v1';
+  const STORE_KEY = B.storageKey || 'gpf.v1';
+  const SYNC_KEY = B.syncKey || 'gpf.sync.v1';
   const store = (() => {
     const base = { answers: {}, notes: {}, en: false, last: null, meta: { answers: {}, notes: {} }, updatedAt: 0 };
     try {
@@ -113,6 +116,12 @@
       s.meta = s.meta && typeof s.meta === 'object' ? s.meta : {};
       s.meta.answers = s.meta.answers && typeof s.meta.answers === 'object' ? s.meta.answers : {};
       s.meta.notes = s.meta.notes && typeof s.meta.notes === 'object' ? s.meta.notes : {};
+      if (!s.theme && B.sharedThemeKey) {
+        try {
+          const shared = JSON.parse(localStorage.getItem(B.sharedThemeKey) || '{}');
+          if (shared.theme === 'light' || shared.theme === 'dark') s.theme = shared.theme;
+        } catch {}
+      }
       return s;
     } catch { return base; }
   })();
@@ -305,7 +314,7 @@
       }
       return `<span class="ref">${txt}</span>`;
     }).join('')}</div>`,
-    img: (b, l) => `<figure class="img"><img src="${esc(b.src)}" alt="${esc(T(b.alt, l))}" loading="lazy">${b.caption ? `<figcaption>${esc(T(b.caption, l))}</figcaption>` : ''}</figure>`,
+    img: (b, l) => `<figure class="img"><img src="${esc((B.assetBase || '') + b.src)}" alt="${esc(T(b.alt, l))}" loading="lazy">${b.caption ? `<figcaption>${esc(T(b.caption, l))}</figcaption>` : ''}</figure>`,
   };
 
   /* ───────────── Screen pagination & index ───────────── */
@@ -848,8 +857,6 @@
   $('#help-btn').addEventListener('click', openHelp);
 
   /* ───────────── GitHub Gist Sync ───────────── */
-  const GIST_FILE = 'grammaire-progression.json';
-  const GIST_DESC = 'Grammaire progressive du français — progression';
   const GIST_TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=Grammaire+progressive+sync';
   const syncEl = $('#sync');
   const syncBody = $('#sync-body');
@@ -858,7 +865,14 @@
   const syncCfg = (() => {
     try {
       const c = JSON.parse(localStorage.getItem(SYNC_KEY) || '{}');
-      return { token: c.token || '', gistId: c.gistId || '', lastSync: c.lastSync || 0 };
+      let token = c.token || '';
+      if (!token && B.sharedSyncTokenKey) {
+        try {
+          const shared = JSON.parse(localStorage.getItem(B.sharedSyncTokenKey) || '{}');
+          if (shared.token) token = shared.token;
+        } catch {}
+      }
+      return { token, gistId: c.gistId || '', lastSync: c.lastSync || 0 };
     } catch { return { token: '', gistId: '', lastSync: 0 }; }
   })();
   function saveSyncCfg() {
@@ -1345,6 +1359,8 @@
   /* ───────────── Mobile nav ───────────── */
   $('#menu-btn').addEventListener('click', () => document.body.classList.toggle('nav-open'));
   $('#nav-close').addEventListener('click', () => document.body.classList.remove('nav-open'));
+  const navScrim = $('#nav-scrim');
+  if (navScrim) navScrim.addEventListener('click', () => document.body.classList.remove('nav-open'));
   $('#side-nav').addEventListener('click', e => { if (e.target.closest('a')) document.body.classList.remove('nav-open'); });
 
   /* ───────────── Boot ───────────── */

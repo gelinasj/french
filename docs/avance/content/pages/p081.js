@@ -1,0 +1,115 @@
+BOOK.page({
+  page: 81,
+  chapter: 9,
+  kind: 'exercises',
+  id: 'p81',
+  title: { fr: 'Exercices', en: 'Exercises' },
+  blocks: [
+    { t: 'exercise', n: 1, id: 'p81e1',
+      instr: { fr: 'Récrivez ces phrases en utilisant le gérondif.',
+               en: 'Rewrite these sentences using the gerund.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Il lit son journal et il fume la pipe. [[_Il lit son journal en fumant la pipe.|Il fume la pipe en lisant son journal.]]',
+          en: 'He reads his newspaper and smokes his pipe. [[He reads his newspaper while smoking his pipe.]]' },
+        { t: 'item', n: 2,
+          fr: 'Elle mange des amandes et regarde la télévision. [[_Elle mange des amandes en regardant la télévision.|Elle regarde la télévision en mangeant des amandes.]]',
+          en: 'She eats almonds and watches television. [[She eats almonds while watching television.]]' },
+        { t: 'item', n: 3,
+          fr: 'Il fait ses devoirs et écoute de la musique. [[_Il fait ses devoirs en écoutant de la musique.|Il écoute de la musique en faisant ses devoirs.]]',
+          en: 'He does his homework and listens to music. [[He does his homework while listening to music.]]' },
+        { t: 'item', n: 4,
+          fr: 'Il téléphone et conduit sa voiture. [[_Il téléphone en conduisant sa voiture.|Il conduit sa voiture en téléphonant.]]',
+          en: 'He makes a phone call and drives his car. [[He makes a phone call while driving his car.]]' }
+      ] },
+
+    { t: 'exercise', n: 2, id: 'p81e2',
+      instr: { fr: 'Récrivez ces phrases en transformant les mots soulignés en gérondif.',
+               en: 'Rewrite these sentences by turning the underlined words into a gerund.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Méfie-toi <u>à l’atterrissage</u>, la manœuvre est délicate.\n[[_Méfie-toi en atterrissant, la manœuvre est délicate.|en atterrissant]]',
+          en: 'Be careful <u>when landing</u>, the maneuver is tricky.\n[[Be careful while landing, the maneuver is tricky.]]' },
+        { t: 'item', n: 2,
+          fr: '<u>À la traversée de Lyon</u>, évite le centre-ville, il y a des ralentissements.\n[[_En traversant Lyon, évite le centre-ville, il y a des ralentissements.|En traversant Lyon]]',
+          en: '<u>When crossing Lyon</u>, avoid the city center, there are slowdowns.\n[[While crossing Lyon, avoid the city center, there are slowdowns.]]' },
+        { t: 'item', n: 3,
+          fr: 'Roule doucement <u>dans la descente</u>, il y a souvent des animaux qui traversent.\n[[_Roule doucement en descendant, il y a souvent des animaux qui traversent.|en descendant]]',
+          en: 'Drive slowly <u>on the descent</u>, animals often cross.\n[[Drive slowly while going down, animals often cross.]]' },
+        { t: 'item', n: 4,
+          fr: '<u>À l’amorce</u> du virage, ralentis, il est dangereux.\n[[_En amorçant le virage, ralentis, il est dangereux.|En amorçant le virage]]',
+          en: '<u>At the start</u> of the bend, slow down, it is dangerous.\n[[When entering the bend, slow down, it is dangerous.]]' },
+        { t: 'item', n: 5,
+          fr: '<u>Dans l’entreprise de</u> cette affaire sois prudent ; tu prends des risques.\n[[_En entreprenant cette affaire sois prudent ; tu prends des risques.|En entreprenant cette affaire, sois prudent ; tu prends des risques.|En entreprenant cette affaire]]',
+          en: '<u>In undertaking</u> this business be careful; you are taking risks.\n[[When undertaking this business, be careful; you are taking risks.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 3, id: 'p81e3',
+      instr: { fr: 'Indiquez dans les phrases suivantes si le gérondif exprime la simple simultanéité, la cause, le moyen, la condition ou l’opposition.',
+               en: 'Indicate whether the gerund in the following sentences expresses simple simultaneity, cause, means, condition, or opposition.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Il a failli se noyer en faisant de la planche à voile. [[le moyen|moyen|la manière]]',
+          en: 'He nearly drowned while windsurfing. [[means]]' },
+        { t: 'item', n: 2,
+          fr: 'Elle ne se concentre pas assez en prenant ses cours. [[la simultanéité|la simple simultanéité|simultanéité]]',
+          en: 'She doesn’t concentrate enough while taking her classes. [[simultaneity]]' },
+        { t: 'item', n: 3,
+          fr: 'En ne jetant pas l’argent par les fenêtres, il aurait moins de soucis. [[la condition|condition]]',
+          en: 'By not throwing money out the window, he would have fewer worries. [[condition]]' },
+        { t: 'item', n: 4,
+          fr: 'Fais attention en lui parlant ; il est susceptible. [[la simultanéité|la simple simultanéité|simultanéité]]',
+          en: 'Be careful when speaking to him/her; he/she is touchy. [[simultaneity]]' },
+        { t: 'item', n: 5,
+          fr: 'En travaillant trop, elle a fini par avoir une dépression. [[la cause|cause]]',
+          en: 'By working too hard, she ended up having a breakdown. [[cause]]' },
+        { t: 'item', n: 6,
+          fr: 'Il est très heureux tout en ayant peu de moyens. [[l’opposition|opposition]]',
+          en: 'He is very happy even while having limited means. [[opposition]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 4, id: 'p81e4',
+      instr: { fr: 'Reliez ces phrases comme il convient et récrivez-les en utilisant le gérondif.',
+               en: 'Match these sentences appropriately and rewrite them using the gerund.' },
+      body: [
+        { t: 'cols', cols: [
+          [
+            { t: 'item', n: 1, fr: 'Elle s’est cassé un bras.', en: 'She broke an arm.' },
+            { t: 'item', n: 2, fr: 'Vous ne tousserez plus.', en: 'You will no longer cough.' },
+            { t: 'item', n: 3, fr: 'Elle s’est brûlée.', en: 'She burned herself.' },
+            { t: 'item', n: 4, fr: 'Je n’arriverai pas à acheter cette maison.', en: 'I won’t manage to buy this house.' },
+            { t: 'item', n: 5, fr: 'Prends le métro.', en: 'Take the subway.' },
+            { t: 'item', n: 6, fr: 'Elle est toujours élégante.', en: 'She is always stylish.' }
+          ],
+          [
+            { t: 'line', fr: 'a. Pourtant j’économise autant que je peux.', en: 'a. Yet I save as much as I can.' },
+            { t: 'line', fr: 'b. Tu iras beaucoup plus vite.', en: 'b. You will go much faster.' },
+            { t: 'line', fr: 'c. Elle s’habille pourtant pour pas cher.', en: 'c. Yet she dresses inexpensively.' },
+            { t: 'line', fr: 'd. Elle était en train de faire la cuisine.', en: 'd. She was cooking.' },
+            { t: 'line', fr: 'e. Elle a glissé sur de la neige verglacée.', en: 'e. She slipped on icy snow.' },
+            { t: 'line', fr: 'f. Si vous arrêtez de fumer.', en: 'f. If you stop smoking.' }
+          ]
+        ] },
+        { t: 'item', n: 1,
+          fr: '[[_Elle s’est cassé un bras en glissant sur de la neige verglacée.|En glissant sur de la neige verglacée, elle s’est cassé un bras.]]',
+          en: '[[She broke an arm by slipping on icy snow.]]' },
+        { t: 'item', n: 2,
+          fr: '[[_En arrêtant de fumer, vous ne tousserez plus.|Vous ne tousserez plus en arrêtant de fumer.]]',
+          en: '[[By stopping smoking, you will no longer cough.]]' },
+        { t: 'item', n: 3,
+          fr: '[[_Elle s’est brûlée en faisant la cuisine.|En faisant la cuisine, elle s’est brûlée.]]',
+          en: '[[She burned herself while cooking.]]' },
+        { t: 'item', n: 4,
+          fr: '[[_Je n’arriverai pas à acheter cette maison tout en économisant autant que je peux.|Tout en économisant autant que je peux, je n’arriverai pas à acheter cette maison.]]',
+          en: '[[I won’t manage to buy this house even while saving as much as I can.]]' },
+        { t: 'item', n: 5,
+          fr: '[[_En prenant le métro, tu iras beaucoup plus vite.|Tu iras beaucoup plus vite en prenant le métro.]]',
+          en: '[[By taking the subway, you will go much faster.]]' },
+        { t: 'item', n: 6,
+          fr: '[[_Elle est toujours élégante tout en s’habillant pour pas cher.|Tout en s’habillant pour pas cher, elle est toujours élégante.]]',
+          en: '[[She is always stylish even while dressing inexpensively.]]' }
+      ] }
+  ]
+});

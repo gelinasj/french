@@ -1,0 +1,100 @@
+BOOK.page({
+  page: 111,
+  chapter: 16,
+  kind: 'exercises',
+  id: 'p111',
+  title: { fr: 'Exercices', en: 'Exercises' },
+  blocks: [
+    { t: 'exercise', n: 1, id: 'p111e1',
+      instr: { fr: 'Complétez ce texte avec la préposition « de » en faisant la contraction si nécessaire.',
+               en: 'Complete this text with the preposition “de”, making the contraction if necessary.' },
+      body: [
+        { t: 'p',
+          fr: 'Je me souviens bien [[de]] lui. Il était arrivé [[de la]] gare, un matin [[d’]]hiver. Il venait [[de]] province, [[de]] Nîmes exactement. On disait qu’il s’était échappé [[de]] prison. Il habitait en face [[de la]] poste à côté [[du]] café. Il refusait [[de]] nous parler. Il semblait se moquer [[de]] tout et [[de]] tout le monde. C’était quelqu’un [[de]] bizarre.',
+          en: 'I remember him well (me souviens bien [[de]] lui). He had arrived [[from the]] station, one winter morning (un matin [[d’]]hiver). He came [[from]] the provinces, [[from]] Nîmes to be exact. People said he had escaped [[from]] prison. He lived across [[from the]] post office next [[to the]] café. He refused [[to]] speak to us. He seemed to make fun [[of]] everything and [[of]] everyone. He was someone (quelqu’un [[de]]) strange.' }
+      ] },
+
+    { t: 'exercise', n: 2, id: 'p111e2',
+      instr: { fr: 'Complétez les phrases avec une expression contenant un adjectif + « de » : content de, fier de, satisfait de, sûr de, responsable de, etc.',
+               en: 'Complete the sentences with an expression containing an adjective + “de”: content de, fier de, satisfait de, sûr de, responsable de, etc.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Il a obtenu le Premier Prix du Conservatoire, il [[est fier de|est content de|est satisfait de]] son succès.',
+          en: 'He won First Prize at the Conservatory; he [[is proud of]] his success.' },
+        { t: 'item', n: 2,
+          fr: 'Elle a changé d’emploi ; elle [[est satisfaite de|est contente de]] sa nouvelle situation.',
+          en: 'She changed jobs; she [[is satisfied with]] her new situation.' },
+        { t: 'item', n: 3,
+          fr: 'J’ai enfin reçu une réponse positive ; je [[suis sûr de|suis sûre de|suis certain de|suis certaine de]] partir.',
+          en: 'I finally got a positive reply; I [[am sure to]] leave.' },
+        { t: 'item', n: 4,
+          fr: 'Il vient d’être nommé directeur ; il [[est responsable de]] tout le service.',
+          en: 'He has just been appointed director; he [[is responsible for]] the whole department.' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 3, id: 'p111e3',
+      instr: { fr: 'Construisez une phrase avec chacune de ces expressions.',
+               en: 'Build a sentence with each of these expressions.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Il est important de [[_~savoir parler anglais.]]',
+          en: 'It is important to [[know how to speak English.]]' },
+        { t: 'item', n: 2,
+          fr: 'Il est facile de [[_~obtenir un visa (→ Il est facile d’obtenir un visa).]]',
+          en: 'It is easy to [[get a visa.]]' },
+        { t: 'item', n: 3,
+          fr: 'Il est nécessaire de [[_~s’inscrire le plus tôt possible.]]',
+          en: 'It is necessary to [[register as early as possible.]]' },
+        { t: 'item', n: 4,
+          fr: 'Il est impossible de [[_~trouver une station-service dans le quartier.]]',
+          en: 'It is impossible to [[find a gas station in the neighborhood.]]' },
+        { t: 'item', n: 5,
+          fr: 'Il est difficile de [[_~trouver un hôtel pas cher dans Paris.]]',
+          en: 'It is difficult to [[find an inexpensive hotel in Paris.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 4, id: 'p111e4',
+      instr: { fr: 'Expliquez dans une paraphrase les expressions suivantes selon le modèle.',
+               en: 'Explain the following expressions in a paraphrase following the model.' },
+      body: [
+        { t: 'p',
+          fr: 'Ils étaient morts de rire. → *Ils riaient beaucoup au point d’en mourir.*',
+          en: 'They were dying of laughter. → *They were laughing so hard they could die from it.*' },
+        { t: 'item', n: 1,
+          fr: 'Elle mourait de faim : [[_~Elle avait très faim au point d’en mourir.]]',
+          en: 'She was starving to death: [[She was so hungry she felt like she would die.]]' },
+        { t: 'item', n: 2,
+          fr: 'Il pleurait de joie : [[_~Il était tellement heureux qu’il en pleurait.]]',
+          en: 'He was crying with joy: [[He was so happy that he cried from it.]]' },
+        { t: 'item', n: 3,
+          fr: 'J’étais rouge de honte : [[_~J’avais tellement honte que mon visage était tout rouge.]]',
+          en: 'I was red with shame: [[I was so ashamed that my face was completely red.]]' },
+        { t: 'item', n: 4,
+          fr: 'Nous tremblions de peur : [[_~Nous avions si peur que nous tremblions.]]',
+          en: 'We were trembling with fear: [[We were so afraid that we were trembling.]]' }
+      ] },
+
+    { t: 'exercise', n: 5, id: 'p111e5',
+      instr: { fr: 'Donnez l’expression équivalente contenant la préposition « de » selon le modèle.',
+               en: 'Give the equivalent expression containing the preposition “de” following the model.' },
+      body: [
+        { t: 'p',
+          fr: 'répondre sèchement (*ton*) → répondre **d’**un ton sec',
+          en: 'to answer curtly (*tone*) → to answer in a curt tone (*répondre **d’**un ton sec*)' },
+        { t: 'item', n: 1,
+          fr: 'regarder bizarrement (*air*) : [[_regarder d’un air bizarre]]',
+          en: 'to look strangely (*look/air*): [[to look with a strange air]]' },
+        { t: 'item', n: 2,
+          fr: 'rire avec moquerie (*air*) : [[_rire d’un air moqueur]]',
+          en: 'to laugh mockingly (*air*): [[to laugh with a mocking air]]' },
+        { t: 'item', n: 3,
+          fr: 'marcher avec légèreté (*pas*) : [[_marcher d’un pas léger]]',
+          en: 'to walk lightly (*step*): [[to walk with a light step]]' },
+        { t: 'item', n: 4,
+          fr: 'travailler régulièrement (*façon*) : [[_travailler de façon régulière|travailler d’une façon régulière]]',
+          en: 'to work regularly (*way*): [[to work in a regular way]]' }
+      ] }
+  ]
+});

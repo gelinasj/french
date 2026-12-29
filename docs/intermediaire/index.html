@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Grammaire progressive du français — Niveau intermédiaire</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23557352' d='M20.5 3.5C11 3.5 4.5 7.6 4.5 14.6c0 1.9.5 3.5 1.4 4.8C7.4 13.9 11 10.3 16 8.2c-4.1 2.7-7 6.4-8.4 11.5 1.2.6 2.6.8 4 .8 6.9 0 8.9-7.4 8.9-17z'/%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/dmserif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fira400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css?v=6">
+  <script>
+    (function () {
+      var t; try { t = JSON.parse(localStorage.getItem('gpf.v1') || '{}').theme; } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#181a17" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+  <div class="frame-app">
+    <aside class="nav" id="nav">
+      <div class="nav-top">
+        <a class="book-title" href="#/" data-ui="brand" data-tip="brandTip">Grammaire progressive</a>
+        <button class="nav-close" id="nav-close" aria-label="Close">×</button>
+      </div>
+      <ol class="chapters" id="side-nav"></ol>
+      <div class="nav-tools">
+        <button class="u-link" id="search-btn" data-ui="jump" data-tip="jumpTip"><span class="u-lbl">Aller à…</span> <kbd>⌘K</kbd></button>
+        <button class="u-link" id="help-btn" data-ui="shortcuts" data-tip="shortcutsTip"><span class="u-lbl">Raccourcis</span> <kbd>?</kbd></button>
+        <button class="u-link" id="sync-btn" data-ui="sync" data-tip="syncTip"><span class="sync-dot" id="sync-dot" aria-hidden="true"></span><span class="u-lbl">Synchroniser</span></button>
+      </div>
+    </aside>
+    <div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
+
+    <div class="stage">
+      <header class="bar">
+        <button class="u-btn menu-btn" id="menu-btn" aria-label="Menu" data-ui="chapters" data-tip="chaptersTip">
+          <span class="u-lbl">Chapitres</span>
+        </button>
+        <div class="crumb" id="crumb"></div>
+        <div class="spacer"></div>
+        <button class="saved" id="saved" type="button" data-ui="saved">Enregistré</button>
+        <button class="u-btn" id="tg-en" aria-pressed="false" data-ui="translate" data-tip="translateTip"><span class="u-lbl">Traduction</span> <kbd>T</kbd></button>
+        <button class="u-btn" id="tg-ans" aria-pressed="false" data-ui="answers" data-tip="answersTip"><span class="u-lbl">Réponses</span> <kbd>A</kbd></button>
+        <button class="u-btn" id="tg-theme" data-ui="theme" data-tip="themeTip"><span class="u-lbl">Sombre</span> <kbd>D</kbd></button>
+      </header>
+
+      <main class="reader" id="main">
+        <div class="sheet" id="content"></div>
+      </main>
+
+      <footer class="pager-bar" id="pager"></footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="palette" role="dialog" aria-label="Jump to">
+    <div class="dialog">
+      <div class="palette-input">
+        <input id="palette-q" type="text" placeholder="Chapitre, leçon, exercice…" autocomplete="off" spellcheck="false">
+      </div>
+      <ul class="palette-list" id="palette-list"></ul>
+      <div class="palette-foot" id="palette-foot"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="help" role="dialog" aria-label="Shortcuts">
+    <div class="dialog help">
+      <h3 id="help-title">Raccourcis</h3>
+      <div id="help-body"></div>
+      <p class="fine" id="help-note"></p>
+    </div>
+  </div>
+
+  <div class="overlay" id="sync" role="dialog" aria-label="Sync">
+    <div class="dialog sync-dialog">
+      <h3 id="sync-title">Synchronisation GitHub Gist</h3>
+      <div id="sync-body"></div>
+    </div>
+  </div>
+
+  <script src="content/book.js?v=5"></script>
+  <script src="content/pages.bundle.js?v=4"></script>
+  <script src="../assets/app.js?v=7"></script>
+</body>
+</html>

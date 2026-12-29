@@ -1,5 +1,6 @@
 /* Book registry. Page files call BOOK.page({...}); chapters list the printed pages in order. */
 window.BOOK = {
+  assetBase: '../',
   title: { fr: 'Grammaire progressive du français', en: 'Progressive French Grammar' },
   level: { fr: 'Niveau intermédiaire', en: 'Intermediate level' },
   chapters: [

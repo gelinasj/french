@@ -1,0 +1,45 @@
+BOOK.page({
+  page: 44,
+  chapter: 4,
+  kind: 'lesson',
+  id: 'p44',
+  title: { fr: 'Le passé composé', en: 'The passé composé' },
+  blocks: [
+    { t: 'h', fr: 'Caractéristiques', en: 'Characteristics' },
+    { t: 'p',
+      fr: 'Le passé composé indique une action plus ou moins courte, précisée ou pouvant être précisée dans le temps passé :',
+      en: 'The passé composé indicates a more or less brief action, specified or specifiable in past time:' },
+    { t: 'ex',
+      fr: '*Ils **sont arrivés** à 8 heures. – Nous **avons dansé** toute la nuit.*\n*J’**ai travaillé** pendant deux heures. – Elle **est née** en juin.*',
+      en: '*They **arrived** at 8 o’clock. – We **danced** all night.*\n*I **worked** for two hours. – She **was born** in June.*' },
+
+    { t: 'h', fr: 'Emplois', en: 'Uses' },
+    { t: 'li',
+      fr: 'Il est employé à l’oral ou à l’écrit pour raconter des événements passés ; dans ce cas il est utilisé avec des imparfaits qui servent à décrire :',
+      en: 'It is used in speech or writing to narrate past events; in this case it is used with imperfect tenses that serve to describe:' },
+    { t: 'ex',
+      fr: '*Hier je me **suis promenée** dans le quartier. Je flânais quand j’**ai rencontré** une vieille camarade de lycée…*',
+      en: '*Yesterday I **went for a walk** in the neighborhood. I was strolling when I **met** an old high school friend…*' },
+    { t: 'li', icon: 'warn',
+      fr: 'Il remplace dans ce cas le passé simple :\n*En 1958, le général de Gaulle **a été** élu président.*\n*En 1958, le général de Gaulle **fut** élu président.*',
+      en: 'In this case it replaces the passé simple:\n*In 1958, General de Gaulle **was** elected president.*\n*In 1958, General de Gaulle **was** elected president.*' },
+
+    { t: 'break' },
+    { t: 'li',
+      fr: 'Il est employé pour exprimer qu’une action vient de se terminer mais qu’elle a **un effet (physique ou psychologique) sur le présent** :',
+      en: 'It is used to express that an action has just ended but has **an effect (physical or psychological) on the present**:' },
+    { t: 'ex',
+      fr: '*J’**ai travaillé** toute la journée, je suis fatigué.*\n*Il **a** trop **mangé** ; il a mal à l’estomac.*\n*Ça va mieux, j’**ai retrouvé** mon calme.*',
+      en: '*I **have worked** all day, I am tired.*\n*He **ate** too much; he has a stomachache.*\n*I feel better, I **have regained** my calm.*' },
+    { t: 'li', icon: 'warn',
+      fr: 'Quand il indique un fort rapport de continuité avec le présent, il ne peut pas être remplacé par le passé simple :\n*Ça va mieux, j’**ai retrouvé** mon calme.*\n<s>*Ça va mieux, je retrouvai mon calme.*</s>',
+      en: 'When it indicates a strong connection of continuity with the present, it cannot be replaced by the passé simple:\n*I feel better, I **have regained** my calm.*\n<s>*I feel better, I regained (passé simple) my calm.*</s>' },
+
+    { t: 'li',
+      fr: 'Il est employé après « si » pour exprimer la **condition** ou l’**hypothèse** :',
+      en: 'It is used after “si” (if) to express **condition** or **hypothesis**:' },
+    { t: 'ex',
+      fr: '*Si tu **as mangé** trop de chocolat, tu seras malade.*\n*Si nous n’**avons** pas **fini** ce soir, nous ne pourrons pas aller au théâtre.*\n*Si vous ne les **avez** pas **prévenus**, dépêchez-vous de le faire.*',
+      en: '*If you **ate** too much chocolate, you will be sick.*\n*If we **haven’t finished** tonight, we won’t be able to go to the theater.*\n*If you **haven’t notified** them, hurry up and do it.*' }
+  ]
+});

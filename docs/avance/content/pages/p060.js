@@ -1,0 +1,65 @@
+BOOK.page({
+  page: 60,
+  chapter: 5,
+  kind: 'lesson',
+  id: 'p60',
+  title: { fr: 'Emplois du subjonctif (suite)', en: 'Uses of the subjunctive (continued)' },
+  blocks: [
+    { t: 'li',
+      fr: '**La concession :** *bien que – quoique – sans que – à moins que – où que – qui que – quoi que.*',
+      en: '**Concession:** *bien que* (although) – *quoique* (although) – *sans que* (without) – *à moins que* (unless) – *où que* (wherever) – *qui que* (whoever) – *quoi que* (whatever).' },
+    { t: 'ex',
+      fr: '*C’est mon ami **bien qu’**il **ait** beaucoup de défauts.*\n*Ils sont sortis **sans que** leurs parents **le sachent**.*\n***Quoi que** tu **dises**, **quoi que** tu **fasses**, il ne sera pas content.*\n*Je n’irai pas, **à moins que** tu (ne) **viennes** me chercher en voiture.*',
+      en: '*He is my friend **although** he **has** many faults.*\n*They went out **without** their parents **knowing**.*\n***Whatever** you **say**, **whatever** you **do**, he won’t be happy.*\n*I won’t go, **unless** you **come** pick me up by car.*' },
+
+    { t: 'li', icon: 'warn',
+      fr: '« À moins que » peut être suivi de « ne » explétif (*voir p. 32*).',
+      en: '“À moins que” can be followed by the expletive “ne” (*see p. 32*).' },
+    { t: 'li', icon: 'warn',
+      fr: 'Après certaines conjonctions – *bien que, à condition que, pourvu que…* –, les sujets peuvent être les mêmes.\n*Je viendrai à condition que **je** sois en forme.*',
+      en: 'After certain conjunctions — *bien que, à condition que, pourvu que…* — the subjects can be the same.\n*I will come provided that **I** feel well.*' },
+
+    { t: 'break' },
+    { t: 'section',
+      fr: 'Les temps du subjonctif',
+      en: 'Tenses of the subjunctive' },
+
+    { t: 'h', fr: 'Le subjonctif présent', en: 'The present subjunctive' },
+    { t: 'li',
+      fr: 'Il indique que l’action est **simultanée** à l’action exprimée par le verbe précédent :',
+      en: 'It indicates that the action is **simultaneous** with the action expressed by the preceding verb:' },
+    { t: 'ex',
+      fr: '*Je **suis** désolée qu’il ne **soit** pas là.*',
+      en: '*I **am** sorry that he **is** not here.*' },
+    { t: 'li',
+      fr: 'Il indique que l’action est **postérieure** à l’action exprimée par le verbe précédent :',
+      en: 'It indicates that the action is **posterior** (subsequent) to the action expressed by the preceding verb:' },
+    { t: 'ex',
+      fr: '*Il **aimerait** que tu **ailles** le voir* [tout à l’heure, demain, dans huit jours…].',
+      en: '*He **would like** you **to go** see him* [later today, tomorrow, in a week…].' },
+
+    { t: 'h', fr: 'Le subjonctif passé', en: 'The past subjunctive' },
+    { t: 'li',
+      fr: 'Il est formé avec « avoir » ou « être » au subjonctif suivi du **participe passé** du verbe :',
+      en: 'It is formed with “avoir” or “être” in the subjunctive followed by the **past participle** of the verb:' },
+    { t: 'ex',
+      fr: '*Il faut que j’**aie fini** avant midi.*\n*C’est dommage que tu ne **sois** pas **venu** hier.*',
+      en: '*I must **have finished** before noon.*\n*It’s a shame that you didn’t **come** yesterday.*' },
+    { t: 'li',
+      fr: 'Il indique que l’action est **antérieure** à l’action exprimée par le verbe précédent :',
+      en: 'It indicates that the action is **anterior** (prior) to the action expressed by the preceding verb:' },
+    { t: 'ex',
+      fr: '*Elle **<u>est déçue</u>** [après] que nous ne lui **<u>ayons pas répondu</u>** [avant].*',
+      en: '*She **<u>is disappointed</u>** [after] that we **<u>didn’t reply</u>** to her [before].*' },
+    { t: 'li',
+      fr: 'Il indique une action **accomplie avant** un moment indiqué par une expression de temps :',
+      en: 'It indicates an action **completed before** a point in time indicated by a time expression:' },
+    { t: 'ex',
+      fr: '*Elle voudrait qu’on **ait rendu** ce dossier **avant la fin du mois**.*\n*Il faut que vous **soyez rentrés avant minuit**.*',
+      en: '*She would like this file **to be turned in before the end of the month**.*\n*You must **be back before midnight**.*' },
+
+    { t: 'refs', items: [
+      { fr: 'Le « ne » explétif, p. 32', en: 'The expletive “ne”, p. 32', to: 'p32' }
+    ] }
+  ]
+});
