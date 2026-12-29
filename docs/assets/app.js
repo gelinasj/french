@@ -723,7 +723,6 @@
           <span class="p">${pct}</span>
         </a></li>`;
       }).join('')}</ul>
-      ${shortcutsHTML()}
       <p class="fine">${UI.homeNote[l]}</p>`;
   }
 
