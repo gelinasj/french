@@ -108,12 +108,14 @@ html.theme-anim, html.theme-anim * { transition: background-color .18s, border-c
 .chapters {
   list-style: none;
   margin: 0;
-  padding: 0 6px 12px 0;
+  padding: 0 0 12px;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
+.chapters::-webkit-scrollbar { display: none; }
 .chapters li { margin: 0 0 6px; }
 .chapters li.sec-item { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--hairline); }
 .ch-link {
