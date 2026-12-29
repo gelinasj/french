@@ -659,15 +659,15 @@
     const h = decodeURIComponent((raw || '').replace(/^#\/?/, ''));
     if (!h) return null;
     const [a, b] = h.split('/');
+    if (b && EX_SCREEN[b]) return EX_SCREEN[b];
+    if (b && PAGE_SCREEN[b]) return PAGE_SCREEN[b];
+    if (EX_SCREEN[a]) return EX_SCREEN[a];
+    if (PAGE_SCREEN[a]) return PAGE_SCREEN[a];
     if (/^\d+$/.test(a) && CH_SCREENS[+a]) {
       const list = CH_SCREENS[+a];
       const idx = b && /^\d+$/.test(b) ? Math.min(list.length, Math.max(1, +b)) - 1 : 0;
       return list[idx];
     }
-    if (PAGE_SCREEN[a]) return PAGE_SCREEN[a];
-    if (EX_SCREEN[a]) return EX_SCREEN[a];
-    if (b && PAGE_SCREEN[b]) return PAGE_SCREEN[b];
-    if (b && EX_SCREEN[b]) return EX_SCREEN[b];
     return null;
   }
 
