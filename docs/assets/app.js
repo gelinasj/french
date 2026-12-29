@@ -640,23 +640,72 @@
     </dl>`;
   }
 
-  /* ───────────── Toggles ───────────── */
+  /* ───────────── Toggles & Scroll Anchoring ───────────── */
+  const ANCHOR_SEL = '.item, .line, .ex, .li, .box, .p, .h, .aside-note, .ex-head, .brace, table.t tr, .screen-head';
+  function pickScrollAnchor() {
+    if (!currentScreen) return null;
+    const bar = $('.bar');
+    const pager = $('#pager');
+    const topEdge = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
+    const botEdge = (pager && pager.style.display !== 'none')
+      ? Math.min(window.innerHeight, pager.getBoundingClientRect().top)
+      : window.innerHeight;
+    const act = document.activeElement;
+    if (act && content.contains(act) && act.matches('input, textarea')) {
+      const actEl = act.closest('.item, .line') || act;
+      const r = actEl.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > topEdge && r.top < botEdge) {
+        return { el: actEl, top: r.top };
+      }
+    }
+    if (window.scrollY <= 4) return null;
+    const focusY = topEdge + Math.max(24, (botEdge - topEdge) * 0.28);
+    let best = null;
+    let bestDist = Infinity;
+    for (const el of $$(ANCHOR_SEL, content)) {
+      if (el.closest('.en')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.height === 0 || r.bottom <= topEdge + 4 || r.top >= botEdge - 4) continue;
+      const dist = (r.top <= focusY && r.bottom >= focusY)
+        ? 0
+        : Math.min(Math.abs(r.top - focusY), Math.abs(r.bottom - focusY));
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = { el, top: r.top };
+        if (dist === 0) break;
+      }
+    }
+    return best;
+  }
+  function restoreScrollAnchor(anchor) {
+    if (!anchor || !anchor.el.isConnected) return;
+    const delta = anchor.el.getBoundingClientRect().top - anchor.top;
+    if (Math.abs(delta) >= 1) window.scrollBy(0, delta);
+  }
+
   let answersOn = false;
   function setEn(on) {
+    const anchor = pickScrollAnchor();
     document.body.classList.toggle('en-on', on);
     store.en = on; save();
     $('#tg-en').setAttribute('aria-pressed', on);
     const mEnBtn = $('#m-tg-en');
     if (mEnBtn) mEnBtn.setAttribute('aria-pressed', on);
     syncUI();
-    requestAnimationFrame(() => $$('.blank.line textarea', content).forEach(autosize));
+    restoreScrollAnchor(anchor);
+    requestAnimationFrame(() => {
+      $$('.blank.line textarea', content).forEach(autosize);
+      restoreScrollAnchor(anchor);
+    });
   }
   function setAnswers(on) {
+    const anchor = pickScrollAnchor();
     answersOn = on;
     $$('.exercise', content).forEach(ex => setRevealed(ex, on));
     $('#tg-ans').setAttribute('aria-pressed', on);
     const mAnsBtn = $('#m-tg-ans');
     if (mAnsBtn) mAnsBtn.setAttribute('aria-pressed', on);
+    restoreScrollAnchor(anchor);
   }
   $('#tg-en').addEventListener('click', () => setEn(!document.body.classList.contains('en-on')));
   $('#tg-ans').addEventListener('click', () => setAnswers(!answersOn));
@@ -1374,68 +1423,19 @@
   });
   window.addEventListener('blur', () => { held.t = held.a = 0; });
 
-  /* ───────────── Mobile nav, thumb dock, tap-to-peek & swipe navigation ───────────── */
+  /* ───────────── Mobile nav, thumb dock & swipe navigation ───────────── */
   $('#menu-btn').addEventListener('click', () => document.body.classList.toggle('nav-open'));
   $('#nav-close').addEventListener('click', () => document.body.classList.remove('nav-open'));
   const navScrim = $('#nav-scrim');
   if (navScrim) navScrim.addEventListener('click', () => document.body.classList.remove('nav-open'));
   $('#side-nav').addEventListener('click', e => { if (e.target.closest('a')) document.body.classList.remove('nav-open'); });
 
-  const mobileMQ = matchMedia('(max-width: 720px)');
-
-  // Bottom thumb-bar pills: tap to toggle, press & hold (>320ms) to peek
-  (() => {
-    const pager = $('#pager');
-    let act = null;
-    let downAt = 0;
-    let wasOn = false;
-    let handledPointer = false;
-    const M_HOLD_MS = 320;
-    pager.addEventListener('pointerdown', e => {
-      const btn = e.target.closest('[data-m-act]');
-      if (!btn || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      act = btn.dataset.mAct;
-      downAt = performance.now();
-      wasOn = act === 'en' ? document.body.classList.contains('en-on') : answersOn;
-      handledPointer = true;
-      if (act === 'en') setEn(!wasOn);
-      else setAnswers(!wasOn);
-    });
-    const finishHold = () => {
-      if (!act) return;
-      const dur = performance.now() - downAt;
-      const cur = act;
-      act = null;
-      if (dur > M_HOLD_MS) {
-        if (cur === 'en') setEn(wasOn);
-        else setAnswers(wasOn);
-      }
-      setTimeout(() => { handledPointer = false; }, 0);
-    };
-    window.addEventListener('pointerup', finishHold);
-    window.addEventListener('pointercancel', finishHold);
-    // Keyboard / synthetic click fallback (when pointerdown didn't fire)
-    pager.addEventListener('click', e => {
-      const btn = e.target.closest('[data-m-act]');
-      if (!btn) return;
-      if (handledPointer) { handledPointer = false; return; }
-      if (btn.dataset.mAct === 'en') setEn(!document.body.classList.contains('en-on'));
-      else setAnswers(!answersOn);
-    });
-  })();
-
-  // Mobile tap-to-peek: tap any French sentence/block to peek its English right underneath
-  let justSwipedAt = 0;
-  const PEEK_SEL = '.item, .line, .ex, .li, .box, .p, .h, .aside-note, .ex-instr, .brace, .screen-head';
-  content.addEventListener('click', e => {
-    if (!mobileMQ.matches || document.body.classList.contains('en-on')) return;
-    if (performance.now() - justSwipedAt < 350) return;
-    if (e.target.closest('input, textarea, button, a, .blank, .ex-tools, .table-wrap')) return;
-    const sel = window.getSelection && window.getSelection();
-    if (sel && sel.toString().trim()) return;
-    const target = e.target.closest(PEEK_SEL);
-    if (!target || !target.querySelector('.m-en')) return;
-    target.classList.toggle('m-peek');
+  // Bottom thumb-bar pills: simple tap toggles
+  $('#pager').addEventListener('click', e => {
+    const btn = e.target.closest('[data-m-act]');
+    if (!btn) return;
+    if (btn.dataset.mAct === 'en') setEn(!document.body.classList.contains('en-on'));
+    else if (btn.dataset.mAct === 'ans') setAnswers(!answersOn);
   });
 
   // Mobile horizontal side-swipe between pages (with rubber-band feedback & edge cue)
@@ -1512,7 +1512,6 @@
       tracking = false;
       hint.classList.remove('show', 'ready');
       if (locked !== 'h') { content.style.transition = ''; content.style.transform = ''; return; }
-      justSwipedAt = performance.now();
       const dt = Date.now() - st;
       const dir = dx < 0 ? 1 : -1;
       const target = SCREENS[currentScreen.globalIdx + dir];
