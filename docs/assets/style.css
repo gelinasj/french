@@ -108,19 +108,23 @@ html.theme-anim, html.theme-anim * { transition: background-color .18s, border-c
 .chapters {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 6px 12px 0;
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
-.chapters li { margin: 0 0 8px; }
+.chapters li { margin: 0 0 6px; }
+.chapters li.sec-item { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--hairline); }
 .ch-link {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  font: 15px/21px var(--serif);
+  font: 14.5px/20px var(--serif);
   color: var(--ink-muted);
   padding: 2px 0;
 }
-.ch-link .no { font: 12px/21px var(--sans); color: var(--ink-subtle); min-width: 14px; }
+.ch-link .no { font: 12px/20px var(--sans); color: var(--ink-subtle); min-width: 22px; flex: none; }
 .ch-link .lbl { flex: 1; }
 .ch-link:hover { color: var(--ink); text-decoration: none; }
 .ch-link.active { color: var(--primary); }
@@ -568,11 +572,15 @@ textarea.notes::placeholder { color: var(--ink-subtle); font-style: italic; }
 }
 .home-list a:hover { text-decoration: none; }
 .home-list a:hover .t { color: var(--primary); }
-.home-list .n { font: 400 20px/24px var(--serif-display); color: var(--primary-soft); width: 22px; }
+.home-list .n { font: 400 20px/24px var(--serif-display); color: var(--primary-soft); min-width: 32px; flex: none; }
 .home-list .t { flex: 1; font: 400 18px/24px var(--serif-display); color: var(--ink-display); }
 .home-list .t small { display: block; font: 14px/20px var(--serif); color: var(--ink-muted); }
 .home-list .p { font: 12.5px/18px var(--sans); color: var(--ink-subtle); white-space: nowrap; }
 .home-resume { display: inline-block; margin-bottom: 24px; font: 14px/20px var(--sans); color: var(--primary); }
+
+figure.img { margin: 6px 0 10px; }
+figure.img img { display: block; max-width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--hairline); background: #ffffff; }
+figure.img figcaption { font: 12.5px/18px var(--sans); color: var(--ink-subtle); margin-top: 4px; }
 
 .shortcuts {
   display: grid;

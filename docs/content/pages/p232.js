@@ -1,0 +1,62 @@
+BOOK.page({
+  page: 232,
+  chapter: 50,
+  kind: 'lesson',
+  id: 'p232',
+  title: { fr: 'L’hypothèse sur le futur', en: 'Hypotheses about the future' },
+  blocks: [
+    { t: 'box',
+      fr: '**S’il fait** beau demain, nous **irons** à la campagne.',
+      en: '**If the weather is** nice tomorrow, we **will go** to the countryside.' },
+
+    { t: 'h',
+      fr: '« Quand » et « Si »',
+      en: '“Quand” (when) and “Si” (if)' },
+    { t: 'li',
+      fr: '« **Quand** » suivi du futur simple indique une **certitude** :',
+      en: '“**Quand**” (when) followed by the simple future indicates a **certainty**:' },
+    { t: 'ex',
+      fr: '*L’année prochaine, quand **je reviendrai**, **j’irai** au Ritz.*\n*Demain, quand **je sortirai**, **je passerai** chez toi.*',
+      en: '*Next year, when **I come back**, **I will go** to the Ritz.*\n*Tomorrow, when **I go out**, **I will stop by** your place.*' },
+    { t: 'li',
+      fr: 'S’il n’y a pas de certitude, on peut faire une **hypothèse sur le futur** avec :',
+      en: 'If there is no certainty, you can make a **hypothesis about the future** with:' },
+    { t: 'aside',
+      fr: '**« SI »** + PRÉSENT   →   FUTUR SIMPLE',
+      en: '**“SI”** + PRESENT   →   SIMPLE FUTURE' },
+    { t: 'ex',
+      fr: '*L’année prochaine, si **je reviens** à Paris, **j’irai** au Ritz.*\n*Demain, si **je sors** tôt, **je passerai** chez toi.*',
+      en: '*Next year, if **I come back** to Paris, **I will go** to the Ritz.*\n*Tomorrow, if **I leave** early, **I will stop by** your place.*' },
+    { t: 'li', icon: 'warn',
+      fr: '**Jamais** de futur après « si » :',
+      en: '**Never** use the future after “si” (if):' },
+    { t: 'ex',
+      fr: '***S’il fait** beau et **si j’ai** des vacances, j’irai à la plage.*',
+      en: '***If the weather is** nice and **if I have** a vacation, I will go to the beach.*' },
+    { t: 'li',
+      fr: 'Il ne faut pas confondre le « si » de l’hypothèse et le « si » du discours indirect qui peut être suivi du futur :',
+      en: 'Do not confuse the “si” (if) of a hypothesis with the “si” (whether) of indirect speech, which can be followed by the future:' },
+    { t: 'ex',
+      fr: '*Je ne sais pas si (oui ou non) je partirai.*\n*Il lui demande si (oui ou non) elle viendra.*',
+      en: '*I don’t know whether (or not) I will leave.*\n*He asks her whether (or not) she will come.*' },
+
+    { t: 'break' },
+    { t: 'h',
+      fr: 'Pour exprimer une généralité, on utilise « si » + présent/présent :',
+      en: 'To express a general truth, we use “si” + present / present:' },
+    { t: 'ex',
+      fr: '*Si on mange trop, on grossit.*   (« si » = « quand »)\n*Si je dors trop, j’ai mal à la tête.*',
+      en: '*If you eat too much, you gain weight.*   (“if” = “when”)\n*If I sleep too much, I get a headache.*' },
+
+    { t: 'h',
+      fr: 'Pour exprimer une recommandation, on utilise « si » + présent/impératif :',
+      en: 'To express a recommendation, we use “si” + present / imperative:' },
+    { t: 'ex',
+      fr: '*Si tu sors, mets ton manteau !*\n*Si tu as des problèmes, appelle-moi !*',
+      en: '*If you go out, put on your coat!*\n*If you have any problems, call me!*' },
+
+    { t: 'refs', items: [
+      { fr: '« Au cas où », p. 230', en: '“Au cas où”, p. 230', to: 'p230' }
+    ] }
+  ]
+});

@@ -1,0 +1,117 @@
+BOOK.page({
+  page: 81,
+  chapter: 17,
+  kind: 'exercises',
+  id: 'p81',
+  title: { fr: 'Exercices', en: 'Exercises' },
+  blocks: [
+    { t: 'exercise', n: 1, id: 'p81e1',
+      instr: { fr: '« Depuis » + durée. Répondez librement aux questions.',
+               en: '“Depuis” + duration. Answer the questions freely.' },
+      body: [
+        { t: 'line', fr: '– Vous êtes en France depuis un mois, six mois, un an ? – {{Je suis en France depuis trois mois.}}',
+          en: '– Have you been in France for a month, six months, a year? – {{I have been in France for three months.}}' },
+        { t: 'item', n: 1,
+          fr: '– Vous habitez à la même adresse depuis dix ans, cinq ans, trois ans ?\n– [[_~J’habite à la même adresse depuis trois ans.]]',
+          en: '– Have you lived at the same address for ten years, five years, three years?\n– [[I have lived at the same address for three years.]]' },
+        { t: 'item', n: 2,
+          fr: '– Vous êtes dans cette salle depuis dix minutes, deux heures, une demi-heure ?\n– [[_~Je suis dans cette salle depuis une demi-heure.]]',
+          en: '– Have you been in this room for ten minutes, two hours, half an hour?\n– [[I have been in this room for half an hour.]]' },
+        { t: 'item', n: 3,
+          fr: '– Vous connaissez votre professeur depuis un mois, deux mois, un an ?\n– [[_~Je connais mon professeur depuis deux mois.]]',
+          en: '– Have you known your teacher for a month, two months, a year?\n– [[I have known my teacher for two months.]]' },
+        { t: 'item', n: 4,
+          fr: '– Vous étudiez le français depuis combien de temps ? Vous avez ce livre depuis longtemps ?\n– [[_~J’étudie le français depuis un an. J’ai ce livre depuis deux mois.]]',
+          en: '– How long have you been studying French? Have you had this book for a long time?\n– [[I have been studying French for a year. I have had this book for two months.]]' }
+      ] },
+
+    { t: 'exercise', n: 2, id: 'p81e2', recap: true,
+      instr: { fr: 'Refaites l’exercice 1 oralement avec « Ça fait… que » / « Il y a… que » : {{Ça fait trois mois que…}}',
+               en: 'Redo Exercise 1 orally with “Ça fait… que” / “Il y a… que”: {{It’s been three months since…}}' },
+      body: [
+        { t: 'notes', id: 'p81e2-notes', rows: 3,
+          placeholder: { fr: 'Ça fait trois ans que j’habite à la même adresse…', en: 'Practice rewriting Exercise 1 with “Ça fait… que” / “Il y a… que”…' } }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 3, id: 'p81e3',
+      instr: { fr: 'Complétez avec une date et une durée.',
+               en: 'Complete with a date and a duration.' },
+      body: [
+        { t: 'line', fr: '2002     1994     <s>1889</s>     1945', en: '2002     1994     <s>1889</s>     1945' },
+        { t: 'item', n: 1,
+          fr: 'La tour Eiffel existe {{depuis 1889, c’est-à-dire}} [[~depuis 137]] ans.',
+          en: 'The Eiffel Tower has existed {{since 1889, that is to say}} [[for 137]] years.' },
+        { t: 'item', n: 2,
+          fr: 'En France, les femmes votent [[depuis 1945]], [[~c’est-à-dire depuis 81]] ans.',
+          en: 'In France, women have been voting [[since 1945]], [[that is to say for 81]] years.' },
+        { t: 'item', n: 3,
+          fr: 'Le tunnel sous la Manche existe [[depuis 1994]], [[~c’est-à-dire depuis 32]] ans.',
+          en: 'The Channel Tunnel has existed [[since 1994]], [[that is to say for 32]] years.' },
+        { t: 'item', n: 4,
+          fr: 'L’euro est une monnaie européenne [[depuis 2002]], [[~c’est-à-dire depuis 24]] ans.',
+          en: 'The euro has been a European currency [[since 2002]], [[that is to say for 24]] years.' }
+      ] },
+
+    { t: 'exercise', n: 4, id: 'p81e4',
+      instr: { fr: 'Choisissez l’expression de la durée.',
+               en: 'Choose the expression of duration.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Tous les jours, les étudiants font une pause {{pendant}} / <s>pour</s> / <s>en</s> 30 minutes.',
+          en: 'Every day, the students take a break {{for}} 30 minutes.' },
+        { t: 'item', n: 2,
+          fr: '« Déménageur express » vide votre appartement [[en]] *(pendant / pour / en)* 3 heures.',
+          en: '“Déménageur express” empties your apartment [[in]] 3 hours.' },
+        { t: 'item', n: 3,
+          fr: 'En France, le président de la République est élu [[pour]] *(pendant / pour / en)* 5 ans.',
+          en: 'In France, the President of the Republic is elected [[for]] 5 years.' },
+        { t: 'item', n: 4,
+          fr: 'Avec cette imprimante, on peut imprimer 300 pages [[en]] *(pendant / pour / en)* 5 minutes.',
+          en: 'With this printer, you can print 300 pages [[in]] 5 minutes.' },
+        { t: 'item', n: 5,
+          fr: 'J’ai signé un contrat [[pour]] *(pendant / pour / en)* 6 mois.',
+          en: 'I signed a contract [[for]] 6 months.' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 5, id: 'p81e5',
+      instr: { fr: 'Complétez avec « depuis (que) », « pour », « pendant » ou « en ».',
+               en: 'Complete with “depuis (que)”, “pour”, “pendant” or “en”.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Ma mère cuisine {{pendant}} cinq heures et elle fait à manger {{pour}} trois jours.',
+          en: 'My mother cooks {{for}} five hours and she makes food {{for}} three days.' },
+        { t: 'item', n: 2,
+          fr: 'Mon mari ne fume plus [[depuis]] trois semaines, et il a pris un abonnement à la piscine [[pour]] un an !',
+          en: 'My husband hasn’t smoked [[for]] three weeks, and he took out a swimming pool membership [[for]] a year!' },
+        { t: 'item', n: 3,
+          fr: 'On fait Paris-New York [[en]] huit heures, mais on doit attendre un visa [[pendant]] six mois.',
+          en: 'You fly Paris–New York [[in]] eight hours, but you have to wait for a visa [[for]] six months.' },
+        { t: 'item', n: 4,
+          fr: 'Mon fils travaille comme serveur [[depuis]] huit jours et il est déjà fatigué.',
+          en: 'My son has been working as a waiter [[for]] eight days and he is already tired.' },
+        { t: 'item', n: 5,
+          fr: 'J’ai fait des progrès [[depuis que]] j’étudie le français.',
+          en: 'I have made progress [[since]] I started studying French.' },
+        { t: 'item', n: 6,
+          fr: 'Le taxi a traversé tout Paris [[en]] vingt minutes.',
+          en: 'The taxi crossed all of Paris [[in]] twenty minutes.' },
+        { t: 'item', n: 7,
+          fr: '[[Depuis que]] je suis ici, il pleut !',
+          en: '[[Ever since]] I’ve been here, it’s been raining!' }
+      ] },
+
+    { t: 'exercise', n: 6, id: 'p81e6', free: true,
+      instr: { fr: 'Faites des phrases en utilisant les expressions de temps étudiées.',
+               en: 'Make sentences using the time expressions studied.' },
+      body: [
+        { t: 'line',
+          fr: 'trois exercices (5 minutes) – de la gymnastique (2 heures) – du rock acrobatique (2010)\nle lit (3 minutes) – du jogging (1 heure) – du piano (20 ans) – du yoga (une demi-heure)',
+          en: 'three exercises (5 minutes) – gymnastics (2 hours) – acrobatic rock’n’roll (2010)\nthe bed (3 minutes) – jogging (1 hour) – piano (20 years) – yoga (half an hour)' },
+        { t: 'line', fr: '{{Je fais trois exercices}} [[_~en cinq minutes.]]', en: '{{I do three exercises}} [[in five minutes.]]' },
+        { t: 'notes', id: 'p81e6-notes', rows: 4,
+          placeholder: { fr: 'Je fais de la gymnastique pendant deux heures. Je fais du rock acrobatique depuis 2010…', en: 'Write sentences using the time expressions…' } }
+      ] }
+  ]
+});

@@ -1,0 +1,116 @@
+BOOK.page({
+  page: 99,
+  chapter: 22,
+  kind: 'exercises',
+  id: 'p99',
+  title: { fr: 'Exercices', en: 'Exercises' },
+  blocks: [
+    { t: 'exercise', n: 1, id: 'p99e1', free: true,
+      instr: { fr: 'La ville et la campagne. Comparez.',
+               en: 'The city and the countryside. Compare.' },
+      body: [
+        { t: 'cols', cols: [
+          [
+            { t: 'p',
+              fr: 'Bruit – Balades dans la nature – Cinémas, théâtres, musées – Pollution – Variété d’emplois – Taille des logements – Possibilités de rencontres',
+              en: 'Noise – Nature walks – Cinemas, theaters, museums – Pollution – Variety of jobs – Size of housing – Chances to meet people' }
+          ],
+          [
+            { t: 'p',
+              fr: 'Stress – Nombre de boutiques – Promiscuité – Solidarité entre voisins – Prix des fruits et légumes – Transports en commun – Convivialité',
+              en: 'Stress – Number of shops – Overcrowding – Solidarity between neighbors – Price of fruit and vegetables – Public transport – Friendliness' }
+          ]
+        ] },
+        { t: 'line',
+          fr: '{{À la campagne, il y a moins de bruit et on peut faire plus de balades dans la nature, mais}} [[_~en ville, il y a plus de cinémas, de théâtres et de musées.]]',
+          en: '{{In the countryside, there is less noise and you can go on more nature walks, but}} [[in the city, there are more cinemas, theaters and museums.]]' },
+        { t: 'notes', id: 'p99e1-notes', rows: 4,
+          placeholder: { fr: 'Continuez la comparaison entre la ville et la campagne…',
+                         en: 'Continue comparing the city and the countryside…' } }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 2, id: 'p99e2', free: true,
+      instr: { fr: 'Superlatifs. Répondez librement.', en: 'Superlatives. Answer freely.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'chanteur belge connu\u2003À mon avis, {{Jacques Brel est le chanteur belge le plus connu !}}',
+          en: 'famous Belgian singer\u2003In my opinion, {{Jacques Brel is the most famous Belgian singer!}}' },
+        { t: 'item', n: 2,
+          fr: 'grand pays\u2003Je crois [[_~que la Russie est le plus grand pays du monde.]]',
+          en: 'large country\u2003I believe [[that Russia is the largest country in the world.]]' },
+        { t: 'item', n: 3,
+          fr: 'animal fidèle\u2003Je pense [[_~que le chien est l’animal le plus fidèle.]]',
+          en: 'loyal animal\u2003I think [[that the dog is the most loyal animal.]]' },
+        { t: 'item', n: 4,
+          fr: 'homme politique célèbre\u2003À mon avis, [[_~Nelson Mandela est l’homme politique le plus célèbre.]]',
+          en: 'famous politician\u2003In my opinion, [[Nelson Mandela is the most famous politician.]]' },
+        { t: 'item', n: 5,
+          fr: 'profession intéressante\u2003Selon moi, [[_~médecin est la profession la plus intéressante.]]',
+          en: 'interesting profession\u2003According to me, [[doctor is the most interesting profession.]]' },
+        { t: 'item', n: 6,
+          fr: 'sport difficile\u2003[[_~À mon avis, la gymnastique est le sport le plus difficile.]]',
+          en: 'difficult sport\u2003[[In my opinion, gymnastics is the most difficult sport.]]' },
+        { t: 'item', n: 7,
+          fr: 'beau prénom de fille\u2003[[_~Je trouve que Camille est le plus beau prénom de fille.]]',
+          en: 'beautiful girl’s first name\u2003[[I think Camille is the most beautiful girl’s name.]]' },
+        { t: 'item', n: 8,
+          fr: 'beau prénom de garçon\u2003[[_~Selon moi, Gabriel est le plus beau prénom de garçon.]]',
+          en: 'handsome boy’s first name\u2003[[According to me, Gabriel is the nicest boy’s name.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 3, id: 'p99e3', free: true,
+      instr: { fr: 'Répondez librement.', en: 'Answer freely.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'Passez-vous plus de temps en famille qu’avec des amis ? – [[_~Je passe plus de temps en famille qu’avec mes amis.]]',
+          en: 'Do you spend more time with family than with friends? – [[I spend more time with family than with my friends.]]' },
+        { t: 'item', n: 2,
+          fr: 'Avez-vous plus d’amies filles que d’amis garçons ? – [[_~J’ai autant d’amies filles que d’amis garçons.]]',
+          en: 'Do you have more female friends than male friends? – [[I have as many female friends as male friends.]]' },
+        { t: 'item', n: 3,
+          fr: 'Dormez-vous autant en semaine que pendant le week-end ? – [[_~Non, je dors moins en semaine que pendant le week-end.]]',
+          en: 'Do you sleep as much during the week as on weekends? – [[No, I sleep less during the week than on weekends.]]' },
+        { t: 'item', n: 4,
+          fr: 'Regardez-vous plus de films que de séries télé ? – [[_~Non, je regarde plus de séries télé que de films.]]',
+          en: 'Do you watch more movies than TV series? – [[No, I watch more TV series than movies.]]' },
+        { t: 'item', n: 5,
+          fr: 'Mangez-vous plus, moins, autant à midi que le soir ? – [[_~Je mange moins à midi que le soir.]]',
+          en: 'Do you eat more, less, or as much at lunch as in the evening? – [[I eat less at lunch than in the evening.]]' },
+        { t: 'item', n: 6,
+          fr: 'Communiquez-vous plus par textos que par téléphone ? – [[_~Oui, je communique plus par textos que par téléphone.]]',
+          en: 'Do you communicate more by text than by phone? – [[Yes, I communicate more by text than by phone.]]' },
+        { t: 'item', n: 7,
+          fr: 'Vous occupez-vous autant du ménage que votre femme/mari ? – [[_~Oui, je m’occupe autant du ménage que lui.]]',
+          en: 'Do you do as much housework as your wife/husband? – [[Yes, I do as much housework as he does.]]' },
+        { t: 'item', n: 8,
+          fr: 'Faites-vous moins de fautes de français qu’avant ? – [[_~Oui, je fais beaucoup moins de fautes qu’avant.]]',
+          en: 'Do you make fewer French mistakes than before? – [[Yes, I make many fewer mistakes than before.]]' },
+        { t: 'item', n: 9,
+          fr: 'Êtes-vous aussi à l’aise en français que dans votre langue maternelle ? – [[_~Non, je suis moins à l’aise en français que dans ma langue maternelle.]]',
+          en: 'Are you as comfortable in French as in your native language? – [[No, I am less comfortable in French than in my native language.]]' },
+        { t: 'item', n: 10,
+          fr: 'Avez-vous autant de vocabulaire en français qu’en anglais ? – [[_~J’ai moins de vocabulaire en français qu’en anglais.]]',
+          en: 'Do you have as much vocabulary in French as in English? – [[I have less vocabulary in French than in English.]]' },
+        { t: 'item', n: 11,
+          fr: 'Qui est le plus jeune dans votre famille ? – [[_~C’est ma petite sœur qui est la plus jeune.]]',
+          en: 'Who is the youngest in your family? – [[My little sister is the youngest.]]' },
+        { t: 'item', n: 12,
+          fr: 'Quel est l’aliment qu’on consomme le plus dans votre pays ? – [[_~C’est le pain qu’on consomme le plus dans mon pays.]]',
+          en: 'What is the food consumed the most in your country? – [[Bread is the food consumed the most in my country.]]' },
+        { t: 'item', n: 13,
+          fr: 'Quels sont les journaux/les magazines qu’on lit le plus ? – [[_~Les journaux qu’on lit le plus sont les quotidiens nationaux.]]',
+          en: 'What are the newspapers/magazines people read the most? – [[The newspapers people read the most are national dailies.]]' }
+      ] },
+
+    { t: 'exercise', n: 4, id: 'p99e4', free: true,
+      instr: { fr: 'Paris, New York, Tokyo : quelle est la ville la plus ancienne, la plus peuplée, la plus vaste ?',
+               en: 'Paris, New York, Tokyo: which city is the oldest, the most populated, the largest?' },
+      body: [
+        { t: 'line',
+          fr: '[[_~Paris est la ville la plus ancienne, et Tokyo est la ville la plus peuplée et la plus vaste.]]',
+          en: '[[Paris is the oldest city, and Tokyo is the most populated and largest city.]]' }
+      ] }
+  ]
+});

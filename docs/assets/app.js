@@ -337,17 +337,18 @@
     });
 
     // Pass 2: pre-render each screen's HTML (clean split rows)
+    const chKicker = (ch, l) => typeof ch.n === 'number' ? `${UI.chapter[l]} ${ch.n}` : T(ch.label, l);
     SCREENS.forEach(scr => {
       const ctx = { ch: scr.chapter, page: scr.page, ex: `${scr.page.id}x`, n: 0, lastKey: null };
       const ch = scr.chapter, p = scr.page;
       const headFr = `<div class="screen-head">
         ${scr.isFirstOfCh
-          ? `<div class="kicker">${UI.chapter.fr} ${ch.n}</div><h1>${md(T(ch.title, 'fr'), 'fr', {})}</h1><h2>${md(T(p.title, 'fr'), 'fr', {})}</h2>`
+          ? `<div class="kicker">${chKicker(ch, 'fr')}</div><h1>${md(T(ch.title, 'fr'), 'fr', {})}</h1><h2>${md(T(p.title, 'fr'), 'fr', {})}</h2>`
           : `<h2>${md(T(p.title, 'fr'), 'fr', {})}</h2>`}
       </div>`;
       const headEn = `<div class="screen-head">
         ${scr.isFirstOfCh
-          ? `<div class="kicker">${UI.chapter.en} ${ch.n}</div><h1>${md(T(ch.title, 'en'), 'en', {})}</h1><h2>${md(T(p.title, 'en'), 'en', {})}</h2>`
+          ? `<div class="kicker">${chKicker(ch, 'en')}</div><h1>${md(T(ch.title, 'en'), 'en', {})}</h1><h2>${md(T(p.title, 'en'), 'en', {})}</h2>`
           : `<h2>${md(T(p.title, 'en'), 'en', {})}</h2>`}
       </div>`;
       scr.html = `<div class="split row row-head"><div class="fr" lang="fr">${headFr}</div><div class="en" lang="en">${headEn}</div></div>`
@@ -528,7 +529,7 @@
     });
     // Sidebar chapter titles
     $$('#side-nav .ch-link').forEach(a => {
-      const ch = B.chapters.find(c => c.n === +a.dataset.ch);
+      const ch = B.chapters.find(c => String(c.n) === a.dataset.ch);
       if (ch) {
         a.querySelector('.lbl').innerHTML = md(T(ch.title, l), l, {});
         a.title = l === 'fr' ? plain(T(ch.title, 'en')) : plain(T(ch.title, 'fr'));
@@ -598,11 +599,17 @@
   /* ───────────── Sidebar (one quiet entry per chapter) ───────────── */
   function renderSidebar() {
     $('#side-nav').innerHTML = B.chapters.map(ch =>
-      `<li><a class="ch-link" data-ch="${ch.n}" href="#/${ch.n}/1"><span class="no">${ch.n}.</span><span class="lbl">${md(T(ch.title, 'fr'), 'fr', {})}</span></a></li>`
+      `<li${typeof ch.n !== 'number' ? ' class="sec-item"' : ''}><a class="ch-link" data-ch="${ch.n}" href="#/${ch.n}/1"><span class="no">${typeof ch.n === 'number' ? ch.n + '.' : (ch.short || '·')}</span><span class="lbl">${md(T(ch.title, 'fr'), 'fr', {})}</span></a></li>`
     ).join('');
   }
   function setActiveChapter(n) {
-    $$('#side-nav .ch-link').forEach(a => a.classList.toggle('active', +a.dataset.ch === n));
+    let activeEl = null;
+    $$('#side-nav .ch-link').forEach(a => {
+      const on = n != null && a.dataset.ch === String(n);
+      a.classList.toggle('active', on);
+      if (on) activeEl = a;
+    });
+    if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
   }
 
   /* ───────────── Crumb, Pager, Home ───────────── */
@@ -613,7 +620,9 @@
     if (!currentScreen) { el.textContent = ''; return; }
     const l = langNow();
     const total = CH_SCREENS[currentScreen.ch].length;
-    el.textContent = `${UI.chapter[l]} ${currentScreen.ch} · ${plain(T(currentScreen.chapter.title, l))}  (${currentScreen.n}/${total})`;
+    const ch = currentScreen.chapter;
+    const prefix = typeof ch.n === 'number' ? `${UI.chapter[l]} ${ch.n}` : T(ch.label, l);
+    el.textContent = `${prefix} · ${plain(T(ch.title, l))}  (${currentScreen.n}/${total})`;
   }
 
   function renderPager() {
@@ -643,11 +652,11 @@
       ${last ? `<a class="home-resume" href="${last}">${UI.resume[l]} →</a>` : ''}
       <ul class="home-list">${B.chapters.map(ch => {
         const keys = CH_KEYS[ch.n] || [];
-        const pct = keys.length ? Math.round(100 * filled(keys) / keys.length) : 0;
+        const pct = keys.length ? `${Math.round(100 * filled(keys) / keys.length)} %` : '';
         return `<li><a href="#/${ch.n}/1">
-          <span class="n">${ch.n}</span>
+          <span class="n">${typeof ch.n === 'number' ? ch.n : (ch.short || '·')}</span>
           <span class="t">${md(T(ch.title, l), l, {})}<small>${md(T(ch.title, l === 'fr' ? 'en' : 'fr'), l === 'fr' ? 'en' : 'fr', {})}</small></span>
-          <span class="p">${pct} %</span>
+          <span class="p">${pct}</span>
         </a></li>`;
       }).join('')}</ul>
       ${shortcutsHTML()}
@@ -663,8 +672,9 @@
     if (b && PAGE_SCREEN[b]) return PAGE_SCREEN[b];
     if (EX_SCREEN[a]) return EX_SCREEN[a];
     if (PAGE_SCREEN[a]) return PAGE_SCREEN[a];
-    if (/^\d+$/.test(a) && CH_SCREENS[+a]) {
-      const list = CH_SCREENS[+a];
+    const chKey = /^\d+$/.test(a) ? +a : a;
+    if (CH_SCREENS[chKey]) {
+      const list = CH_SCREENS[chKey];
       const idx = b && /^\d+$/.test(b) ? Math.min(list.length, Math.max(1, +b)) - 1 : 0;
       return list[idx];
     }

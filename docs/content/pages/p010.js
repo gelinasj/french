@@ -77,7 +77,7 @@ BOOK.page({
       en: '*Vous‿êtes* [z]\u2003\u2003*On‿est* [n]' },
 
     { t: 'refs', items: [
-      { fr: '« C’est/Il est », p. 32', en: '“C’est / Il est”, p. 32' },
+      { fr: '« C’est/Il est », p. 32', en: '“C’est / Il est”, p. 32', to: 'p32' },
       { fr: 'Accords, p. 16', en: 'Agreement, p. 16', to: 'p16' }
     ] }
   ]

@@ -1,0 +1,131 @@
+BOOK.page({
+  page: 55,
+  chapter: 12,
+  kind: 'exercises',
+  id: 'p55',
+  title: { fr: 'Exercices', en: 'Exercises' },
+  blocks: [
+    { t: 'exercise', n: 1, id: 'p55e1', recap: true,
+      instr: { fr: 'Décrivez, selon le modèle.', en: 'Describe, following the model.' },
+      body: [
+        { t: 'line',
+          fr: 'garçon (petit) yeux (immenses)\u2003{{Un petit garçon avec des yeux immenses}}',
+          en: 'boy (small) eyes (huge)\u2003{{A little boy with huge eyes}}' },
+        { t: 'cols', cols: [
+          [
+            { t: 'item', n: 1,
+              fr: 'monsieur (vieux) barbe (blanche)\n[[_Un vieux monsieur avec une barbe blanche]]',
+              en: 'gentleman (old) beard (white)\n[[An old gentleman with a white beard]]' },
+            { t: 'item', n: 2,
+              fr: 'homme (sportif) visage (carré)\n[[_Un homme sportif avec un visage carré]]',
+              en: 'man (athletic) face (square)\n[[An athletic man with a square face]]' },
+            { t: 'item', n: 3,
+              fr: 'dame (brune) lunettes (noires)\n[[_Une dame brune avec des lunettes noires]]',
+              en: 'lady (dark-haired) glasses (black)\n[[A dark-haired lady with black glasses]]' },
+            { t: 'item', n: 4,
+              fr: 'poisson (gros) ventre (jaune)\n[[_Un gros poisson avec un ventre jaune]]',
+              en: 'fish (big) belly (yellow)\n[[A big fish with a yellow belly]]' },
+            { t: 'item', n: 5,
+              fr: 'fille (belle) jambes (longues)\n[[_Une belle fille avec de longues jambes|Une belle fille avec des jambes longues]]',
+              en: 'girl (beautiful) legs (long)\n[[A beautiful girl with long legs]]' }
+          ],
+          [
+            { t: 'item', n: 6,
+              fr: 'voiture (grosse) coffre (grand)\n[[_Une grosse voiture avec un grand coffre]]',
+              en: 'car (big) trunk (large)\n[[A big car with a large trunk]]' },
+            { t: 'item', n: 7,
+              fr: 'livre (précieux) illustrations (belles)\n[[_Un livre précieux avec de belles illustrations]]',
+              en: 'book (precious) illustrations (beautiful)\n[[A precious book with beautiful illustrations]]' },
+            { t: 'item', n: 8,
+              fr: 'whisky (double) glaçons (deux)\n[[_Un double whisky avec deux glaçons]]',
+              en: 'whisky (double) ice cubes (two)\n[[A double whisky with two ice cubes]]' },
+            { t: 'item', n: 9,
+              fr: 'appartement (beau) terrasse (petite)\n[[_Un bel appartement avec une petite terrasse]]',
+              en: 'apartment (beautiful) terrace (small)\n[[A beautiful apartment with a small terrace]]' },
+            { t: 'item', n: 10,
+              fr: 'soirée (bonne) amis (vieux)\n[[_Une bonne soirée avec de vieux amis]]',
+              en: 'evening (good) friends (old)\n[[A good evening with old friends]]' }
+          ]
+        ] }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 2, id: 'p55e2',
+      instr: { fr: 'Transformez, selon le modèle.', en: 'Transform, following the model.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: '– Cet immeuble est très vieux !\n– {{Oui, c’est un vieil immeuble.}}',
+          en: '– This building is very old!\n– {{Yes, it’s an old building.}}' },
+        { t: 'item', n: 2,
+          fr: '– Cet acteur est très beau !\n– [[_Oui, c’est un bel acteur.]]',
+          en: '– This actor is very handsome!\n– [[Yes, he’s a handsome actor.]]' },
+        { t: 'item', n: 3,
+          fr: '– Cet ordinateur est nouveau ?\n– [[_Oui, c’est un nouvel ordinateur.]]',
+          en: '– Is this computer new?\n– [[Yes, it’s a new computer.]]' },
+        { t: 'item', n: 4,
+          fr: '– Cet avion est très vieux !\n– [[_Oui, c’est un vieil avion.]]',
+          en: '– This plane is very old!\n– [[Yes, it’s an old plane.]]' }
+      ] },
+
+    { t: 'exercise', n: 3, id: 'p55e3', recap: true,
+      instr: { fr: 'Transformez, selon le modèle.', en: 'Transform, following the model.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: '– Le premier jour (2)\n– {{Les deux premiers jours.}}',
+          en: '– The first day (2)\n– {{The first two days.}}' },
+        { t: 'item', n: 2,
+          fr: '– La dernière année (10)\n– [[_Les dix dernières années.|Les 10 dernières années.]]',
+          en: '– The last year (10)\n– [[The last ten years.]]' },
+        { t: 'item', n: 3,
+          fr: '– Le prochain cours (2)\n– [[_Les deux prochains cours.|Les 2 prochains cours.]]',
+          en: '– The next class (2)\n– [[The next two classes.]]' },
+        { t: 'item', n: 4,
+          fr: '– Le dernier concurrent. (3)\n– [[_Les trois derniers concurrents.|Les 3 derniers concurrents.]]',
+          en: '– The last competitor. (3)\n– [[The last three competitors.]]' }
+      ] },
+
+    { t: 'break' },
+    { t: 'exercise', n: 4, id: 'p55e4',
+      instr: { fr: 'Complétez avec « des », « de » ou « d’ ».', en: 'Complete with “des”, “de” or “d’”.' },
+      body: [
+        { t: 'item', n: 1,
+          fr: 'La styliste Emmanuelle Kahn a toujours [[de]] grosses lunettes.',
+          en: 'The designer Emmanuelle Kahn always wears [[big]] glasses.' },
+        { t: 'item', n: 2,
+          fr: 'Les contes de Leo Perutz sont [[des]] histoires étranges.',
+          en: 'Leo Perutz’s tales are [[strange]] stories.' },
+        { t: 'item', n: 3,
+          fr: 'Les contes de Perrault sont [[de]] belles histoires.',
+          en: 'Perrault’s tales are [[beautiful]] stories.' },
+        { t: 'item', n: 4,
+          fr: 'Apportez-moi [[d’]]autres photos de votre famille.',
+          en: 'Bring me [[other]] photos of your family.' },
+        { t: 'item', n: 5,
+          fr: 'Les vieux bistrots de Paris sont [[des]] endroits magnifiques.',
+          en: 'Old Parisian bistros are [[magnificent]] places.' }
+      ] },
+
+    { t: 'exercise', n: 5, id: 'p55e5', free: true,
+      instr: { fr: 'Transformez en accordant les adjectifs. Dites ce que vous préférez.',
+               en: 'Transform making the adjectives agree. Say which you prefer.' },
+      body: [
+        { t: 'line',
+          fr: '**lunettes** : {{Vous préférez les grosses lunettes ou les lunettes invisibles ?}} (gros/invisible)',
+          en: '**glasses**: {{Do you prefer big glasses or invisible glasses?}} (big/invisible)' },
+        { t: 'line',
+          fr: '**appartements** : [[_Vous préférez les vieux appartements ou les appartements modernes ?]] (vieux/moderne)',
+          en: '**apartments**: [[Do you prefer old apartments or modern apartments?]] (old/modern)' },
+        { t: 'line',
+          fr: '**plats** : [[_Vous préférez les plats salés ou les plats sucrés ?]] (salé/sucré)',
+          en: '**dishes**: [[Do you prefer savory dishes or sweet dishes?]] (savory/sweet)' },
+        { t: 'line',
+          fr: '**voitures** : [[_Vous préférez les petites voitures ou les grosses voitures ?]] (petit/gros)',
+          en: '**cars**: [[Do you prefer small cars or big cars?]] (small/big)' },
+        { t: 'line',
+          fr: '**couleurs** : [[_Vous préférez les couleurs claires ou les couleurs sombres ?]] (clair/sombre)',
+          en: '**colors**: [[Do you prefer light colors or dark colors?]] (light/dark)' },
+        { t: 'notes', id: 'p55e5-notes', rows: 3,
+          placeholder: { fr: 'Dites ce que vous préférez (Je préfère les vieux appartements…)', en: 'Say what you prefer (I prefer old apartments…)' } }
+      ] }
+  ]
+});

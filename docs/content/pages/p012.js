@@ -109,8 +109,8 @@ BOOK.page({
 
     { t: 'refs', items: [
       { fr: 'Adjectifs de couleur, p. 14', en: 'Color adjectives, p. 14', to: 'p14' },
-      { fr: 'Professions, p. 34', en: 'Professions, p. 34' },
-      { fr: 'Place des adjectifs, p. 54', en: 'Position of adjectives, p. 54' }
+      { fr: 'Professions, p. 34', en: 'Professions, p. 34', to: 'p34' },
+      { fr: 'Place des adjectifs, p. 54', en: 'Position of adjectives, p. 54', to: 'p54' }
     ] }
   ]
 });

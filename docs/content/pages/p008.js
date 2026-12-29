@@ -72,7 +72,7 @@ BOOK.page({
 
     { t: 'refs', items: [
       { fr: 'Pronoms sujets, p. 12', en: 'Subject pronouns, p. 12', to: 'p10' },
-      { fr: '« À l’ », « au », etc., p. 30', en: '“À l’”, “au”, etc., p. 30' },
+      { fr: '« À l’ », « au », etc., p. 30', en: '“À l’”, “au”, etc., p. 30', to: 'p30' },
       { fr: 'Accord des adjectifs, p. 12-14', en: 'Adjective agreement, pp. 12–14', to: 'p12' }
     ] }
   ]
