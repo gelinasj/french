@@ -492,10 +492,14 @@
   function hydrate() {
     $$('.blank', content).forEach(el => {
       const f = el.querySelector('input,textarea');
-      f.value = store.answers[el.dataset.key] || '';
+      const next = store.answers[el.dataset.key] || '';
+      if (f.value !== next) f.value = next;
       if (f.tagName === 'INPUT') sizeInput(f);
     });
-    $$('textarea.notes', content).forEach(t => { t.value = store.notes[t.dataset.note] || ''; });
+    $$('textarea.notes', content).forEach(t => {
+      const next = store.notes[t.dataset.note] || '';
+      if (t.value !== next) t.value = next;
+    });
     requestAnimationFrame(() => $$('.blank.line textarea', content).forEach(autosize));
   }
 
@@ -1117,6 +1121,8 @@
     if (store.en !== document.body.classList.contains('en-on')) {
       document.body.classList.toggle('en-on', !!store.en);
       $('#tg-en').setAttribute('aria-pressed', store.en ? 'true' : 'false');
+      const mEnBtn = $('#m-tg-en');
+      if (mEnBtn) mEnBtn.setAttribute('aria-pressed', store.en ? 'true' : 'false');
       langChanged = true;
     }
     if (store.theme && store.theme !== root.dataset.theme) applyTheme(store.theme);
@@ -1138,6 +1144,7 @@
     syncTimer = null;
     if (syncInFlight) { syncPending = true; return; }
     syncInFlight = true;
+    const wasDirty = syncDirty;
     syncDirty = false;
     setSyncDot('busy');
     if (opts.flash) flashSaved('syncSyncing', true);
@@ -1156,13 +1163,13 @@
           setSyncDot('on');
           if (opts.flash) flashSaved('syncSynced');
         } catch (err2) {
-          syncDirty = true;
+          syncDirty = syncDirty || wasDirty;
           setSyncDot('err');
           flashSaved(navigator.onLine ? 'syncErrShort' : 'syncOffline', true, true);
           syncMsg = { kind: 'err', key: errKeyOf(err2) };
         }
       } else {
-        syncDirty = true;
+        syncDirty = syncDirty || wasDirty;
         setSyncDot('err');
         flashSaved(navigator.onLine ? 'syncErrShort' : 'syncOffline', true, true);
         syncMsg = { kind: 'err', key: errKeyOf(err) };
@@ -1172,17 +1179,22 @@
       if (syncEl.classList.contains('open')) renderSyncModal();
       if (syncPending) {
         syncPending = false;
-        pushGist({ flash: opts.flash });
+        pullAndSync({ flash: opts.flash, silentErr: !opts.flash });
       }
     }
   }
 
+  let lastPullAt = 0;
   async function pullAndSync(opts = {}) {
     if (!syncCfg.token) return;
+    clearTimeout(syncTimer);
+    syncTimer = null;
     if (syncInFlight) { syncPending = true; return; }
     syncInFlight = true;
+    lastPullAt = Date.now();
     setSyncDot('busy');
     if (opts.flash) flashSaved('syncSyncing', true);
+    let dirtyBeforePatch = false;
     try {
       if (!syncCfg.gistId) {
         const found = await findGist(syncCfg.token);
@@ -1206,8 +1218,10 @@
       if (localChanged) applyPulledStore();
       else writeLocal();
       if (remoteChanged || syncDirty || !remote) {
-        await patchGist(syncCfg.token, syncCfg.gistId);
+        dirtyBeforePatch = syncDirty;
         syncDirty = false;
+        await patchGist(syncCfg.token, syncCfg.gistId);
+        dirtyBeforePatch = false;
       }
       syncCfg.lastSync = Date.now();
       saveSyncCfg();
@@ -1215,6 +1229,7 @@
       syncMsg = opts.fromModal ? { kind: 'ok', key: 'syncSynced' } : { kind: '', key: '' };
       if (opts.flash) flashSaved('syncSynced');
     } catch (err) {
+      if (dirtyBeforePatch) syncDirty = true;
       setSyncDot('err');
       syncMsg = { kind: 'err', key: errKeyOf(err) };
       if (opts.flash || !opts.silentErr) {
@@ -1226,7 +1241,7 @@
       if (syncEl.classList.contains('open')) renderSyncModal();
       if (syncPending) {
         syncPending = false;
-        pushGist({ flash: true });
+        pullAndSync({ flash: !!syncDirty, silentErr: !syncDirty });
       }
     }
   }
@@ -1236,19 +1251,34 @@
     syncDirty = true;
     clearTimeout(syncTimer);
     syncTimer = setTimeout(() => {
-      pushGist({ flash });
+      pullAndSync({ flash });
     }, 2500);
   }
   onLocalSave = flash => schedulePush(flash);
   flushSync = () => {
-    if (syncCfg.token && syncDirty) pushGist({ keepalive: true });
+    if (syncCfg.token && syncDirty) pullAndSync({ silentErr: true });
   };
 
+  const PULL_COOLDOWN_MS = 5000;
+  function maybePullOnResume() {
+    if (!syncCfg.token || document.hidden || syncInFlight) return;
+    if (!syncDirty && Date.now() - lastPullAt < PULL_COOLDOWN_MS) return;
+    pullAndSync({ silentErr: true });
+  }
+
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && syncCfg.token && syncDirty) {
-      writeLocal();
-      pushGist({ keepalive: true });
+    if (document.hidden) {
+      if (syncCfg.token && syncDirty) {
+        writeLocal();
+        pushGist({ keepalive: true });
+      }
+    } else {
+      maybePullOnResume();
     }
+  });
+  window.addEventListener('focus', maybePullOnResume);
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) maybePullOnResume();
   });
   window.addEventListener('pagehide', () => {
     if (syncCfg.token && syncDirty) {
@@ -1257,7 +1287,7 @@
     }
   });
   window.addEventListener('online', () => {
-    if (syncCfg.token && (syncDirty || syncStatus === 'err')) pullAndSync({ flash: true });
+    if (syncCfg.token) pullAndSync({ flash: syncDirty || syncStatus === 'err', silentErr: !syncDirty });
   });
 
   function formatLastSync(ts, l) {
