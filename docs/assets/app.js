@@ -27,10 +27,6 @@
     jumpTip:      { fr: 'Aller à un chapitre ou exercice — ⌘K (Jump to…)', en: 'Jump to a chapter, lesson, or exercise (⌘K)' },
     shortcuts:    { fr: 'Raccourcis', en: 'Shortcuts' },
     shortcutsTip: { fr: 'Raccourcis clavier — ? (Keyboard shortcuts)', en: 'Keyboard shortcuts (?)' },
-    export:       { fr: 'Exporter', en: 'Export' },
-    exportTip:    { fr: 'Exporter votre progression (Export saved progress)', en: 'Export saved progress as JSON' },
-    import:       { fr: 'Importer', en: 'Import' },
-    importTip:    { fr: 'Importer une sauvegarde (Import saved progress)', en: 'Import saved progress from JSON' },
     prev:         { fr: 'Précédent', en: 'Previous' },
     next:         { fr: 'Suivant', en: 'Next' },
     contents:     { fr: 'Sommaire', en: 'Contents' },
@@ -58,9 +54,8 @@
     palClose:     { fr: 'fermer', en: 'close' },
     helpNote:     { fr: 'Appuyez brièvement sur T ou A pour basculer ; maintenez la touche pour un aperçu momentané.',
                     en: 'Tap T or A to toggle; press and hold either key for a momentary peek that disappears on release.' },
-    homeNote:     { fr: 'Votre progression est enregistrée dans ce navigateur. Utilisez « Synchroniser » (GitHub Gist) ou « Exporter » pour la sauvegarder.',
-                    en: 'Your progress is saved in this browser. Use “Sync” (GitHub Gist) or “Export” in the menu to back it up.' },
-    invalidFile:  { fr: 'Fichier invalide.', en: 'Invalid file.' },
+    homeNote:     { fr: 'Votre progression est enregistrée dans ce navigateur. Utilisez « Synchroniser » pour la sauvegarder automatiquement sur GitHub Gist.',
+                    en: 'Your progress is saved in this browser. Use “Sync” in the menu to back it up automatically to GitHub Gist.' },
     sync:         { fr: 'Synchroniser', en: 'Sync' },
     syncTip:      { fr: 'Synchronisation automatique via GitHub Gist (Auto-sync via GitHub Gist)', en: 'Automatic cloud sync via private GitHub Gist' },
     syncTitle:    { fr: 'Synchronisation GitHub Gist', en: 'GitHub Gist Sync' },
@@ -86,8 +81,8 @@
     syncNever:    { fr: 'jamais', en: 'never' },
     syncAutoNote: { fr: 'Vos réponses se sauvegardent automatiquement après chaque modification et se chargent à l’ouverture sur vos autres appareils. Votre jeton reste uniquement dans ce navigateur.',
                     en: 'Your answers autosave in the background after every edit and load automatically when you open the site on other devices. Your token stays strictly in this browser.' },
-    syncPrivNote: { fr: 'Votre jeton n’est enregistré que dans ce navigateur (jamais dans le code ni dans les fichiers exportés).',
-                    en: 'Your token is stored only in this browser (never in the site code or exported JSON files).' },
+    syncPrivNote: { fr: 'Votre jeton n’est enregistré que dans ce navigateur (jamais dans le code ni dans votre Gist).',
+                    en: 'Your token is stored only in this browser (never in the site code or your Gist).' },
     syncErrEmpty: { fr: 'Veuillez coller votre jeton GitHub.', en: 'Please paste your GitHub token.' },
     syncErrAuth:  { fr: 'Jeton invalide ou expiré. Vérifiez-le ou créez-en un nouveau.', en: 'Invalid or expired token. Check it or create a new one.' },
     syncErrScope: { fr: 'Ce jeton n’a pas l’autorisation « gist » (ou la limite GitHub est atteinte).', en: 'This token lacks the “gist” permission (or GitHub rate limit was reached).' },
@@ -1352,37 +1347,6 @@
   $('#menu-btn').addEventListener('click', () => document.body.classList.toggle('nav-open'));
   $('#nav-close').addEventListener('click', () => document.body.classList.remove('nav-open'));
   $('#side-nav').addEventListener('click', e => { if (e.target.closest('a')) document.body.classList.remove('nav-open'); });
-
-  /* ───────────── Export / import ───────────── */
-  $('#export-btn').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `grammaire-progression-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  });
-  const importInput = $('#import-file');
-  $('#import-btn').addEventListener('click', () => importInput.click());
-  importInput.addEventListener('change', async () => {
-    const f = importInput.files[0]; if (!f) return;
-    try {
-      const data = JSON.parse(await f.text());
-      const now = Date.now();
-      for (const [k, v] of Object.entries(data.answers || {})) {
-        store.answers[k] = v;
-        store.meta.answers[k] = now;
-      }
-      for (const [k, v] of Object.entries(data.notes || {})) {
-        store.notes[k] = v;
-        store.meta.notes[k] = now;
-      }
-      save(true);
-      if (currentScreen) { hydrate(); $$('.blank', content).forEach(updateBlank); }
-      else renderHome();
-    } catch { alert(U('invalidFile')); }
-    importInput.value = '';
-  });
 
   /* ───────────── Boot ───────────── */
   prepare();
